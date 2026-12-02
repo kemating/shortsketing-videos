@@ -9,13 +9,18 @@
 .skc .hd h2{margin-top:14px;font-size:clamp(32px,4vw,52px);font-weight:900;letter-spacing:-.045em;line-height:1.2}
 .skc .hd h2 em{font-style:normal;color:var(--ac)}
 .skc .hd p{margin-top:14px;color:var(--sub);font-size:16px}
-.skc .box{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:400px 1fr;gap:28px;align-items:start}
+.skc .box{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:stretch}
+.skc .card{display:flex;flex-direction:column}
 .skc .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(8,22,26,.06)}
 .skc .ct{font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
 .skc .ct small{font-size:13px;font-weight:600;color:var(--sub)}
 .skc .req{color:#e0525a;margin-left:2px}
 /* 달력 */
-.skc .cal{position:sticky;top:96px}
+.skc .cal{position:relative}
+.skc .cal .dd button{font-size:15px!important}
+.skc .cal .ts{grid-template-columns:repeat(4,1fr)}
+.skc .cal .pick{margin-top:auto!important}
+.skc .cal .tl{margin-bottom:0}
 .skc .cal .mh{display:flex;align-items:center;justify-content:space-between;margin:22px 0 14px}
 .skc .cal .mh b{font-size:17px;font-weight:800}
 .skc .cal .mh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink)}
@@ -29,7 +34,7 @@
 .skc .cal .dd button.on{background:var(--navy);color:#fff}
 .skc .cal .dd button.td{box-shadow:inset 0 0 0 1px var(--ac2)}
 .skc .cal .tl{margin-top:20px;font-size:14px;font-weight:700}
-.skc .cal .ts{margin-top:10px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.skc .cal .ts{margin:10px 0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .skc .cal .ts button{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .skc .cal .ts button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .skc .cal .ts button:disabled{opacity:.35;cursor:default}
@@ -37,11 +42,13 @@
 .skc .cal .nt{margin-top:10px;font-size:12.5px;color:var(--sub)}
 /* 폼 */
 .skc .fm .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.skc .fm .f{margin-top:22px}
+.skc .fm .f{margin-top:18px}
+.skc .fm .r2{grid-template-columns:1fr 1.4fr}
+.skc .fm .chips span{padding:10px 14px}
 .skc .fm label.l{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
 .skc .fm input[type=text],.skc .fm input[type=tel],.skc .fm input[type=email],.skc .fm input[type=number],.skc .fm select,.skc .fm textarea{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
 .skc .fm select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b6b6e' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center/11px no-repeat;padding-right:40px}
-.skc .fm textarea{height:140px;padding:14px 16px;resize:vertical;line-height:1.6}
+.skc .fm textarea{height:104px;padding:14px 16px;resize:vertical;line-height:1.6}
 .skc .fm input:focus,.skc .fm select:focus,.skc .fm textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,133,128,.12)}
 .skc .fm .err input,.skc .fm .err select,.skc .fm .err textarea,.skc .fm .err .chips{border-color:#e0525a!important}
 .skc .fm .em{display:none;margin-top:6px;font-size:12.5px;color:#e0525a}
@@ -54,10 +61,10 @@
 .skc .fm .sub{margin-top:12px;padding:18px;border-radius:14px;background:#f5f9f9;border:1px dashed var(--line);display:none}
 .skc .fm .sub.on{display:block}
 .skc .fm .sub .l{font-size:13px!important}
-.skc .fm .agree{margin-top:26px;padding:16px 18px;border-radius:14px;background:#f5f8f8;font-size:12.5px;color:var(--sub);line-height:1.7}
+.skc .fm .agree{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f5f8f8;font-size:12.5px;color:var(--sub);line-height:1.7}
 .skc .fm .agree label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
 .skc .fm .agree input{width:18px;height:18px;accent-color:var(--ac)}
-.skc .fm .sbm{margin-top:24px;width:100%;height:58px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 14px 30px rgba(42,133,128,.3);transition:transform .15s,background .2s}
+.skc .fm .sbm{margin-top:18px;width:100%;height:58px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 14px 30px rgba(42,133,128,.3);transition:transform .15s,background .2s}
 .skc .fm .sbm:hover{background:#23736f;transform:translateY(-2px)}
 .skc .fm .sbm:disabled{opacity:.6;cursor:default;transform:none}
 .skc .done{display:none;text-align:center;padding:60px 20px}
@@ -91,12 +98,12 @@
           <div class="f" data-r data-t="tel"><label class="l">연락처<span class="req">*</span></label><input type="tel" name="phone" placeholder="010-0000-0000" inputmode="tel"><p class="em">연락 가능한 번호를 입력해 주세요.</p></div>
           <div class="f" data-t="email"><label class="l">이메일</label><input type="email" name="email" placeholder="example@email.com"><p class="em">이메일 형식을 확인해 주세요.</p></div>
         </div>
-        <div class="f" data-r><label class="l">예산<span class="req">*</span></label>
-          <select name="budget"><option value="">월 예산을 선택해 주세요</option><option>100만 원 미만</option><option>100만 ~ 300만 원</option><option>300만 ~ 500만 원</option><option>500만 ~ 1,000만 원</option><option>1,000만 원 이상</option><option>상담 후 결정</option></select><p class="em">예산을 선택해 주세요.</p></div>
+        <div class="row r2"><div class="f" data-r><label class="l">예산<span class="req">*</span></label>
+          <input type="text" name="budget" placeholder="예) 월 300만 원"><p class="em">예산을 입력해 주세요.</p></div>
         <div class="f" data-r data-g="service"><label class="l">문의 서비스<span class="req">*</span></label>
           <div class="chips"><label><input type="radio" name="service" value="숏폼 풀패키지"><span>숏폼 풀패키지</span></label><label><input type="radio" name="service" value="숏폼 편집"><span>숏폼 편집</span></label><label><input type="radio" name="service" value="메타 광고"><span>메타 광고</span></label></div>
           <p class="em">문의하실 서비스를 선택해 주세요.</p>
-        </div>
+        </div></div>
         <div class="f"><label class="l">숏케팅을 알게 된 경로</label>
           <div class="chips"><label><input type="radio" name="route" value="네이버 검색 광고"><span>네이버 검색 광고</span></label><label><input type="radio" name="route" value="인스타그램"><span>인스타그램</span></label><label><input type="radio" name="route" value="유튜브"><span>유튜브</span></label><label><input type="radio" name="route" value="지인 소개"><span>지인 소개</span></label></div></div>
         <div class="f"><label class="l">상담 내용</label><textarea name="message" placeholder="해결하고 싶은 고민을 편하게 남겨주세요."></textarea></div>
