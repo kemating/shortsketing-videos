@@ -19,7 +19,8 @@
 .skc .cal{position:relative}
 .skc .cal .dd button{font-size:15px!important}
 .skc .cal .ts{grid-template-columns:repeat(4,1fr)}
-.skc .cal .tx{width:100%;height:46px;margin:-8px 0 18px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+.skc .cal .tl2{margin-top:2px!important}
+.skc .cal .tx{width:100%;height:46px;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
 .skc .cal .tx:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,133,128,.12)}
 .skc .cal .pick{margin-top:auto!important}
 .skc .cal .tl{margin-bottom:0}
@@ -94,7 +95,8 @@
       <div class="dd"></div>
       <div class="tl">희망 시간</div>
       <div class="ts"></div>
-      <input type="text" class="tx" placeholder="직접 입력 (예: 평일 저녁 7시 이후)" maxlength="40">
+      <div class="tl tl2">직접 입력</div>
+      <input type="text" class="tx" placeholder="예) 00월 00일 00시" maxlength="40">
       <div class="pick">날짜와 시간을 선택해 주세요.</div>
       <p class="nt">선택하신 일정을 바탕으로 담당자가 연락드려 조율합니다.</p>
     </div>
