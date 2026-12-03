@@ -19,6 +19,8 @@
 .skc .cal{position:relative}
 .skc .cal .dd button{font-size:15px!important}
 .skc .cal .ts{grid-template-columns:repeat(4,1fr)}
+.skc .cal .tx{width:100%;height:46px;margin:-8px 0 18px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+.skc .cal .tx:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,133,128,.12)}
 .skc .cal .pick{margin-top:auto!important}
 .skc .cal .tl{margin-bottom:0}
 .skc .cal .mh{display:flex;align-items:center;justify-content:space-between;margin:22px 0 14px}
@@ -92,6 +94,7 @@
       <div class="dd"></div>
       <div class="tl">희망 시간</div>
       <div class="ts"></div>
+      <input type="text" class="tx" placeholder="직접 입력 (예: 평일 저녁 7시 이후)" maxlength="40">
       <div class="pick">날짜와 시간을 선택해 주세요.</div>
       <p class="nt">선택하신 일정을 바탕으로 담당자가 연락드려 조율합니다.</p>
     </div>
@@ -130,7 +133,7 @@
 (function(){var R=document.querySelector('.skc');if(!R||R.dataset.init)return;R.dataset.init=1;
 var ENDPOINT='https://formsubmit.co/ajax/kim337755@naver.com';
 var now=new Date();now.setHours(0,0,0,0);var y=now.getFullYear(),m=now.getMonth(),sel=null,tm=null;
-var dd=R.querySelector('.dd'),mt=R.querySelector('.mt'),ts=R.querySelector('.ts'),pk=R.querySelector('.pick'),pv=R.querySelector('.pv'),nx=R.querySelector('.nx');
+var tx=R.querySelector('.cal .tx'),dd=R.querySelector('.dd'),mt=R.querySelector('.mt'),ts=R.querySelector('.ts'),pk=R.querySelector('.pick'),pv=R.querySelector('.pv'),nx=R.querySelector('.nx');
 var TIMES=['10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
 function fmt(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ('+'일월화수목금토'[d.getDay()]+')'}
 function draw(){mt.textContent=y+'년 '+(m+1)+'월';pv.disabled=(y===now.getFullYear()&&m===now.getMonth());dd.innerHTML='';
@@ -138,8 +141,9 @@ function draw(){mt.textContent=y+'년 '+(m+1)+'월';pv.disabled=(y===now.getFull
  for(var d=1;d<=n;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;var dt=new Date(y,m,d);
   if(dt<=now||dt.getDay()===0||dt.getDay()===6)b.disabled=true;if(+dt===+now)b.classList.add('td');if(sel&&+dt===+sel)b.classList.add('on');
   b.onclick=function(){sel=dt;draw();upd()};dd.appendChild(b)})(d)}}
-function times(){ts.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel;if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;times();upd()};ts.appendChild(b)})}
-function upd(){times();pk.textContent=sel?(fmt(sel)+(tm?' · '+tm:' · 시간을 선택해 주세요')):'날짜와 시간을 선택해 주세요.'}
+function times(){ts.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel;if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;tx.value='';times();upd()};ts.appendChild(b)})}
+function upd(){times();var c=(tx.value||'').trim();var t2=c||tm;pk.textContent=sel?(fmt(sel)+(t2?' · '+t2:' · 시간을 선택해 주세요')):(c?'희망 시간 · '+c:'날짜와 시간을 선택해 주세요.')}
+tx.addEventListener('input',function(){if(tx.value.trim())tm=null;upd()});
 pv.onclick=function(){m--;if(m<0){m=11;y--}draw()};nx.onclick=function(){m++;if(m>11){m=0;y++}draw()};draw();upd();
 var F=R.querySelector('.fm');
 (function(){var I=F.querySelector('input[name=email]'),L=F.querySelector('.sg'),D=['naver.com','gmail.com','daum.net','hanmail.net','kakao.com','nate.com','outlook.com','icloud.com'],k=-1,items=[];
@@ -160,7 +164,7 @@ F.onsubmit=function(e){e.preventDefault();var bad=null;F.querySelectorAll('[data
  var g=function(n){var e=F.querySelector('[name='+n+']:checked')||F.querySelector('[name='+n+']');return e&&e.type!=='radio'&&e.type!=='checkbox'?(e.value||'').trim():(e&&e.checked?e.value:'')};
  var fd={'_subject':'[숏케팅 상담 신청] '+g('company')+' / '+g('name'),'_template':'table','_captcha':'false',
  '이름·담당자명':g('name'),'회사·브랜드명':g('company'),'연락처':g('phone'),'이메일':g('email'),'예산':g('budget'),'문의 서비스':g('service'),
- '희망 상담 일정':sel?(fmt(sel)+(tm?' '+tm:'')):'미선택','알게 된 경로':g('route')||'-','상담 내용':g('message')||'-','개인정보 동의':'동의함'};if(g('email'))fd['_replyto']=g('email');
+ '희망 상담 일정':(function(){var c=(tx.value||'').trim(),t2=c||tm;return sel?(fmt(sel)+(t2?' '+t2:'')):(c||'미선택')})(),'알게 된 경로':g('route')||'-','상담 내용':g('message')||'-','개인정보 동의':'동의함'};if(g('email'))fd['_replyto']=g('email');
  var btn=F.querySelector('.sbm');btn.disabled=true;btn.textContent='신청 중...';
  function ok(){F.style.display='none';R.querySelector('.done').classList.add('on')}
  if(!ENDPOINT){ok();return}
