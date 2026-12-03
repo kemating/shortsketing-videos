@@ -107,7 +107,7 @@
         <div class="ct">상담 정보 <small><span class="req">*</span> 필수 입력</small></div>
         <div class="frow">
           <div class="f" data-r><label class="l">이름 · 담당자명<span class="req">*</span></label><input type="text" name="name" placeholder="홍길동"><p class="em">이름을 입력해 주세요.</p></div>
-          <div class="f" data-r><label class="l">회사 · 브랜드명<span class="req">*</span></label><input type="text" name="company" placeholder="숏케팅"><p class="em">회사 · 브랜드명을 입력해 주세요.</p></div>
+          <div class="f" data-r><label class="l">회사 · 브랜드명<span class="req">*</span></label><input type="text" name="company" placeholder="숏제이"><p class="em">회사 · 브랜드명을 입력해 주세요.</p></div>
         </div>
         <div class="frow">
           <div class="f" data-r data-t="tel"><label class="l">연락처<span class="req">*</span></label><input type="tel" name="phone" placeholder="010-0000-0000" inputmode="tel"><p class="em">연락 가능한 번호를 입력해 주세요.</p></div>
@@ -119,7 +119,7 @@
           <div class="chips"><label><input type="radio" name="service" value="숏폼 풀패키지"><span>숏폼 풀패키지</span></label><label><input type="radio" name="service" value="숏폼 편집"><span>숏폼 편집</span></label><label><input type="radio" name="service" value="메타 광고"><span>메타 광고</span></label></div>
           <p class="em">문의하실 서비스를 선택해 주세요.</p>
         </div></div>
-        <div class="f"><label class="l">숏케팅을 알게 된 경로</label>
+        <div class="f"><label class="l">숏제이를 알게 된 경로</label>
           <div class="chips"><label><input type="radio" name="route" value="네이버 검색 광고"><span>네이버 검색 광고</span></label><label><input type="radio" name="route" value="인스타그램"><span>인스타그램</span></label><label><input type="radio" name="route" value="유튜브"><span>유튜브</span></label><label><input type="radio" name="route" value="지인 소개"><span>지인 소개</span></label></div></div>
         <div class="f"><label class="l">상담 내용</label><textarea name="message" placeholder="해결하고 싶은 고민을 편하게 남겨주세요."></textarea></div>
         <div class="agree" data-r data-g="agree">
@@ -166,7 +166,7 @@ F.addEventListener('change',function(e){var f=e.target.closest('[data-r]');if(f&
 F.onsubmit=function(e){e.preventDefault();var bad=null;F.querySelectorAll('[data-r],[data-t]').forEach(function(f){if(f.closest('.sub')&&!f.closest('.sub').classList.contains('on'))return;if(!f.hasAttribute('data-r')&&!(f.querySelector('input')||{}).value)return;var ok=val(f);f.classList.toggle('err',!ok);if(!ok&&!bad)bad=f});
  if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return}
  var g=function(n){var e=F.querySelector('[name='+n+']:checked')||F.querySelector('[name='+n+']');return e&&e.type!=='radio'&&e.type!=='checkbox'?(e.value||'').trim():(e&&e.checked?e.value:'')};
- var fd={'_subject':'[숏케팅 상담 신청] '+g('company')+' / '+g('name'),'_template':'table','_captcha':'false',
+ var fd={'_subject':'[숏제이 상담 신청] '+g('company')+' / '+g('name'),'_template':'table','_captcha':'false',
  '이름·담당자명':g('name'),'회사·브랜드명':g('company'),'연락처':g('phone'),'이메일':g('email'),'예산':g('budget'),'문의 서비스':g('service'),
  '희망 상담 일정':(function(){var c=(tx.value||'').trim(),t2=c||tm;return sel?(fmt(sel)+(t2?' '+t2:'')):(c||'미선택')})(),'알게 된 경로':g('route')||'-','상담 내용':g('message')||'-','개인정보 동의':'동의함'};if(g('email'))fd['_replyto']=g('email');
  var btn=F.querySelector('.sbm');btn.disabled=true;btn.textContent='신청 중...';
