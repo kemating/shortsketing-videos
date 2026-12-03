@@ -37,7 +37,7 @@
 .skc .cal .dd button:hover:not(:disabled){background:#e8f3f1}
 .skc .cal .dd button:disabled{color:#c3cccb;cursor:default}
 .skc .cal .dd button.on{background:var(--navy);color:#fff}
-.skc .cal .dd button.td{box-shadow:inset 0 0 0 1px var(--ac2)}
+.skc .cal button:focus{outline:none}.skc .cal button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .skc .cal .tl{margin-top:20px;font-size:14px;font-weight:700}
 .skc .cal .ts{margin:10px 0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .skc .cal .ts button{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
@@ -150,9 +150,11 @@ function fmt(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ('
 function draw(){mt.textContent=y+'년 '+(m+1)+'월';pv.disabled=(y===now.getFullYear()&&m===now.getMonth());dd.innerHTML='';
  var f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(var i=0;i<f;i++)dd.appendChild(document.createElement('span'));
  for(var d=1;d<=n;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;var dt=new Date(y,m,d);
-  if(dt<=now||dt.getDay()===0||dt.getDay()===6)b.disabled=true;if(+dt===+now)b.classList.add('td');if(sel&&+dt===+sel)b.classList.add('on');
+  if(dt<now||dt.getDay()===0||dt.getDay()===6||(+dt===+now&&!left()))b.disabled=true;if(sel&&+dt===+sel)b.classList.add('on');
   b.onclick=function(){sel=dt;draw();upd()};dd.appendChild(b)})(d)}}
-function times(){ts.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel;if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;tx.value='';times();upd()};ts.appendChild(b)})}
+function past(t){if(!sel||+sel!==+now)return false;var d=new Date(),h=+t.split(':')[0];return h*60<=d.getHours()*60+d.getMinutes()}
+function left(){return TD.day.concat(TD.eve).some(function(t){var d=new Date();return +t.split(':')[0]*60>d.getHours()*60+d.getMinutes()})}
+function times(){ts.innerHTML='';if(tm&&past(tm))tm=null;TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel||past(t);if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;tx.value='';times();upd()};ts.appendChild(b)})}
 function upd(){times();var c=(tx.value||'').trim();var t2=c||tm;pk.textContent=sel?(fmt(sel)+(t2?' · '+t2:' · 시간을 선택해 주세요')):(c?'희망 시간 · '+c:'날짜와 시간을 선택해 주세요.')}
 tx.addEventListener('input',function(){if(tx.value.trim())tm=null;upd()});
 pv.onclick=function(){m--;if(m<0){m=11;y--}draw()};nx.onclick=function(){m++;if(m>11){m=0;y++}draw()};draw();upd();
