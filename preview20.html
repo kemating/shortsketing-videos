@@ -745,9 +745,9 @@ R.forEach(function(r,i){r.addEventListener('click',function(e){if(r.classList.co
 .sk-da .head.on .qline .q{animation:skQ 1.2s cubic-bezier(.3,1.6,.5,1) .4s both,skQ2 3s ease-in-out 2s infinite}
 @media(max-width:768px){.sk-da .qline{margin-bottom:20px}}
 .sk-cmp .head .sk_lead .acc{color:var(--ac-ink)}
-.sk-cmp .tbl{margin-top:150px!important}
+.sk-cmp .tbl{margin-top:200px!important}
 .sk-cmp .gwrap2{position:relative;height:0}
-.sk-cmp .gwrap2 .ghost{position:absolute;right:-20px;top:28px;font-size:clamp(64px,8.6vw,130px);font-weight:900;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(8,22,26,.07);pointer-events:none;user-select:none;white-space:nowrap}
+.sk-cmp .gwrap2 .ghost{position:absolute;right:-20px;top:16px;font-size:clamp(64px,8.6vw,130px);font-weight:900;letter-spacing:-.04em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(8,22,26,.07);pointer-events:none;user-select:none;white-space:nowrap}
 @media(max-width:1024px){.sk-cmp .tbl{margin-top:96px!important}.sk-cmp .gwrap2 .ghost{left:0;right:0;text-align:center;top:22px;font-size:clamp(40px,12vw,90px);-webkit-text-stroke:1.5px rgba(8,22,26,.09)}}
 .sk-cmp .head .sk_lead{font-size:clamp(30px,4vw,50px)!important;font-weight:800!important;line-height:1.3;letter-spacing:-.035em!important;color:var(--ink)!important;max-width:none!important;margin-top:0!important}
 @media(max-width:768px){.sk-cmp .head .sk_lead{font-size:clamp(24px,6.4vw,30px)!important}}
@@ -1493,5 +1493,4 @@ var cf=document.querySelector('.sk-hero.hvE .cf');if(cf){var P=[].slice.call(cf.
  cf.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('.pf');if(t&&t.classList.contains('c0')&&window.__skOpen){e.stopPropagation();e.preventDefault();window.__skOpen(PL,P.indexOf(t))}},true)}
 })();</script>
 
-<script>var H={"#in":".sk-in","#da":".sk-da","#cmp":".sk-cmp","#wa":".sk-wa"};if(H[location.hash])setTimeout(function(){var e=document.querySelector(H[location.hash]);scrollTo(0,e.getBoundingClientRect().top+scrollY-40)},800)</script>
 </body></html>
