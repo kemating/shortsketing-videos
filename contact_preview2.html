@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>숏제이 상담 신청 시안2</title></head><body style="margin:0">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+.sk-imweb-wrap{margin:0 calc(50% - 50vw);width:100vw;overflow-x:clip;line-height:1.5}
+.skc{--ink:#0d1b1e;--sub:#5b6b6e;--line:#d9e4e3;--ac:#2a8580;--ac2:#74bdb8;--navy:#08161a;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef6f5,#f8fbfb);padding:150px 24px 120px;-webkit-font-smoothing:antialiased}
+.skc *{box-sizing:border-box;margin:0;padding:0}
+.skc .hd{text-align:center;margin-bottom:56px}
+.skc .hd .ey{font-size:13px;font-weight:800;letter-spacing:.2em;color:var(--ac)}
+.skc .hd h2{margin-top:14px;font-size:clamp(26px,3.3vw,44px);font-weight:900;letter-spacing:-.045em;line-height:1.2}
+.skc .hd h2 .mbr{display:none}
+@media(max-width:600px){.skc .hd h2 .mbr{display:inline}}
+.skc .hd h2 em{font-style:normal;color:var(--ac)}
+.skc .hd p{margin-top:14px;color:var(--sub);font-size:16px;line-height:1.7}
+.skc .box{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:stretch}
+.skc .card{display:flex;flex-direction:column}
+.skc .card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px;box-shadow:0 20px 50px rgba(8,22,26,.06)}
+.skc .ct{font-size:18px;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.skc .ct small{font-size:13px;font-weight:600;color:var(--sub)}
+.skc .req{color:#e0525a;margin-left:2px}
+/* 달력 */
+.skc .cal{position:relative}
+.skc .cal .dd button{font-size:15px!important}
+.skc .cal .ts{grid-template-columns:repeat(4,1fr)}
+.skc .cal .tl2{margin-top:2px!important}
+.skc .cal .tx{width:100%;height:46px;margin:10px 0 18px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:inherit;font-size:14px;color:var(--ink);background:#fff;outline:none}
+.skc .cal .tx:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,133,128,.12)}
+.skc .cal .pick{margin-top:auto!important}
+.skc .cal .tl{margin-bottom:0}
+.skc .cal .mh{display:flex;align-items:center;justify-content:space-between;margin:22px 0 14px}
+.skc .cal .mh b{font-size:17px;font-weight:800}
+.skc .cal .mh button{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:16px;color:var(--ink)}
+.skc .cal .mh button:disabled{opacity:.3;cursor:default}
+.skc .cal .wk,.skc .cal .dd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.skc .cal .wk span{font-size:12px;font-weight:700;color:var(--sub);padding:6px 0}
+.skc .cal .wk span:first-child{color:#e0525a}.skc .cal .wk span:last-child{color:#3b6fd6}
+.skc .cal .dd button{aspect-ratio:1;border:0;border-radius:12px;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+.skc .cal .dd button:hover:not(:disabled){background:#e8f3f1}
+.skc .cal .dd button:disabled{color:#c3cccb;cursor:default}
+.skc .cal .dd button.on{background:var(--navy);color:#fff}
+.skc .cal .dd button.td{box-shadow:inset 0 0 0 1px var(--ac2)}
+.skc .cal .tl{margin-top:20px;font-size:14px;font-weight:700}
+.skc .cal .ts{margin:10px 0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.skc .cal .ts button{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.skc .cal .ts button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.skc .cal .ts button:disabled{opacity:.35;cursor:default}
+.skc .cal .tlr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.skc .cal .tlr .tl{margin-top:0!important}
+.skc .cal .seg{display:inline-flex;padding:3px;border-radius:999px;background:#f1f4f5;border:1px solid var(--line)}
+.skc .cal .seg button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--sub);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.skc .cal .seg button.on{background:var(--ac);color:#fff}
+.skc .cal .tlh{font-size:12px;font-weight:500;color:var(--sub);margin-left:2px}
+.skc .cal .pick{margin-top:18px;padding:14px 16px;border-radius:14px;background:#f1f8f7;font-size:14px;font-weight:700;color:var(--ac);min-height:48px}
+.skc .cal .nt{margin-top:10px;font-size:12.5px;color:var(--sub)}
+/* 폼 */
+.skc .fm .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.skc .fm .f{margin-top:18px}
+.skc .fm .frow.r2{grid-template-columns:1fr 1.4fr}
+.skc .fm .chips span{padding:10px 14px}
+.skc .fm label.l{display:block;font-size:14px;font-weight:700;margin-bottom:8px}
+.skc .fm input[type=text],.skc .fm input[type=tel],.skc .fm input[type=email],.skc .fm input[type=number],.skc .fm select,.skc .fm textarea{width:100%;height:50px;border:1px solid var(--line);border-radius:12px;padding:0 16px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;appearance:none}
+.skc .fm select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%235b6b6e' stroke-width='1.5'/%3E%3C/svg%3E") right 16px center/11px no-repeat;padding-right:40px}
+.skc .fm textarea{height:104px;padding:14px 16px;resize:vertical;line-height:1.6}
+.skc .fm input:focus,.skc .fm select:focus,.skc .fm textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(42,133,128,.12)}
+.skc .fm .err input,.skc .fm .err select,.skc .fm .err textarea,.skc .fm .err .chips{border-color:#e0525a!important}
+.skc .fm .em{display:none;margin-top:6px;font-size:12.5px;color:#e0525a}
+.skc .fm .err .em{display:block}
+.skc .fm .chips{display:flex;flex-wrap:wrap;gap:8px;border:1px solid transparent;border-radius:14px}
+.skc .fm .chips label{cursor:pointer;display:inline-block!important;width:auto!important;margin:0!important;float:none!important;font-weight:inherit}
+.skc .fm .frow::before,.skc .fm .frow::after,.skc .fm .chips::before,.skc .fm .chips::after{display:none!important;content:none!important}
+.skc .fm label.l{float:none!important;width:auto!important}
+.skc .fm .chips input{position:absolute;opacity:0;pointer-events:none}
+.skc .fm .chips span{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:14px;font-weight:700;color:var(--ink);transition:all .15s}
+.skc .fm .chips input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.skc .fm .sub{margin-top:12px;padding:18px;border-radius:14px;background:#f5f9f9;border:1px dashed var(--line);display:none}
+.skc .fm .sub.on{display:block}
+.skc .fm .sub .l{font-size:13px!important}
+.skc .fm .agree{margin-top:18px;padding:16px 18px;border-radius:14px;background:#f5f8f8;font-size:12.5px;color:var(--sub);line-height:1.7}
+.skc .fm .agree label{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+.skc .fm .agree input{width:18px;height:18px;accent-color:var(--ac)}
+.skc .fm .sbm{margin-top:18px;width:100%;height:58px;border:0;border-radius:999px;background:var(--ac);color:#fff;font:inherit;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 14px 30px rgba(42,133,128,.3);transition:transform .15s,background .2s}
+.skc .fm .sbm:hover{background:#23736f;transform:translateY(-2px)}
+.skc .fm .sbm:disabled{opacity:.6;cursor:default;transform:none}
+.skc .ew{position:relative}
+.skc .sg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 34px rgba(8,22,26,.12);padding:6px;display:none;max-height:260px;overflow:auto}
+.skc .sg.on{display:block}
+.skc .sg li{padding:10px 12px;border-radius:8px;font-size:14px;cursor:pointer;color:var(--ink)}
+.skc .sg li b{font-weight:800}
+.skc .sg li.ac,.skc .sg li:hover{background:#e8f3f1}
+.skc .done{display:none;text-align:center;padding:60px 20px}
+.skc .done.on{display:block}
+.skc .done b{display:block;font-size:24px;font-weight:900}
+.skc .done p{margin-top:10px;color:var(--sub)}
+@media(max-width:960px){.skc{padding:110px 16px 80px}.skc .box{grid-template-columns:1fr}.skc .cal{position:static}.skc .fm .frow{grid-template-columns:1fr;gap:0}.skc .card{padding:24px 20px}}
+</style>
+<div class="sk-imweb-wrap">
+<section class="skc" id="consult">
+  <div class="hd"><span class="ey">CONTACT</span><h2>저희는 <em>대표가 직접</em> 연락드립니다<br>소중한 인연이 되어 드릴 것을<br class="mbr"> 약속드리겠습니다</h2></div>
+  <div class="box">
+    <div class="card cal">
+      <div class="ct">희망 상담 일정 <small>(선택)</small></div>
+      <div class="mh"><button type="button" class="pv" aria-label="이전 달">‹</button><b class="mt"></b><button type="button" class="nx" aria-label="다음 달">›</button></div>
+      <div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+      <div class="dd"></div>
+      <div class="tlr"><div class="tl">희망 시간</div><div class="seg"><button type="button" data-p="day" class="on">주간</button><button type="button" data-p="eve">저녁 6시~9시</button></div></div>
+      <div class="ts"></div>
+      <div class="tl tl2">직접 입력 <span class="tlh">- 오후 9시 전으로 편하신 시간대를 말씀해 주세요.</span></div>
+      <input type="text" class="tx" placeholder="예) 00월 00일 00시" maxlength="40">
+      <div class="pick">날짜와 시간을 선택해 주세요.</div>
+      <p class="nt">선택하신 일정을 바탕으로 대표가 직접 연락드려 조율합니다.</p>
+    </div>
+    <div class="card">
+      <form class="fm" novalidate>
+        <div class="ct">상담 정보 <small><span class="req">*</span> 필수 입력</small></div>
+        <div class="frow">
+          <div class="f" data-r><label class="l">이름 · 담당자명<span class="req">*</span></label><input type="text" name="name" placeholder="홍길동"><p class="em">이름을 입력해 주세요.</p></div>
+          <div class="f" data-r><label class="l">회사 · 브랜드명<span class="req">*</span></label><input type="text" name="company" placeholder="숏제이"><p class="em">회사 · 브랜드명을 입력해 주세요.</p></div>
+        </div>
+        <div class="frow">
+          <div class="f" data-r data-t="tel"><label class="l">연락처<span class="req">*</span></label><input type="tel" name="phone" placeholder="010-0000-0000" inputmode="tel"><p class="em">연락 가능한 번호를 입력해 주세요.</p></div>
+          <div class="f" data-r data-t="email"><label class="l">이메일<span class="req">*</span></label><div class="ew"><input type="email" name="email" placeholder="example@email.com" autocomplete="off"><ul class="sg"></ul></div><p class="em">이메일을 정확히 입력해 주세요.</p></div>
+        </div>
+        <div class="frow r2"><div class="f" data-r><label class="l">예산<span class="req">*</span></label>
+          <input type="text" name="budget" placeholder="예) 월 300만 원"><p class="em">예산을 입력해 주세요.</p></div>
+        <div class="f" data-r data-g="service"><label class="l">문의 서비스<span class="req">*</span></label>
+          <div class="chips"><label><input type="radio" name="service" value="숏폼 풀패키지"><span>숏폼 풀패키지</span></label><label><input type="radio" name="service" value="숏폼 편집"><span>숏폼 편집</span></label><label><input type="radio" name="service" value="메타 광고"><span>메타 광고</span></label></div>
+          <p class="em">문의하실 서비스를 선택해 주세요.</p>
+        </div></div>
+        <div class="f"><label class="l">숏제이를 알게 된 경로</label>
+          <div class="chips"><label><input type="radio" name="route" value="네이버 검색 광고"><span>네이버 검색 광고</span></label><label><input type="radio" name="route" value="인스타그램"><span>인스타그램</span></label><label><input type="radio" name="route" value="유튜브"><span>유튜브</span></label><label><input type="radio" name="route" value="지인 소개"><span>지인 소개</span></label></div></div>
+        <div class="f"><label class="l">상담 내용</label><textarea name="message" placeholder="해결하고 싶은 고민을 편하게 남겨주세요."></textarea></div>
+        <div class="agree" data-r data-g="agree">
+          수집 항목: 이름, 회사·브랜드명, 연락처, 이메일, 예산, 문의 서비스, 상담 내용<br>이용 목적: 상담 신청 확인 및 상담 연락 &nbsp;·&nbsp; 보유 기간: 상담 완료 후 1년<br>동의를 거부하실 수 있으며, 이 경우 상담 신청이 제한됩니다.
+          <label><input type="checkbox" name="agree"> 개인정보 수집 및 이용에 동의합니다.<span class="req">*</span></label><p class="em">개인정보 수집 및 이용에 동의해 주세요.</p>
+        </div>
+        <button type="submit" class="sbm">무료 상담 신청하기</button>
+      </form>
+      <div class="done"><b>상담 신청이 완료되었습니다.</b><p>확인 후 대표가 직접 빠르게 연락드리겠습니다.</p></div>
+    </div>
+  </div>
+</section>
+</div>
+<script>(function(){var g=document.getElementById('sk-gnb');if(g){var fx=function(){if(!g.classList.contains('sc'))g.classList.add('sc')};fx();new MutationObserver(fx).observe(g,{attributes:true,attributeFilter:['class']})}})();
+(function(){var R=document.querySelector('.skc');if(!R||R.dataset.init)return;R.dataset.init=1;
+var ENDPOINT='https://formsubmit.co/ajax/kim337755@naver.com';
+var now=new Date();now.setHours(0,0,0,0);var y=now.getFullYear(),m=now.getMonth(),sel=null,tm=null;
+var tx=R.querySelector('.cal .tx'),dd=R.querySelector('.dd'),mt=R.querySelector('.mt'),ts=R.querySelector('.ts'),pk=R.querySelector('.pick'),pv=R.querySelector('.pv'),nx=R.querySelector('.nx');
+var TD={day:['10:00','11:00','12:00','14:00','15:00','16:00','17:00'],eve:['18:00','19:00','20:00','21:00']},TP='day',TIMES=TD.day;
+R.querySelectorAll('.cal .seg button').forEach(function(b){b.onclick=function(){TP=b.getAttribute('data-p');TIMES=TD[TP];R.querySelectorAll('.cal .seg button').forEach(function(x){x.classList.toggle('on',x===b)});times()}});
+function fmt(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ('+'일월화수목금토'[d.getDay()]+')'}
+function draw(){mt.textContent=y+'년 '+(m+1)+'월';pv.disabled=(y===now.getFullYear()&&m===now.getMonth());dd.innerHTML='';
+ var f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(var i=0;i<f;i++)dd.appendChild(document.createElement('span'));
+ for(var d=1;d<=n;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;var dt=new Date(y,m,d);
+  if(dt<=now||dt.getDay()===0||dt.getDay()===6)b.disabled=true;if(+dt===+now)b.classList.add('td');if(sel&&+dt===+sel)b.classList.add('on');
+  b.onclick=function(){sel=dt;draw();upd()};dd.appendChild(b)})(d)}}
+function times(){ts.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel;if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;tx.value='';times();upd()};ts.appendChild(b)})}
+function upd(){times();var c=(tx.value||'').trim();var t2=c||tm;pk.textContent=sel?(fmt(sel)+(t2?' · '+t2:' · 시간을 선택해 주세요')):(c?'희망 시간 · '+c:'날짜와 시간을 선택해 주세요.')}
+tx.addEventListener('input',function(){if(tx.value.trim())tm=null;upd()});
+pv.onclick=function(){m--;if(m<0){m=11;y--}draw()};nx.onclick=function(){m++;if(m>11){m=0;y++}draw()};draw();upd();
+var F=R.querySelector('.fm');
+(function(){var I=F.querySelector('input[name=email]'),L=F.querySelector('.sg'),D=['naver.com','gmail.com','daum.net','hanmail.net','kakao.com','nate.com','outlook.com','icloud.com'],k=-1,items=[];
+function hide(){L.classList.remove('on');k=-1}
+function show(){var v=I.value,at=v.indexOf('@');if(at<1){hide();return}var id=v.slice(0,at),dm=v.slice(at+1).toLowerCase();items=D.filter(function(d){return d.indexOf(dm)===0&&d!==dm});if(!items.length){hide();return}
+ L.innerHTML=items.map(function(d,i){return '<li data-i="'+i+'">'+id.replace(/[<>&]/g,'')+'@<b>'+d+'</b></li>'}).join('');k=-1;L.classList.add('on')}
+function pick(i){var v=I.value;I.value=v.slice(0,v.indexOf('@')+1)+items[i];hide();I.dispatchEvent(new Event('input',{bubbles:true}))}
+I.addEventListener('input',show);I.addEventListener('focus',show);I.addEventListener('blur',function(){setTimeout(hide,150)});
+L.addEventListener('mousedown',function(e){var li=e.target.closest('li');if(li){e.preventDefault();pick(+li.getAttribute('data-i'))}});
+I.addEventListener('keydown',function(e){if(!L.classList.contains('on'))return;var n=items.length;if(e.key==='ArrowDown'){k=(k+1)%n}else if(e.key==='ArrowUp'){k=(k-1+n)%n}else if(e.key==='Enter'&&k>=0){e.preventDefault();pick(k);return}else if(e.key==='Escape'){hide();return}else return;e.preventDefault();[].forEach.call(L.children,function(li,i){li.classList.toggle('ac',i===k)})});})();
+F.querySelectorAll('input[name=service]').forEach(function(r){r.onchange=function(){F.querySelectorAll('.sub').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===r.value)})}});
+function val(f){var g=f.getAttribute('data-g');if(g==='agree')return F.agree.checked;if(g){var c=f.querySelector('input:checked');return !!c}var i=f.querySelector('input,select,textarea');var v=(i.value||'').trim();
+ if(f.getAttribute('data-t')==='tel')return /^[0-9\-+ ]{9,}$/.test(v);if(f.getAttribute('data-t')==='email')return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);return !!v}
+F.addEventListener('input',function(e){var f=e.target.closest('[data-r],[data-t]');if(f&&f.classList.contains('err')&&val(f))f.classList.remove('err')});
+F.addEventListener('change',function(e){var f=e.target.closest('[data-r]');if(f&&f.classList.contains('err')&&val(f))f.classList.remove('err')});
+F.onsubmit=function(e){e.preventDefault();var bad=null;F.querySelectorAll('[data-r],[data-t]').forEach(function(f){if(f.closest('.sub')&&!f.closest('.sub').classList.contains('on'))return;if(!f.hasAttribute('data-r')&&!(f.querySelector('input')||{}).value)return;var ok=val(f);f.classList.toggle('err',!ok);if(!ok&&!bad)bad=f});
+ if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return}
+ var g=function(n){var e=F.querySelector('[name='+n+']:checked')||F.querySelector('[name='+n+']');return e&&e.type!=='radio'&&e.type!=='checkbox'?(e.value||'').trim():(e&&e.checked?e.value:'')};
+ var fd={'_subject':'[숏제이 상담 신청] '+g('company')+' / '+g('name'),'_template':'table','_captcha':'false',
+ '이름·담당자명':g('name'),'회사·브랜드명':g('company'),'연락처':g('phone'),'이메일':g('email'),'예산':g('budget'),'문의 서비스':g('service'),
+ '희망 상담 일정':(function(){var c=(tx.value||'').trim(),t2=c||tm;return sel?(fmt(sel)+(t2?' '+t2:'')):(c||'미선택')})(),'알게 된 경로':g('route')||'-','상담 내용':g('message')||'-','개인정보 동의':'동의함'};if(g('email'))fd['_replyto']=g('email');
+ var btn=F.querySelector('.sbm');btn.disabled=true;btn.textContent='신청 중...';
+ function ok(){F.style.display='none';R.querySelector('.done').classList.add('on')}
+ if(!ENDPOINT){ok();return}
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;ok()}).catch(function(){btn.disabled=false;btn.textContent='무료 상담 신청하기';alert('신청 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')})};
+})();</script>
+
+</body></html>
