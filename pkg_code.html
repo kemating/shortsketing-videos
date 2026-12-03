@@ -620,35 +620,28 @@ layout();upd();var lsn=false;function on_(){if(!lsn&&!locked){lsn=true;addEventL
 <script>(function(){var h=document.querySelector('.sk-ppr .head');if(!h||h.dataset.init)return;h.dataset.init=1;
 if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){h.classList.add('on');o.disconnect()}})},{threshold:.4}).observe(h)}else h.classList.add('on')})();</script>
 
-<!-- [10] 진행 과정 6단계 -->
+<!-- [풀패키지] 진행 과정 -->
 <style>
-.sk-proc{background:#fff}
-.sk-proc .list{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:70px;position:relative}
-.sk-proc .list::before{content:'';position:absolute;top:31px;left:8%;right:8%;height:2px;background:repeating-linear-gradient(90deg,#c7d2e4 0 8px,transparent 8px 16px)}
-.sk-proc .st{text-align:center;position:relative}
-.sk-proc .st .n{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;color:var(--ac-ink);position:relative;z-index:1;transition:.18s}
-.sk-proc .st:hover .n{background:var(--blue);color:var(--on);border-color:var(--blue);box-shadow:0 12px 26px rgba(var(--glow),.35)}
-.sk-proc .st h3{font-size:18px;font-weight:800;margin:20px 0 8px;letter-spacing:-.02em}
-.sk-proc .st p{font-size:14px;color:var(--gray)}
-@media(max-width:960px){.sk-proc .list{grid-template-columns:1fr 1fr;gap:34px 16px}.sk-proc .list::before{display:none}}
+.skf{margin-top:56px;display:flex;align-items:stretch;gap:10px;text-align:left}
+.skf .sv{position:relative;flex:1;min-width:0;border-radius:24px;padding:28px 22px 26px;background:#f3f8f8;border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.skf .sv:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(15,35,40,.08)}
+.skf .sv.on2{background:var(--navy);border:0;color:#fff;background-image:radial-gradient(260px 180px at 100% 0%,rgba(42,133,128,.55),transparent 70%)}
+.skf .sv .no{position:absolute;top:22px;right:22px;font-size:12px;font-weight:900;letter-spacing:.1em;color:var(--blue)}
+.skf .sv.on2 .no{color:var(--blue2)}
+.skf .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#34a59d,#1b6f6a);box-shadow:0 10px 22px rgba(42,133,128,.3)}
+.skf .ic svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.skf .sv h3{margin-top:20px;font-size:20px;font-weight:900;letter-spacing:-.02em;word-break:keep-all}
+.skf .sv p{margin-top:8px;font-size:14.5px;line-height:1.6;color:var(--gray);word-break:keep-all}
+.skf .sv.on2 p{color:rgba(255,255,255,.65)}
+.skf .ar{align-self:center;font-style:normal;font-weight:900;color:var(--blue);font-size:18px}
+.skf.six .sv{padding:26px 18px 24px}.skf.six .sv h3{font-size:19px}.skf.six .sv p{font-size:14px}
+@media(max-width:960px){.skf{flex-direction:column}.skf .ar{transform:rotate(90deg)}}
 </style>
-<section class="sk sk-proc sec">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="eyebrow">Process</span>
-      <h2 class="sk_h2">진행 과정 섹션 헤드라인</h2>
-    </div>
-    <div class="list">
-      <div class="st reveal"><div class="n">01</div><h3>단계 이름</h3><p>단계 설명 한 줄</p></div>
-      <div class="st reveal"><div class="n">02</div><h3>단계 이름</h3><p>단계 설명 한 줄</p></div>
-      <div class="st reveal"><div class="n">03</div><h3>단계 이름</h3><p>단계 설명 한 줄</p></div>
-      <div class="st reveal"><div class="n">04</div><h3>단계 이름</h3><p>단계 설명 한 줄</p></div>
-      <div class="st reveal"><div class="n">05</div><h3>단계 이름</h3><p>단계 설명 한 줄</p></div>
-      <div class="st reveal"><div class="n">06</div><h3>단계 이름</h3><p>단계 설명 한 줄</p></div>
-    </div>
-  </div>
-</section>
-
+<style>.sk-pproc{background:#fff;padding:130px 0;color:var(--ink)}.sk-pproc .head{text-align:center}.sk-pproc h2{font-size:clamp(30px,3.8vw,48px);font-weight:900;letter-spacing:-.035em;line-height:1.3}.sk-pproc h2 em{font-style:normal;color:var(--ac-ink)}.sk-pproc .head p{margin-top:16px;font-size:17px;color:var(--gray)}@media(max-width:960px){.sk-pproc{padding:90px 0}}</style>
+<section class="sk sk-pproc"><div class="wrap">
+  <div class="head reveal"><span class="eyebrow">Process</span><h2>풀패키지는 <em>이렇게 진행됩니다</em></h2><p>분석부터 성과 피드백까지, 매달 이 과정을 반복하며 채널을 키웁니다.</p></div>
+  <div class="skf six"><div class="sv reveal"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M8.5 12v-1.5M11 12V9M13.5 12v-2.5"/></svg></div><h3>사업체 분석</h3><p>업종 · 고객 · 경쟁 채널을 분석해 방향을 잡습니다.</p></div><i class="ar">→</i><div class="sv reveal"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 11h6M9 15h4"/></svg></div><h3>콘텐츠 기획</h3><p>릴스 · 쇼츠 · 카드뉴스 기획안을 만듭니다.</p></div><i class="ar">→</i><div class="sv reveal"><span class="no">03</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="11" rx="3"/><path d="M16 11l5-3v9l-5-3"/></svg></div><h3>촬영</h3><p>기획에 맞춰 현장을 직접 방문해 촬영합니다.</p></div><i class="ar">→</i><div class="sv reveal"><span class="no">04</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18M8.5 15.5L20 6"/></svg></div><h3>편집 · 제작</h3><p>영상 편집과 카드뉴스를 브랜드 톤에 맞게 제작합니다.</p></div><i class="ar">→</i><div class="sv reveal"><span class="no">05</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg></div><h3>업로드 · 운영</h3><p>인스타 · 유튜브에 업로드하고 채널을 관리합니다.</p></div><i class="ar">→</i><div class="sv reveal on2"><span class="no">06</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 15l4-4 3 3 6-7"/><path d="M15 7h4v4"/></svg></div><h3>성과 피드백</h3><p>성과를 확인하고 다음 콘텐츠 방향을 함께 잡습니다.</p></div></div>
+</div></section>
 <!-- [12] 최종 CTA: 남색 그라데이션 + 떠다니는 알림 카드 -->
 <style>
 .sk-cta{background:radial-gradient(800px 500px at 80% 50%,rgba(var(--glow),.5),transparent 60%),var(--navy);color:#fff}
