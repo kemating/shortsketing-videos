@@ -185,4 +185,4 @@ F.onsubmit=function(e){e.preventDefault();var bad=null;F.querySelectorAll('[data
  fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;ok()}).catch(function(){btn.disabled=false;btn.textContent='무료 상담 신청하기';alert('신청 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')})};
 })();</script>
 <!-- [모바일 보정] PC 영향 없음 -->
-<style>.device_type_m .mobile_section_first{padding-top:0!important}@media(max-width:767px){.skc .fm .frow.r2{grid-template-columns:1fr}}</style>
+<style>@media(max-width:991px){.doz_sys.new_header_overlay_mobile>.section_first.mobile_section_first,.doz_sys.new_header_overlay_mobile>section>.section_first.mobile_section_first,.doz_sys.new_header_overlay_mobile .section_wrap.section_first.mobile_section_first{padding-top:0!important}}@media(max-width:767px){.skc .fm .frow.r2{grid-template-columns:1fr}}</style>
