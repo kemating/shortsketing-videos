@@ -1,4 +1,6 @@
 <style>#doz_footer ._use_address,#doz_footer ._use_owner_collnum{display:none!important}</style>
+<style>#doz_footer_wrap{margin-top:-2px;position:relative;z-index:1}#doz_footer .footer-company-info__item.sk-hide{display:none!important}</style>
+<script>(function(){function h(){document.querySelectorAll('#doz_footer .footer-company-info__item').forEach(function(e){var t=(e.textContent||'').replace(/\s/g,'');if(/^(사업장주소|주소|연락처|전화번호|대표전화)/.test(t))e.classList.add('sk-hide')})}h();document.addEventListener('DOMContentLoaded',h);window.addEventListener('load',h);setTimeout(h,1500)})();</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 .sk-imweb-wrap{margin:0 calc(50% - 50vw);width:100vw;overflow-x:clip;line-height:1.5}
@@ -37,12 +39,18 @@
 .skc .cal .dd button:hover:not(:disabled){background:#e8f3f1}
 .skc .cal .dd button:disabled{color:#c3cccb;cursor:default}
 .skc .cal .dd button.on{background:var(--navy);color:#fff}
-.skc .cal .dd button.td{box-shadow:inset 0 0 0 1px var(--ac2)}
+.skc .cal button:focus{outline:none}.skc .cal button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
 .skc .cal .tl{margin-top:20px;font-size:14px;font-weight:700}
 .skc .cal .ts{margin:10px 0 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
 .skc .cal .ts button{padding:9px 0;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .skc .cal .ts button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .skc .cal .ts button:disabled{opacity:.35;cursor:default}
+.skc .cal .tlr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:20px}
+.skc .cal .tlr .tl{margin-top:0!important}
+.skc .cal .seg{display:inline-flex;padding:3px;border-radius:999px;background:#f1f4f5;border:1px solid var(--line)}
+.skc .cal .seg button{border:0;background:none;font:inherit;font-size:12px;font-weight:700;color:var(--sub);padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.skc .cal .seg button.on{background:var(--ac);color:#fff}
+.skc .cal .tlh{font-size:12px;font-weight:500;color:var(--sub);margin-left:2px}
 .skc .cal .pick{margin-top:18px;padding:14px 16px;border-radius:14px;background:#f1f8f7;font-size:14px;font-weight:700;color:var(--ac);min-height:48px}
 .skc .cal .nt{margin-top:10px;font-size:12.5px;color:var(--sub)}
 /* 폼 */
@@ -95,9 +103,9 @@
       <div class="mh"><button type="button" class="pv" aria-label="이전 달">‹</button><b class="mt"></b><button type="button" class="nx" aria-label="다음 달">›</button></div>
       <div class="wk"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
       <div class="dd"></div>
-      <div class="tl">희망 시간</div>
+      <div class="tlr"><div class="tl">희망 시간</div><div class="seg"><button type="button" data-p="day" class="on">주간</button><button type="button" data-p="eve">저녁 7시~9시</button></div></div>
       <div class="ts"></div>
-      <div class="tl tl2">직접 입력</div>
+      <div class="tl tl2">직접 입력 <span class="tlh">- 오후 9시 전으로 편하신 시간대를 말씀해 주세요.</span></div>
       <input type="text" class="tx" placeholder="예) 00월 00일 00시" maxlength="40">
       <div class="pick">날짜와 시간을 선택해 주세요.</div>
       <p class="nt">선택하신 일정을 바탕으로 대표가 직접 연락드려 조율합니다.</p>
@@ -138,14 +146,17 @@
 var ENDPOINT='https://formsubmit.co/ajax/kim337755@naver.com';
 var now=new Date();now.setHours(0,0,0,0);var y=now.getFullYear(),m=now.getMonth(),sel=null,tm=null;
 var tx=R.querySelector('.cal .tx'),dd=R.querySelector('.dd'),mt=R.querySelector('.mt'),ts=R.querySelector('.ts'),pk=R.querySelector('.pick'),pv=R.querySelector('.pv'),nx=R.querySelector('.nx');
-var TIMES=['10:00','11:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+var TD={day:['10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00'],eve:['19:00','20:00','21:00']},TP='day',TIMES=TD.day;
+R.querySelectorAll('.cal .seg button').forEach(function(b){b.onclick=function(){TP=b.getAttribute('data-p');TIMES=TD[TP];R.querySelectorAll('.cal .seg button').forEach(function(x){x.classList.toggle('on',x===b)});times()}});
 function fmt(d){return d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ('+'일월화수목금토'[d.getDay()]+')'}
 function draw(){mt.textContent=y+'년 '+(m+1)+'월';pv.disabled=(y===now.getFullYear()&&m===now.getMonth());dd.innerHTML='';
  var f=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();for(var i=0;i<f;i++)dd.appendChild(document.createElement('span'));
  for(var d=1;d<=n;d++){(function(d){var b=document.createElement('button');b.type='button';b.textContent=d;var dt=new Date(y,m,d);
-  if(dt<=now||dt.getDay()===0||dt.getDay()===6)b.disabled=true;if(+dt===+now)b.classList.add('td');if(sel&&+dt===+sel)b.classList.add('on');
+  if(dt<now||dt.getDay()===0||dt.getDay()===6||(+dt===+now&&!left()))b.disabled=true;if(sel&&+dt===+sel)b.classList.add('on');
   b.onclick=function(){sel=dt;draw();upd()};dd.appendChild(b)})(d)}}
-function times(){ts.innerHTML='';TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel;if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;tx.value='';times();upd()};ts.appendChild(b)})}
+function past(t){if(!sel||+sel!==+now)return false;var d=new Date(),h=+t.split(':')[0];return h*60<=d.getHours()*60+d.getMinutes()}
+function left(){return TD.day.concat(TD.eve).some(function(t){var d=new Date();return +t.split(':')[0]*60>d.getHours()*60+d.getMinutes()})}
+function times(){ts.innerHTML='';if(tm&&past(tm))tm=null;TIMES.forEach(function(t){var b=document.createElement('button');b.type='button';b.textContent=t;b.disabled=!sel||past(t);if(t===tm)b.classList.add('on');b.onclick=function(){tm=t;tx.value='';times();upd()};ts.appendChild(b)})}
 function upd(){times();var c=(tx.value||'').trim();var t2=c||tm;pk.textContent=sel?(fmt(sel)+(t2?' · '+t2:' · 시간을 선택해 주세요')):(c?'희망 시간 · '+c:'날짜와 시간을 선택해 주세요.')}
 tx.addEventListener('input',function(){if(tx.value.trim())tm=null;upd()});
 pv.onclick=function(){m--;if(m<0){m=11;y--}draw()};nx.onclick=function(){m++;if(m>11){m=0;y++}draw()};draw();upd();
