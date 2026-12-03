@@ -563,8 +563,11 @@ function fmt(k,n){if(k==='views')return Math.round(n).toLocaleString('en-US');if
 function anim(){cancelAnimationFrame(raf);var s=S[cur],from={},to={},t0=performance.now(),D=1100;K.forEach(function(k){from[k]=V[k];to[k]=+s.getAttribute('data-'+k)});
 (function f(n){var p=Math.min(1,(n-t0)/D);p=1-Math.pow(1-p,3);K.forEach(function(k){V[k]=from[k]+(to[k]-from[k])*p;E[k].textContent=fmt(k,V[k])});if(p<1)raf=requestAnimationFrame(f);else K.forEach(function(k){var t=s.getAttribute('data-t-'+k);if(t)E[k].textContent=t})})(t0)}
 function go(i){cur=(i+N)%N;tr.style.transform='translateX('+(-100*cur)+'%)';if(seen)anim()}
-r.querySelector('.ctl .p').addEventListener('click',function(){go(cur-1)});r.querySelector('.ctl .n').addEventListener('click',function(){go(cur+1)});
-var x0=null;tr.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});tr.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1));x0=null});
+r.querySelector('.ctl .p').addEventListener('click',function(){early=false;go(cur-1);runA()});r.querySelector('.ctl .n').addEventListener('click',function(){early=false;go(cur+1);runA()});
+var x0=null;tr.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});tr.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){early=false;go(cur+(dx<0?1:-1));runA()}x0=null});
+var AT=null,vis=false,hov=false,early=true;function stopA(){clearInterval(AT);clearTimeout(AT);AT=null}function runA(){stopA();if(!(N>1&&vis&&!document.hidden))return;if(early)AT=setTimeout(function(){early=false;go(cur+1);runA()},3000);else AT=setInterval(function(){if(hov)return;go(cur+1)},2500)}
+r.querySelector('.shot').addEventListener('mouseenter',function(){hov=true});r.querySelector('.shot').addEventListener('mouseleave',function(){hov=false;runA()});document.addEventListener('visibilitychange',runA);
+if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;runA()})},{threshold:.3}).observe(r);
 function start(){if(seen)return;seen=true;anim()}
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){start();io.disconnect()}})},{threshold:.35});io.observe(r.querySelector('.big'))}else start()})();</script>
 
