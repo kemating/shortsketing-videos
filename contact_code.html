@@ -1,6 +1,7 @@
 <style>#doz_footer ._use_address,#doz_footer ._use_owner_collnum{display:none!important}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
+#sk-gnb{background:rgba(8,22,26,.94)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .sk-imweb-wrap{margin:0 calc(50% - 50vw);width:100vw;overflow-x:clip;line-height:1.5}
 .skc{--ink:#0d1b1e;--sub:#5b6b6e;--line:#d9e4e3;--ac:#2a8580;--ac2:#74bdb8;--navy:#08161a;font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef6f5,#f8fbfb);padding:150px 24px 120px;-webkit-font-smoothing:antialiased}
 .skc *{box-sizing:border-box;margin:0;padding:0}
@@ -161,5 +162,5 @@ F.onsubmit=function(e){e.preventDefault();var bad=null;F.querySelectorAll('[data
  var btn=F.querySelector('.sbm');btn.disabled=true;btn.textContent='신청 중...';
  function ok(){F.style.display='none';R.querySelector('.done').classList.add('on')}
  if(!ENDPOINT){ok();return}
- fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)}).then(function(r){if(!r.ok)throw 0;ok()}).catch(function(){btn.disabled=false;btn.textContent='무료 상담 신청하기';alert('신청 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')})};
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;ok()}).catch(function(){btn.disabled=false;btn.textContent='무료 상담 신청하기';alert('신청 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')})};
 })();</script>
