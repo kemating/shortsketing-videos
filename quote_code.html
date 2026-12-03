@@ -1,5 +1,5 @@
 <style>#doz_footer ._use_address,#doz_footer ._use_owner_collnum{display:none!important}</style>
-<style>#doz_footer_wrap{margin-top:-2px;position:relative;z-index:1}</style>
+<style>#doz_footer_wrap{margin-top:-2px;position:relative;z-index:1}#doz_footer_wrap::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:#08161a;pointer-events:none}</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>.sk-imweb-wrap{margin:0 calc(50% - 50vw);width:100vw;overflow-x:clip;line-height:1.5}.sk-imweb-wrap h1,.sk-imweb-wrap h2,.sk-imweb-wrap h3,.sk-imweb-wrap h4{line-height:inherit;font-family:inherit}</style>
 <div class="sk-imweb-wrap"><style>
@@ -92,3 +92,5 @@ setInterval(function(){var s_=ps[j].closest('.sk');if(document.hidden||(s_&&s_.c
 <script>(function(){function go(){var els=document.querySelectorAll('.q-wrap .reveal:not([data-q])');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(el){el.setAttribute('data-q','1');io.observe(el)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();setTimeout(go,800);
 document.querySelectorAll('.q-wrap .head').forEach(function(h){if('IntersectionObserver' in window)new IntersectionObserver(function(es,o){es.forEach(function(x){if(x.isIntersecting){h.classList.add('on');o.disconnect()}})},{threshold:.3}).observe(h);else h.classList.add('on')})})();</script>
 </div>
+<!-- [모바일 보정] PC 영향 없음 -->
+<style>.device_type_m .mobile_section_first{padding-top:0!important}@media(max-width:767px){.sk-cta .btns{flex-direction:column;align-items:stretch;max-width:340px}.sk-cta .btns .sk_btn{justify-content:center;text-align:center;width:100%;box-sizing:border-box}.sk-cta .vzB .stg{transform:translate(-50%,-50%) scale(.52)}}</style>
