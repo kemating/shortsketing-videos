@@ -142,7 +142,19 @@
 </div>
 <script>(function(){var g=document.getElementById('sk-gnb');if(g){var fx=function(){if(!g.classList.contains('sc'))g.classList.add('sc')};fx();new MutationObserver(fx).observe(g,{attributes:true,attributeFilter:['class']})}})();
 (function(){var R=document.querySelector('.skc');if(!R||R.dataset.init)return;R.dataset.init=1;
-var ENDPOINT='https://formsubmit.co/ajax/kim337755@naver.com';
+function imweb(fd){return new Promise(function(res,rej){
+ var IF=document.querySelector('form[id^="addFormw"]');if(!IF||typeof SITE_FORM==='undefined'){rej();return}
+ var W=IF.id.replace('addForm',''),root=IF.closest('._widget_data')||document;
+ var grp=function(t){return [].filter.call(IF.querySelectorAll('.form-group'),function(g){var l=g.querySelector('label');return l&&l.textContent.replace(/\s/g,'')===t.replace(/\s/g,'')})[0]};
+ var put=function(t,v){var g=grp(t);if(!g)return;var i=g.querySelector('textarea,input[type=text]');if(!i)return;i.value=v||'';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}))};
+ put('이름',fd.name);put('회사·브랜드명',fd.company);put('이메일',fd.email);put('문의 서비스',fd.service);put('예산',fd.budget);put('희망 상담 일정',fd.when);put('알게 된 경로',fd.route);put('상담 내용',fd.message);
+ var d=(fd.phone||'').replace(/\D/g,''),pp;if(d.indexOf('02')===0){pp=[d.slice(0,2),d.slice(2,d.length-4),d.slice(-4)]}else{pp=[d.slice(0,3),d.slice(3,d.length-4),d.slice(-4)]}
+ var pg=grp('연락처');if(pg){var ps=pg.querySelectorAll('input');for(var k=0;k<3&&k<ps.length;k++)ps[k].value=pp[k]||''}
+ var okM=document.getElementById('input_form_complete_modal_'+W),erM=document.getElementById('input_form_error_modal_'+W);
+ var vis=function(m){return m&&getComputedStyle(m).display!=='none'};
+ var clean=function(){try{SITE_FORM.hideModal()}catch(e){}[okM,erM].forEach(function(m){if(m)m.style.display='none'});document.querySelectorAll('.modal-backdrop').forEach(function(b){b.remove()});document.body.classList.remove('modal-open')};
+ var btn=root.querySelector('._input_form_submit');if(!btn){rej();return}btn.click();
+ var n=0,t=setInterval(function(){n++;if(vis(okM)){clearInterval(t);clean();res()}else if(vis(erM)){clearInterval(t);var m=(erM.querySelector('p')||{}).textContent;clean();rej((m||'').trim())}else if(n>150){clearInterval(t);clean();rej()}},100)})}
 var now=new Date();now.setHours(0,0,0,0);var y=now.getFullYear(),m=now.getMonth(),sel=null,tm=null;
 var tx=R.querySelector('.cal .tx'),dd=R.querySelector('.dd'),mt=R.querySelector('.mt'),ts=R.querySelector('.ts'),pk=R.querySelector('.pick'),pv=R.querySelector('.pv'),nx=R.querySelector('.nx');
 var TD={day:['10:00','11:00','12:00','14:00','15:00','16:00','17:00','18:00'],eve:['19:00','20:00','21:00']},TP='day',TIMES=TD.day;
@@ -176,13 +188,12 @@ F.addEventListener('change',function(e){var f=e.target.closest('[data-r]');if(f&
 F.onsubmit=function(e){e.preventDefault();var bad=null;F.querySelectorAll('[data-r],[data-t]').forEach(function(f){if(f.closest('.sub')&&!f.closest('.sub').classList.contains('on'))return;if(!f.hasAttribute('data-r')&&!(f.querySelector('input')||{}).value)return;var ok=val(f);f.classList.toggle('err',!ok);if(!ok&&!bad)bad=f});
  if(bad){bad.scrollIntoView({behavior:'smooth',block:'center'});return}
  var g=function(n){var e=F.querySelector('[name='+n+']:checked')||F.querySelector('[name='+n+']');return e&&e.type!=='radio'&&e.type!=='checkbox'?(e.value||'').trim():(e&&e.checked?e.value:'')};
- var fd={'_subject':'[숏제이 상담 신청] '+g('company')+' / '+g('name'),'_template':'table','_captcha':'false',
- '이름·담당자명':g('name'),'회사·브랜드명':g('company'),'연락처':g('phone'),'이메일':g('email'),'예산':g('budget'),'문의 서비스':g('service'),
- '희망 상담 일정':(function(){var c=(tx.value||'').trim(),t2=c||tm;return sel?(fmt(sel)+(t2?' '+t2:'')):(c||'미선택')})(),'알게 된 경로':g('route')||'-','상담 내용':g('message')||'-','개인정보 동의':'동의함'};if(g('email'))fd['_replyto']=g('email');
+ var fd={name:g('name'),company:g('company'),phone:g('phone'),email:g('email'),budget:g('budget'),service:g('service'),
+ when:(function(){var c=(tx.value||'').trim(),t2=c||tm;return sel?(fmt(sel)+(t2?' '+t2:'')):(c||'미선택')})(),route:g('route')||'-',message:g('message')||'-'};
  var btn=F.querySelector('.sbm');btn.disabled=true;btn.textContent='신청 중...';
  function ok(){F.style.display='none';R.querySelector('.done').classList.add('on')}
- if(!ENDPOINT){ok();return}
- fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(fd)}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){if(String(j.success)!=='true')throw 0;ok()}).catch(function(){btn.disabled=false;btn.textContent='무료 상담 신청하기';alert('신청 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')})};
+ imweb(fd).then(ok).catch(function(msg){btn.disabled=false;btn.textContent='무료 상담 신청하기';alert(msg||'신청 중 문제가 생겼습니다. 잠시 후 다시 시도해 주세요.')})};
 })();</script>
+<style>[doz_type="widget"]:has(>._widget_data[data-widget-type="form"]){position:absolute!important;left:-9999px!important;top:0;width:640px;height:1px;overflow:hidden;opacity:0;pointer-events:none}</style>
 <!-- [모바일 보정] PC 영향 없음 -->
 <style>@media(max-width:991px){.doz_sys.new_header_overlay_mobile>.section_first.mobile_section_first,.doz_sys.new_header_overlay_mobile>section>.section_first.mobile_section_first,.doz_sys.new_header_overlay_mobile .section_wrap.section_first.mobile_section_first{padding-top:0!important}}@media(max-width:767px){.skc .fm .frow.r2{grid-template-columns:1fr}}</style>
