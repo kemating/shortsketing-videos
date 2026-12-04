@@ -990,6 +990,12 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
 .sk-ltb .x{position:absolute;top:18px;right:18px;width:42px;height:42px;border:0;border-radius:50%;background:#eef3f3;color:#183033;font-size:22px;line-height:42px;cursor:pointer}
 @media(max-width:767px){.sk-ltb{padding:16px}.sk-ltb .pp{padding:44px 24px 36px;border-radius:22px}.sk-ltb h3{font-size:22px}.sk-ltb p{font-size:16.5px}.sk-ltb .qt{font-size:16px;padding:16px 18px}}
 html.sk-ltb-open{overflow:hidden}
+.sk-wa .letter::before,.sk-ltb .pp::before{display:none}
+.sk-wa .letter::after,.sk-ltb .pp::after{content:"";position:absolute;inset:14px;border:1px solid rgba(42,133,128,.38);border-radius:18px;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(42,133,128,.16);pointer-events:none}
+.sk-ltb .pp::after{display:none}
+.sk-ltb .pp{box-shadow:0 40px 100px rgba(0,0,0,.35),inset 0 0 0 14px #fff,inset 0 0 0 15px rgba(42,133,128,.38),inset 0 0 0 19px #fff,inset 0 0 0 20px rgba(42,133,128,.16)}
+.sk-wa .letter small,.sk-ltb small{letter-spacing:.02em;font-size:15px}
+@media(max-width:767px){.sk-wa .letter::after{inset:10px;border-radius:14px}.sk-ltb .pp{box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 0 0 10px #fff,inset 0 0 0 11px rgba(42,133,128,.38),inset 0 0 0 15px #fff,inset 0 0 0 16px rgba(42,133,128,.16)}}
 .sk-wa .letter .tmp{margin-top:16px;font-size:12px;color:#9aa7ab;line-height:1.5}
 @media(max-width:900px){.sk-wa .grid{grid-template-columns:1fr;gap:40px}.sk-wa .letter{padding:36px 26px}.sk-wa .msg{font-size:16px}}
 .sk-wa .promise{margin-top:110px;text-align:center}
@@ -1007,7 +1013,7 @@ html.sk-ltb-open{overflow:hidden}
       <div class="chat"><div class="b"><span class="av">Q</span><div class="msg"><i class="dots"><b></b><b></b><b></b></i><span class="t">정말 매출이 오를까?</span></div></div><div class="b"><span class="av">Q</span><div class="msg"><i class="dots"><b></b><b></b><b></b></i><span class="t">우리 사업체에 대한 이해도가 있을까?</span></div></div><div class="b"><span class="av">Q</span><div class="msg"><i class="dots"><b></b><b></b><b></b></i><span class="t">기본적인 비즈니스 매너는 지킬까?</span></div></div></div>
     </div>
     <div class="letter">
-      <small>FROM Short-J</small><span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg>크게 보기</span>
+      <small>대표님께</small><span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5M11 8.5v5M8.5 11h5"/></svg>크게 보기</span>
       <h3>저희 어머니께서도 사업을 하셨고,<br>저에게 이런 말씀을 하셨습니다.</h3>
       <p class="qt">"돈을 좇다가 고꾸라지는 사람을 많이 봐왔다.<br>업무 역량도 중요하지만, 사람과의 인연과 신뢰가 먼저여야 한다.<br>너와 같은 마음으로 사업을 시작한 분들이니, 같은 눈높이에서 바라보길 바란다."</p>
       <p class="dv" aria-hidden="true"></p>
