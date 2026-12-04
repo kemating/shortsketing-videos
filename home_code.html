@@ -968,6 +968,12 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
 .sk-wa .sign svg{width:150px;height:46px}
 .sk-wa .sign path{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:600;stroke-dashoffset:600;transition:stroke-dashoffset .96s ease}
 .sk-wa .letter.signed .sign path{stroke-dashoffset:0}
+.sk-wa .letter h3{font-size:24px;line-height:1.45}
+.sk-wa .letter .qt{margin:0 0 4px;padding:18px 22px;border-left:3px solid var(--blue);background:#f2f8f7;border-radius:0 14px 14px 0;font-size:16.5px;line-height:1.85;color:#22393c;font-weight:600}
+.sk-wa .letter .dv{width:36px;height:2px;background:#cfe1df;margin:26px 0 22px;border-radius:2px}
+.sk-wa .letter p+p:not(.dv){margin-top:12px}
+.sk-wa .letter .last{margin-top:20px!important;font-weight:700;color:#1c3033}
+@media(max-width:767px){.sk-wa .letter h3{font-size:20px}.sk-wa .letter .qt{padding:14px 16px;font-size:15px}.sk-wa .letter p{font-size:15.5px}}
 .sk-wa .letter .tmp{margin-top:16px;font-size:12px;color:#9aa7ab;line-height:1.5}
 @media(max-width:900px){.sk-wa .grid{grid-template-columns:1fr;gap:40px}.sk-wa .letter{padding:36px 26px}.sk-wa .msg{font-size:16px}}
 .sk-wa .promise{margin-top:110px;text-align:center}
@@ -986,10 +992,11 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.fo
     </div>
     <div class="letter">
       <small>FROM Short-J</small>
-      <h3>그 고민, 저희도 압니다.</h3>
-      <p>안녕하세요, 숏제이 대표 김준상입니다.</p><p>이 자리는 대표님의 진심 어린 철학 글이 들어갈 자리입니다.</p><p>왜 이 일을 시작했는지, 어떤 마음으로 브랜드를 대하는지,</p><p>고객사의 매출을 내 일처럼 고민하는 이유를 솔직하게 적어주세요.</p><p>그 진심이 위의 세 가지 고민에 대한 가장 확실한 답이 됩니다.</p>
-      <div class="sign">숏제이 대표 김준상<svg viewBox="0 0 150 46"><path d="M6 30 C20 8 30 40 44 22 S62 10 70 30 S92 14 100 26 S124 36 144 12"/></svg></div>
-      <p class="tmp" style="opacity:1;transform:none">※ 편지 본문은 임시 문구예요.</p>
+      <h3>저희 어머니께서도 사업을 하셨고,<br>저에게 이런 말씀을 하셨습니다.</h3>
+      <p class="qt">"돈을 좇다가 고꾸라지는 사람을 많이 봐왔다.<br>업무 역량도 중요하지만, 사람과의 인연과 신뢰가 먼저여야 한다.<br>너와 같은 마음으로 사업을 시작한 분들이니, 같은 눈높이에서 바라보길 바란다."</p>
+      <p class="dv" aria-hidden="true"></p>
+      <p>저 역시 사업이 커지면서 가치보다 돈을 좇던 시기가 있었고,<br>그때 어머니의 말씀이 마음 깊이 자리 잡게 되었습니다.</p><p>그래서 저는 대표님들이 사업체를 대하는 마음을 누구보다 깊이 이해하려 하고 있습니다.</p><p>확고한 목표를 품고, 먼 미래의 꿈을 향해 도약하고 계실 거라 생각합니다.</p><p>꿈은 저마다 다르지만 사업체를 키운다는 목표는 같기에,<br>사람 대 사람으로서 두터운 신뢰를 쌓아가겠습니다.</p><p class="last">어머니의 말씀인 만큼, 대표님의 사업에 진심을 다하겠습니다.</p>
+      <div class="sign">숏제이 대표 김준상</div>
     </div>
   </div>
   <div class="wrap">
