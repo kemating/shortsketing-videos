@@ -1,6 +1,25 @@
 """서비스 소개 (/serviceintroduction) + 고급 칼럼(/article)·문의하기(/Inquiry) 상단 헤더"""
 import re
 from km_lib import *
+V1 = '''<div class="mock km-v km-v1" aria-hidden="true">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>blog.naver.com</span></div>
+            <div class="ban"><small>BRAND BLOG</small><b>믿고 찾는 브랜드</b></div>
+            <div class="tabs"><span class="on">브랜드 이야기</span><span>고객 후기</span><span>상담 안내</span></div>
+            <div class="post"><i></i><div><b></b><b class="s"></b></div></div>
+            <div class="post"><i></i><div><b></b><b class="s"></b></div></div></div>
+          <div class="fnl"><span>인지</span><span>흥미</span><span>고려</span><span class="on">구매</span></div>
+          <div class="chip"><small>평균 매출</small><b>+214%</b></div>
+        </div>'''
+V3 = '''<div class="mock km-v km-v3" aria-hidden="true">
+          <div class="sh s3"></div><div class="sh s2"></div>
+          <div class="sh s1"><span class="st">극비</span><small>KEMATING COLUMN · No.07</small><b>월 광고비 300만 원을<br>아끼는 방법</b><i></i><i></i><i class="s"></i><div class="hl"></div></div>
+          <div class="chip"><small>월 광고비</small><b>−300만</b></div>
+        </div>'''
+def V2(): return f'''<div class="mock km-v km-v2"><div class="glow" aria-hidden="true"></div>
+          <div class="ph"><div class="scr"><div class="km-fill">{crop('20261111/c01c9741f097b.png','')}</div></div><span class="kw">신논현역 한의원</span></div>
+          <div class="chip l" aria-hidden="true"><b>1</b><span>플레이스<br>1페이지</span></div>
+          <div class="chip r" aria-hidden="true"><small>월 매출</small><b>+5,000만</b></div>
+        </div>'''
 
 # ===================== 서비스 소개 =====================
 d = Doc(recolor(load('pkg_code.html')))
@@ -29,8 +48,9 @@ svc = [
  ('/article', 'FREE', '고급 칼럼', '월 평균 광고비 약 300만 원을 아끼는 극비 문서', ['네이버 로직', '매출 키워드 찾는 법', '대행사 고르는 법'], '칼럼 읽으러 가기',
   '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>'),
 ]
+VIS = {'/Nsmartplace': V2(), '/brandblog': V1, '/article': V3}
 cards = ''.join(f'''<a class="c reveal km-sl" href="{href}">{f'<span class="km-tag">{tag}</span>' if tag else ''}
-        <div class="ic"><svg viewBox="0 0 24 24">{svg}</svg></div>
+        {VIS[href]}
         <h3>{h}</h3><p>{p}</p><ul>{''.join(f'<li>{x}</li>' for x in tags)}</ul><span class="km-go">{go} →</span></a>''' for href, tag, h, p, tags, go, svg in svc)
 d.section('sk-pab', f'''<section class="sk sk-pab">
   <div class="wrap">
@@ -66,8 +86,61 @@ extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''.sk-cta .vzB .km-ph .scr{positio
 .sk-pab .km-sl{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
 .sk-pab .km-sl:hover{transform:translateY(-4px);box-shadow:0 24px 50px -24px rgba(11,22,51,.45)}
 .sk-pab .km-sl:focus-visible{outline:3px solid #8eb0ff;outline-offset:3px}
-.sk-pab .km-tag{position:absolute;top:22px;right:22px;font-size:12px;font-weight:800;background:#0b1633;color:#fff;border-radius:999px;padding:5px 11px}
+.sk-pab .km-tag{position:absolute;z-index:6;top:18px;left:18px;font-size:12px;font-weight:800;background:#0b1633;color:#fff;border-radius:999px;padding:5px 11px}
 .sk-pab .km-go{margin-top:auto;padding-top:22px;font-weight:800;color:#3767E0}
+/*VIS*//* 서비스 안내 비주얼 (리디자인) */
+.sk-pab .km-v{position:relative;overflow:hidden;height:250px;background:radial-gradient(260px 180px at 70% 0%,rgba(92,132,235,.45),transparent 70%),linear-gradient(160deg,#16296a 0%,#0b1633 70%);isolation:isolate}
+.sk-pab .km-v::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'120\' height=\'120\'%3E%3Cfilter id=\'n\'%3E%3CfeTurbulence baseFrequency=\'.9\' numOctaves=\'2\'/%3E%3C/filter%3E%3Crect width=\'120\' height=\'120\' filter=\'url(%23n)\' opacity=\'.06\'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:overlay}
+.sk-pab .km-v .chip{position:absolute;z-index:5;display:flex;flex-direction:column;gap:1px;padding:9px 13px;border-radius:14px;background:rgba(9,18,44,.86);border:1px solid rgba(160,185,255,.28);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.sk-pab .km-v .chip small{font-size:10px;font-weight:600;opacity:.75}
+.sk-pab .km-v .chip b{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+/* 블로그 */
+.sk-pab .km-v1 .win{position:absolute;left:7%;top:34px;width:70%;height:240px;background:#f5f7fc;border-radius:12px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);overflow:hidden;transform:rotate(-3deg)}
+.sk-pab .km-v1 .bar{display:flex;align-items:center;gap:4px;height:22px;padding:0 9px;background:#e7ebf4}
+.sk-pab .km-v1 .bar i{width:6px;height:6px;border-radius:50%;background:#c3cbdc}
+.sk-pab .km-v1 .bar span{margin-left:8px;font-size:8.5px;color:#8b94ab;background:#fff;border-radius:5px;padding:1px 8px}
+.sk-pab .km-v1 .ban{height:62px;background:linear-gradient(120deg,#2b50bf,#0f1f4f);color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.sk-pab .km-v1 .ban small{font-size:8px;letter-spacing:.14em;opacity:.7}
+.sk-pab .km-v1 .ban b{font-size:14px;font-weight:800}
+.sk-pab .km-v1 .tabs{display:flex;gap:4px;padding:8px 12px 2px}
+.sk-pab .km-v1 .tabs span{font-size:8.5px;font-weight:700;color:#5b6684;background:#e3e8f4;border-radius:999px;padding:3px 7px}
+.sk-pab .km-v1 .tabs span.on{background:#0b1633;color:#fff}
+.sk-pab .km-v1 .post{display:flex;gap:8px;align-items:center;margin:7px 12px 0;padding:7px;background:#fff;border-radius:8px}
+.sk-pab .km-v1 .post i{flex:0 0 26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#c9d6f5,#7f9be4)}
+.sk-pab .km-v1 .post div{flex:1;display:flex;flex-direction:column;gap:4px}
+.sk-pab .km-v1 .post b{display:block;height:6px;border-radius:3px;background:#dfe4ef}.sk-pab .km-v1 .post b.s{width:55%}
+.sk-pab .km-v1 .fnl{position:absolute;z-index:5;left:14px;bottom:14px;display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(11,22,51,.75);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+.sk-pab .km-v1 .fnl span{font-size:10.5px;font-weight:700;color:#aebbdb;padding:4px 9px;border-radius:999px}
+.sk-pab .km-v1 .fnl span.on{background:#fff;color:#0b1633}
+.sk-pab .km-v1 .chip{right:12px;top:22px}
+/* 플레이스 */
+.sk-pab .km-v2{height:290px}
+.sk-pab .km-v2 .glow{position:absolute;left:50%;bottom:-60px;width:320px;height:200px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(98,140,255,.55),transparent);z-index:0}
+.sk-pab .km-v2 .ph{position:absolute;z-index:2;left:50%;top:44px;width:168px;height:330px;transform:translateX(-50%);border-radius:26px;background:#0a0f1e;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.12)}
+.sk-pab .km-v2 .ph .scr{position:absolute;inset:7px;border-radius:20px;overflow:hidden;background:#fff}
+.sk-pab .km-v2 .ph .km-fill{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:966/1360;height:100%;overflow:hidden}
+.sk-pab .km-v2 .kw{position:absolute;z-index:3;left:50%;top:72px;transform:translateX(-50%);font-size:9.5px;font-weight:700;color:#fff;background:rgba(10,20,48,.82);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sk-pab .km-v2 .chip.l{left:16px;top:96px;flex-direction:row;align-items:center;gap:8px}
+.sk-pab .km-v2 .chip.l b{width:30px;height:30px;border-radius:10px;background:#fff;color:#0b1633;display:grid;place-items:center;font-size:17px}
+.sk-pab .km-v2 .chip.l span{font-size:11px;font-weight:700;line-height:1.3}
+.sk-pab .km-v2 .chip.r{right:16px;top:176px}
+/* 칼럼 */
+.sk-pab .km-v3 .sh{position:absolute;left:46%;top:34px;width:56%;height:230px;border-radius:10px;background:#fff;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+.sk-pab .km-v3 .s3{transform:translateX(-38%) rotate(9deg);background:#c9d3ec}
+.sk-pab .km-v3 .s2{transform:translateX(-46%) rotate(4deg);background:#e4e9f6}
+.sk-pab .km-v3 .s1{transform:translateX(-58%) rotate(-4deg);padding:20px 18px;display:flex;flex-direction:column;gap:8px;background:#fffdf8}
+.sk-pab .km-v3 .s1 small{font-size:8.5px;font-weight:800;letter-spacing:.08em;color:#8a96b4}
+.sk-pab .km-v3 .s1 b{font-size:15px;line-height:1.35;color:#0e1a3c;font-weight:800}
+.sk-pab .km-v3 .s1 i{display:block;height:6px;border-radius:3px;background:#e6eaf3}.sk-pab .km-v3 .s1 i.s{width:62%}
+.sk-pab .km-v3 .s1 .hl{position:absolute;left:18px;top:78px;width:104px;height:9px;background:rgba(255,214,70,.55);z-index:-1;border-radius:2px}
+.sk-pab .km-v3 .st{position:absolute;right:12px;top:14px;font-size:12px;font-weight:900;color:#d23a3a;border:2px solid #d23a3a;border-radius:6px;padding:1px 7px;transform:rotate(10deg);opacity:.9}
+.sk-pab .km-v3 .chip{right:12px;bottom:16px}
+@media(max-width:640px){.sk-pab .km-v{height:230px}.sk-pab .km-v2{height:260px}.sk-pab .km-v2 .ph{width:150px}}
+
+.sk-pab .km-sl{overflow:hidden}
+.sk-pab .km-sl .mock.km-v{margin:-34px -30px 24px;border-radius:24px 24px 0 0}
+.sk-pab .km-sl .km-v2{height:250px}
+@media(max-width:640px){.sk-pab .km-sl .mock.km-v{margin:-24px -22px 20px}}
 @media(prefers-reduced-motion:reduce){.sk-pab .km-sl{transition:none}.sk-pab .km-sl:hover{transform:none}}
 @media(max-width:640px){.sk-hero.km-sv .km-two{height:330px;margin-top:20px}.sk-hero.km-sv .km-two .km-card{width:160px}.sk-hero.km-sv .km-two .a{left:2%}.sk-hero.km-sv .km-two .b{right:2%;top:50px}}
 </style>
