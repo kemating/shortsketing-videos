@@ -296,6 +296,8 @@ extra = '''<style>
 .sk-hero .pf[data-km] .vw::before{display:none!important}
 .sk-hero.hvE .cf .pf[data-km].c0::after{width:auto!important;height:auto!important;right:0!important;bottom:0!important;border-radius:0!important;background:linear-gradient(transparent 70%,rgba(8,14,34,.55))!important}
 @media(min-width:768px){.sk-hero.hvE .cf .pf[data-km]{width:240px!important;margin-left:-120px!important}}
+.sk-ra .stage{height:480px!important}
+@media(max-width:768px){.sk-ra .stage{height:360px!important}}
 .sk-svc .card .mock.km-crm{position:relative;overflow:hidden;background:#fff}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 .sk-svc .card .mock.km-fun{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(160deg,#eef2fd,#dfe7fb);position:relative}
