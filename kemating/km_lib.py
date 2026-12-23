@@ -87,7 +87,7 @@ SHOTS = [
     ('20261111/393ecae86795c.png', '부산 변호사', 'pro'), ('20240828/e54746d3c9307.png', '감포 풀빌라', 'stay'),
     ('20261111/1a7b02bd0db78.png', '강남 변호사', 'pro'), ('20240828/be659f36763a0.png', '여수 카페', 'food'),
     ('20261111/7f65da8894b99.png', '신논현 한의원', 'pro'), ('20240828/2e624d2b98fbb.png', '감포 펜션', 'stay'),
-    ('20240828/a7d99d38f2ae6.png', '연제구 한의원', 'pro'), ('20240829/831463407904c.png', '분당 필라테스', 'stay'),
+    ('20240828/a7d99d38f2ae6.png', '연제구 한의원', 'pro'), ('20240829/831463407904c.png', '분당 필라테스', 'sport'),
 ]
 KAKAO = [('20240226/44df1582ee66d.jpg', '블로그 문의 건수 보고'), ('20240226/13d510d234532.jpg', '문의가 늘었다는 소식'),
          ('20240829/71dd45399b518.jpg', '플레이스 순위 보고'), ('20240226/4331bbb03ce67.jpg', '성과 공유'),
@@ -96,7 +96,7 @@ KAKAO = [('20240226/44df1582ee66d.jpg', '블로그 문의 건수 보고'), ('202
 # 플레이스 캡처 카드 공통 CSS (어느 페이지든 넣어 쓴다)
 CARD_CSS = '''.sk img.km-cr{position:absolute;max-width:none;display:block}
 .sk .km-card{position:relative;aspect-ratio:966/1360;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(8,14,34,.55)}
-.sk .km-card .km-kw{position:absolute;z-index:3;left:10px;right:10px;top:13%;display:flex;justify-content:center;background:rgba(10,20,48,.86);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk .km-card .km-kw{position:absolute;z-index:3;left:50%;top:13.5%;transform:translateX(-50%);max-width:84%;background:rgba(10,20,48,.82);color:#fff;border-radius:999px;padding:3px 9px;font-size:10px;line-height:1.5;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
 '''
 
 def phone(path):
@@ -122,3 +122,9 @@ def write(code_name, code, preview_name, title, below=''):
     left = [w for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', 'shortsketing-videos/q/', '.mp4', '릴스']
             if w in re.sub(r'<!--.*?-->', '', code, flags=re.S)]
     print(code_name, len(code), '남은 단어:', left)
+
+# 원래 케마팅 플레이스 페이지의 업종 분류와 문구
+GROUPS = [('pro', '전문직 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.'),
+          ('food', '요식업 케이스', '인스타? 유튜브? 비교 불가한 구매 전환율'),
+          ('stay', '숙박업 케이스', '시즌기 마케팅 최적화'),
+          ('sport', '스포츠업 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요')]

@@ -60,20 +60,26 @@ d.section('sk-pab', '''<section class="sk sk-pab">
 </section>''')
 
 # ---------- 업종별 사례 (제공 서비스 자리를 포트폴리오로) ----------
-cards_html = ''.join(f'<div class="km-it" data-g="{g}">{card(p, k)}</div>' for p, k, g in SHOTS)
+def grp(key, title, quote, items, cols):
+    cs = ''.join(card(pp, kk) for pp, kk, gg in items)
+    return (f'<div class="km-grp g-{key}"><div class="gh"><h3>{title}</h3><p>“{quote}”</p></div>'
+            f'<div class="km-grid" style="--c:{cols}">{cs}</div></div>')
+by = {k: [s for s in SHOTS if s[2] == k] for k, _, _ in GROUPS}
+by['food'] = [s for s in by['food'] if s[1] != '여수 이순신 광장 맛집']   # 5칸에 맞춤
+G = {k: (t_, q) for k, t_, q in GROUPS}
+groups_html = (grp('pro', *G['pro'], by['pro'], 5) + grp('food', *G['food'], by['food'], 5)
+               + '<div class="km-pair">' + grp('stay', *G['stay'], by['stay'], 3) + grp('sport', *G['sport'], by['sport'], 1) + '</div>')
 d.section('sk-pin', f'''<section class="sk sk-pin km-pf">
   <div class="wrap">
     <div class="reveal km-pfh">
       <span class="eyebrow">Place portfolio</span>
       <h2>업종, 업체 불문한<br><em>플레이스 성공 사례</em></h2>
-      <p>내 매장이 플레이스 1페이지에 자리 잡는다면, 경쟁사에게 부러움을 사는 건 과언이 아닙니다.</p>
+      <p>1년 이상 재계약한 업체 32곳, 2,000건이 넘는 성공 사례.<br>내 매장이 1페이지에 자리 잡는다면, 경쟁사의 부러움을 사는 건 과언이 아닙니다.</p>
     </div>
-    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" aria-selected="true">전체</button><button type="button" data-f="pro" aria-selected="false">전문직</button><button type="button" data-f="food" aria-selected="false">맛집</button><button type="button" data-f="stay" aria-selected="false">숙박·레저</button></div>
-    <div class="km-grid">{cards_html}</div>
+    {groups_html}
     <p class="km-note">실제 네이버 플레이스 검색 화면입니다. 고객사 업체명은 가려 두었습니다.</p>
   </div>
-</section>
-<script>(function(){{var r=document.querySelector('.km-pf');if(!r||r.dataset.init)return;r.dataset.init=1;var B=r.querySelectorAll('.km-flt button'),C=r.querySelectorAll('.km-it');B.forEach(function(b){{b.addEventListener('click',function(){{var f=b.getAttribute('data-f');B.forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});C.forEach(function(c){{c.hidden=!(f==='all'||c.getAttribute('data-g')===f)}})}})}})}})();</script>''')
+</section>''')
 
 # ---------- 역할표 ----------
 d.section('sk-ppt', '''<section class="sk sk-ppt">
@@ -101,7 +107,7 @@ d.sub('<p class="l1"><s>벤치마킹</s>이 아니라,</p>', '<p class="l1"><s>�
 d.sub('<h2><em>수 년간의 데이터<svg', '<h2><em>구매 직전의 소비자<svg')
 d.sub('</svg></em>로 움직입니다.</h2>', '</svg></em>를 만납니다.</h2>')
 d.sub('<p>릴스 한 편에 들어가는 요소 하나하나를<br>수 년간 쌓아 온 성과 데이터로 결정합니다.</p>',
-      '<p>소비자는 이렇게 우리 매장을 찾아옵니다.<br>그 길목마다 우리 매장이 먼저 보이게 만듭니다.</p>')
+      '<p>90%의 소비자는 이렇게 우리 매장을 찾아옵니다.<br>그 길목마다 우리 매장이 먼저 보이게 만듭니다.</p>')
 d.sub('<h3><b>소비자의 극심한 고민</b>을 주제로</h3><p class="ef">채널의 관심도를 올리고</p>',
       '<h3><b>"지역 + 업종"</b>으로 검색하고</h3><p class="ef">플레이스 1페이지에서 우리 매장을 발견하고</p>')
 d.sub('<h3><b>사업체 소구점</b>을 스토리로</h3><p class="ef">채널의 궁금증을 유발시키고</p>',
@@ -179,12 +185,15 @@ extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''
 .sk-pin.km-pf .km-pfh{text-align:center;max-width:720px;margin:0 auto}
 .sk-pin.km-pf .km-pfh h2{color:#fff}
 .sk-pin.km-pf .km-pfh p{color:#b8c3dd;margin-top:16px}
-.sk .km-flt{display:flex;justify-content:center;gap:8px;margin-top:34px;flex-wrap:wrap}
-.sk .km-flt button,.sk .km-pt button{height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#c9d3ec;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
-.sk .km-flt button.on{background:#fff;color:#0b1633;border-color:#fff}
-.sk .km-flt button:focus-visible,.sk .km-pt button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
-.sk-pin.km-pf .km-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:40px}
-.sk-pin.km-pf .km-it[hidden]{display:none}
+.sk .km-pt button{height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#c9d3ec;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.sk .km-pt button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
+.sk-pin.km-pf .km-grp{margin-top:64px}
+.sk-pin.km-pf .gh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sk-pin.km-pf .gh h3{margin:0;font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.sk-pin.km-pf .gh p{margin:0;font-size:15.5px;color:#9fb0d8;font-weight:500}
+.sk-pin.km-pf .km-grid{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:18px}
+.sk-pin.km-pf .km-pair{display:grid;grid-template-columns:3fr 2fr;gap:18px}
+.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(2,1fr)}
 .sk-pin.km-pf .km-note{text-align:center;font-size:13.5px;color:#8f9cbc;margin-top:26px}
 .sk-ppr .km-pt{display:flex;justify-content:center;gap:8px;margin:6px 0 26px}
 .sk-ppr .km-pt button{border-color:#d7deee;background:#fff;color:#5d6778}
@@ -192,8 +201,8 @@ extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''
 .sk-ppr .grid.km-g3{grid-template-columns:1.05fr 1fr 1fr 1fr!important}
 .sk-ppr .grid.km-g3[hidden]{display:none!important}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
-@media(max-width:1024px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(3,1fr)}.sk-ppr .grid.km-g3{grid-template-columns:1fr 1fr!important}.sk-ppr .grid.km-g3 .side{grid-column:1/-1}}
-@media(max-width:640px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(2,1fr);gap:12px}.sk .km-card .km-kw{font-size:11px;padding:5px 8px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-flt{gap:6px;flex-wrap:nowrap}.sk .km-flt button,.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
+@media(max-width:1024px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(3,1fr)}.sk-pin.km-pf .km-pair{grid-template-columns:1fr}.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(3,1fr)}.sk-ppr .grid.km-g3{grid-template-columns:1fr 1fr!important}.sk-ppr .grid.km-g3 .side{grid-column:1/-1}}
+@media(max-width:640px){.sk-pin.km-pf .km-grid,.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(2,1fr);gap:12px}.sk-pin.km-pf .km-grp{margin-top:44px}.sk-pin.km-pf .gh{gap:6px;flex-direction:column;align-items:flex-start}.sk-pin.km-pf .gh h3{font-size:20px}.sk-pin.km-pf .gh p{font-size:14px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
 </style>
 '''
 d.sub('<!-- [모바일 보정] PC 영향 없음 -->', extra + '<!-- [모바일 보정] PC 영향 없음 -->')

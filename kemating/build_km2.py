@@ -95,7 +95,7 @@ shots = [
     ('20261111/7f65da8894b99.png', '신논현 한의원', 'pro'),
     ('20240828/2e624d2b98fbb.png', '감포 펜션', 'stay'),
     ('20240828/a7d99d38f2ae6.png', '연제구 한의원', 'pro'),
-    ('20240829/831463407904c.png', '분당 필라테스', 'stay'),
+    ('20240829/831463407904c.png', '분당 필라테스', 'sport'),
 ]
 pf = ''.join(
     f'<div class="pf" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="vw">{k}</span></div>'
@@ -175,7 +175,8 @@ t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
       <h2 class="sk_h2">누적 작업 건수 3,000+<br><span class="hl">비교 불가한 레퍼런스부터 확인하세요</span></h2>
       <p class="sk_lead">검색하는 그 순간, 우리 매장이 먼저 보입니다.</p>
     </div>
-    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" aria-selected="true">전체</button><button type="button" data-f="pro" aria-selected="false">전문직</button><button type="button" data-f="food" aria-selected="false">맛집</button><button type="button" data-f="stay" aria-selected="false">숙박·레저</button></div>
+    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="업종, 업체 불문한 성공 사례" aria-selected="true">전체</button><button type="button" data-f="pro" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">전문직</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button><button type="button" data-f="sport" data-t="“구매 의사가 명확한 소비자에게 우리 매장을 소개해요”" aria-selected="false">스포츠업</button></div>
+    <p class="km-tg" aria-live="polite">업종, 업체 불문한 성공 사례</p>
     <div class="stage">
       {reels}
       <button class="nav p" aria-label="이전">←</button><button class="nav n" aria-label="다음">→</button>
@@ -196,7 +197,7 @@ r.style.transform='translate3d('+(o*w)+'px,'+(a*14)+'px,0) scale('+(1-a*.12)+')'
 function go(i){{cur=(i+R.length)%R.length;lay();restart()}}
 function restart(){{clearInterval(timer);if(run)timer=setInterval(function(){{cur=(cur+1)%R.length;lay()}},2800)}}
 root.querySelector('.nav.p').onclick=function(){{go(cur-1)}};root.querySelector('.nav.n').onclick=function(){{go(cur+1)}};
-root.querySelectorAll('.km-flt button').forEach(function(b){{b.onclick=function(){{root.querySelectorAll('.km-flt button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});var f=b.getAttribute('data-f');R=ALL.filter(function(r){{return f==='all'||r.getAttribute('data-g')===f}});cur=0;build();lay();restart()}}}});
+root.querySelectorAll('.km-flt button').forEach(function(b){{b.onclick=function(){{root.querySelectorAll('.km-flt button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});root.querySelector('.km-tg').textContent=b.getAttribute('data-t');var f=b.getAttribute('data-f');R=ALL.filter(function(r){{return f==='all'||r.getAttribute('data-g')===f}});cur=0;build();lay();restart()}}}});
 build();lay();window.addEventListener('resize',lay);
 if('IntersectionObserver' in window){{new IntersectionObserver(function(es){{es.forEach(function(e){{run=e.isIntersecting;restart()}})}},{{threshold:.3}}).observe(root)}}else{{run=true;restart()}}
 }})();</script>''' + t[e_:]
@@ -255,9 +256,9 @@ kakao = [('20240226/44df1582ee66d.jpg', '블로그 문의 건수 보고'), ('202
          ('20240829/71dd45399b518.jpg', '플레이스 순위 보고'), ('20240226/4331bbb03ce67.jpg', '성과 공유'),
          ('20240829/a9ec5e67f6400.png', '순위 변화 공유')]
 fig = ''.join(f'<figure class="km-kt"><img src="{I}{p}" alt="고객사와 나눈 카카오톡 대화 - {c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for p, c in kakao)
-t = t[:s] + f'<div class="wrap"><div class="km-kts reveal">{fig}</div></div>\n' + t[e:]
+t = t[:s] + t[e:]
 sub('<span class="eyebrow">Clients</span>\n    <p class="pre">저희와 함께한 소중한 인연들의 공통된 목소리</p>\n    <h2 class="sk_h2">숏제이는 <span class="acc">결과</span>를 만드는 곳.</h2>',
-    '<span class="eyebrow">Clients</span>\n    <p class="pre">매일 보고드리고, 매일 감사 인사를 받습니다</p>\n    <h2 class="sk_h2">케마팅은 <span class="acc">매출</span>을 만드는 곳.</h2>')
+    '<span class="eyebrow">Clients</span>\n    <p class="pre">병원·학원·요식업부터 변호사·세무사까지</p>\n    <h2 class="sk_h2">케마팅은 <span class="acc">매출</span>을 만드는 곳.</h2>')
 
 # ---------- 7. 대표 편지 ----------
 sub('<h2 class="sk_h2">하지만,<br>아직 <span class="acc">망설여지시나요?</span></h2>',
@@ -280,14 +281,30 @@ e = t.index('</section>', s)
 mk = lambda img, alt: f'<div class="mock km-mock"><img src="{img}" alt="{alt}" loading="lazy"></div>'
 t = t[:s] + f'''<div class="grid">
       <div class="card reveal"><span class="ck2">✓</span>
-        <div class="mock km-fun" aria-hidden="true"><span class="f1">인지<i>상세 페이지 글</i></span><span class="f2">흥미<i>가치 입증 글</i></span><span class="f3">고려<i>정보성 글</i></span><span class="f4">구매</span><b class="up">매출 +214%</b></div><div class="body"><span class="sk_num">SERVICE 02</span><h3>퍼널형 브랜드 블로그</h3><p>고객사 평균 <b class="em">매출 214%</b> 상승</p><ul><li>상세·가치 입증·정보성 글로 짜는 퍼널 설계</li><li>블로그 디자인 세팅과 키워드 분석</li><li>블로그 지수 관리 · 누락 판별</li></ul><a class="sk_btn" href="/brandblog">브랜드 블로그 안내 →</a></div>
+        <div class="mock km-v km-v1" aria-hidden="true">
+          <div class="win"><div class="bar"><i></i><i></i><i></i><span>blog.naver.com</span></div>
+            <div class="ban"><small>BRAND BLOG</small><b>믿고 찾는 브랜드</b></div>
+            <div class="tabs"><span class="on">브랜드 이야기</span><span>고객 후기</span><span>상담 안내</span></div>
+            <div class="post"><i></i><div><b></b><b class="s"></b></div></div>
+            <div class="post"><i></i><div><b></b><b class="s"></b></div></div></div>
+          <div class="fnl"><span>인지</span><span>흥미</span><span>고려</span><span class="on">구매</span></div>
+          <div class="chip"><small>평균 매출</small><b>+214%</b></div>
+        </div><div class="body"><span class="sk_num">SERVICE 02</span><h3>퍼널형 브랜드 블로그</h3><p>고객사 평균 <b class="em">매출 214%</b> 상승</p><ul><li>상세·가치 입증·정보성 글로 짜는 퍼널 설계</li><li>블로그 디자인 세팅과 키워드 분석</li><li>블로그 지수 관리 · 누락 판별</li></ul><a class="sk_btn" href="/brandblog">브랜드 블로그 안내 →</a></div>
       </div>
       <div class="card main reveal"><span class="ck2">✓</span>
         <span class="sk_badge">BEST · 가장 많이 선택</span>
-        <div class="mock km-mock km-crm">{crop('20261111/c01c9741f097b.png','신논현역 한의원 네이버 플레이스 노출 화면')}</div><div class="body"><span class="sk_num">SERVICE 01</span><h3>네이버 플레이스 마케팅</h3><div class="chips"><span>SEO 세팅</span><span>순위 작업</span><span>일일 보고</span></div><p>플레이스 하나로 <b class="em">월 매출 5,000만 원</b> 상승</p><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>구매 전환 키워드 추출 · 블로그 연동</li></ul><a class="sk_btn" href="/Nsmartplace">플레이스 안내 →</a></div>
+        <div class="mock km-v km-v2"><div class="glow" aria-hidden="true"></div>
+          <div class="ph"><div class="scr"><div class="km-fill">{crop('20261111/c01c9741f097b.png','신논현역 한의원 네이버 플레이스 노출 화면')}</div></div><span class="kw">신논현역 한의원</span></div>
+          <div class="chip l" aria-hidden="true"><b>1</b><span>플레이스<br>1페이지</span></div>
+          <div class="chip r" aria-hidden="true"><small>월 매출</small><b>+5,000만</b></div>
+        </div><div class="body"><span class="sk_num">SERVICE 01</span><h3>네이버 플레이스 마케팅</h3><div class="chips"><span>SEO 세팅</span><span>순위 작업</span><span>일일 보고</span></div><p>플레이스 하나로 <b class="em">월 매출 5,000만 원</b> 상승</p><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>구매 전환 키워드 추출 · 블로그 연동</li></ul><a class="sk_btn" href="/Nsmartplace">플레이스 안내 →</a></div>
       </div>
       <div class="card reveal"><span class="ck2">✓</span>
-        <div class="mock km-doc" aria-hidden="true"><div class="pp"><span class="st">극비</span><small>KEMATING REPORT</small><b>월 광고비 300만 원을<br>아끼는 방법</b><i></i><i></i><i class="s"></i></div></div><div class="body"><span class="sk_num">FREE</span><h3>고급 칼럼</h3><p>월 평균 광고비 <b class="em">약 300만 원</b>을 아끼는 정보</p><ul><li>대표님이 직접 판단할 수 있는 마케팅 기준</li><li>광고 대행사를 고르는 법</li><li>업종별 네이버 마케팅 노하우</li></ul><a class="sk_btn" href="/article">칼럼 보러 가기 →</a></div>
+        <div class="mock km-v km-v3" aria-hidden="true">
+          <div class="sh s3"></div><div class="sh s2"></div>
+          <div class="sh s1"><span class="st">극비</span><small>KEMATING COLUMN · No.07</small><b>월 광고비 300만 원을<br>아끼는 방법</b><i></i><i></i><i class="s"></i><div class="hl"></div></div>
+          <div class="chip"><small>월 광고비</small><b>−300만</b></div>
+        </div><div class="body"><span class="sk_num">FREE</span><h3>고급 칼럼</h3><p>월 평균 광고비 <b class="em">약 300만 원</b>을 아끼는 정보</p><ul><li>대표님이 직접 판단할 수 있는 마케팅 기준</li><li>광고 대행사를 고르는 법</li><li>업종별 네이버 마케팅 노하우</li></ul><a class="sk_btn" href="/article">칼럼 보러 가기 →</a></div>
       </div>
     </div>
   </div>
@@ -332,7 +349,7 @@ extra = '''<style>
 .sk img.km-cr{position:absolute;max-width:none;display:block}
 .sk-hero .pf[data-km],.sk-ra .reel[data-km]{aspect-ratio:966/1360!important;background:#fff!important;border-radius:16px!important;overflow:hidden!important}
 .sk-hero .pf[data-km]::after,.sk-ra .reel[data-km]::after{display:block!important;content:""!important;position:absolute;inset:0;background:none!important;z-index:2!important;pointer-events:none}
-.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{position:absolute;z-index:4!important;left:10px;right:10px;top:13%;bottom:auto;justify-content:center;display:flex;background:rgba(10,20,48,.86);color:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px!important;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{position:absolute;z-index:4!important;left:50%;right:auto;top:13.5%;bottom:auto;transform:translateX(-50%);display:block;max-width:84%;background:rgba(10,20,48,.82);color:#fff;border-radius:999px;padding:3px 9px;font-size:10px!important;line-height:1.5;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
 .sk-hero .pf[data-km] .vw::before{display:none!important}
 .sk-hero.hvE .cf .pf[data-km].c0::after{display:none!important}
 @media(min-width:768px){.sk-hero.hvE .cf .pf[data-km]{width:240px!important;margin-left:-120px!important}}
@@ -341,7 +358,7 @@ extra = '''<style>
 .sk-ra .km-flt button:hover{border-color:rgba(255,255,255,.5);color:#fff}
 .sk-ra .km-flt button.on{background:#fff;color:#0b1633;border-color:#fff}
 .sk-ra .km-flt button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
-@media(max-width:640px){.sk-ra .km-flt{gap:6px;flex-wrap:nowrap;margin-top:26px}.sk-ra .km-flt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
+@media(max-width:640px){.sk-ra .km-flt{gap:6px;flex-wrap:nowrap;margin:26px -20px 0;padding:0 20px 4px;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.sk-ra .km-flt::-webkit-scrollbar{display:none}.sk-ra .km-flt button{flex:0 0 auto;height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}.sk-ra .km-tg{font-size:13.5px;padding:0 10px}}
 .sk-ra .stage{margin-top:28px!important}
 .sk-ra .stage{height:480px!important}
 @media(max-width:768px){.sk-ra .stage{height:360px!important}}
@@ -359,9 +376,58 @@ extra = '''<style>
 .sk-svc .km-doc .pp i{display:block;height:7px;border-radius:4px;background:#e4e9f4}.sk-svc .km-doc .pp i.s{width:60%}
 .sk-svc .km-doc .st{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:#d23a3a;border:2px solid #d23a3a;border-radius:6px;padding:1px 7px;transform:rotate(8deg)}
 .sk-cli .km-kt img{height:280px!important;object-fit:cover!important}
-.sk-ra .big .km-kw{font-size:clamp(26px,3.4vw,40px)!important;letter-spacing:-.03em}
+.sk-ra .big .km-kw{font-size:clamp(20px,2.2vw,28px)!important;letter-spacing:-.02em;font-weight:800}
+.sk-ra .km-tg{margin:16px auto 0;font-size:15px;color:#aebbdb;font-weight:600;min-height:1.6em}
 .sk-svc .card .mock.km-mock{display:flex;align-items:center;justify-content:center;background:#eef2fb;overflow:hidden}
 .sk-svc .card .mock.km-mock img{width:100%;height:100%;object-fit:cover;object-position:top}
+/* 서비스 안내 비주얼 (리디자인) */
+.sk-svc .card .mock.km-v{position:relative;overflow:hidden;height:250px;background:radial-gradient(260px 180px at 70% 0%,rgba(92,132,235,.45),transparent 70%),linear-gradient(160deg,#16296a 0%,#0b1633 70%);isolation:isolate}
+.sk-svc .card .mock.km-v::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");pointer-events:none;mix-blend-mode:overlay}
+.sk-svc .km-v .chip{position:absolute;z-index:5;display:flex;flex-direction:column;gap:1px;padding:9px 13px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.sk-svc .km-v .chip small{font-size:10px;font-weight:600;opacity:.75}
+.sk-svc .km-v .chip b{font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.1}
+/* 블로그 */
+.sk-svc .km-v1 .win{position:absolute;left:12%;top:30px;width:76%;height:240px;background:#f5f7fc;border-radius:12px;box-shadow:0 24px 50px -20px rgba(0,0,0,.7);overflow:hidden;transform:rotate(-3deg)}
+.sk-svc .km-v1 .bar{display:flex;align-items:center;gap:4px;height:22px;padding:0 9px;background:#e7ebf4}
+.sk-svc .km-v1 .bar i{width:6px;height:6px;border-radius:50%;background:#c3cbdc}
+.sk-svc .km-v1 .bar span{margin-left:8px;font-size:8.5px;color:#8b94ab;background:#fff;border-radius:5px;padding:1px 8px}
+.sk-svc .km-v1 .ban{height:62px;background:linear-gradient(120deg,#2b50bf,#0f1f4f);color:#fff;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.sk-svc .km-v1 .ban small{font-size:8px;letter-spacing:.14em;opacity:.7}
+.sk-svc .km-v1 .ban b{font-size:14px;font-weight:800}
+.sk-svc .km-v1 .tabs{display:flex;gap:4px;padding:8px 12px 2px}
+.sk-svc .km-v1 .tabs span{font-size:8.5px;font-weight:700;color:#5b6684;background:#e3e8f4;border-radius:999px;padding:3px 7px}
+.sk-svc .km-v1 .tabs span.on{background:#0b1633;color:#fff}
+.sk-svc .km-v1 .post{display:flex;gap:8px;align-items:center;margin:7px 12px 0;padding:7px;background:#fff;border-radius:8px}
+.sk-svc .km-v1 .post i{flex:0 0 26px;height:26px;border-radius:6px;background:linear-gradient(135deg,#c9d6f5,#7f9be4)}
+.sk-svc .km-v1 .post div{flex:1;display:flex;flex-direction:column;gap:4px}
+.sk-svc .km-v1 .post b{display:block;height:6px;border-radius:3px;background:#dfe4ef}.sk-svc .km-v1 .post b.s{width:55%}
+.sk-svc .km-v1 .fnl{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:3px;padding:4px;border-radius:999px;background:rgba(11,22,51,.75);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(8px)}
+.sk-svc .km-v1 .fnl span{font-size:10.5px;font-weight:700;color:#aebbdb;padding:4px 9px;border-radius:999px}
+.sk-svc .km-v1 .fnl span.on{background:#fff;color:#0b1633}
+.sk-svc .km-v1 .chip{right:12px;top:16px}
+/* 플레이스 */
+.sk-svc .card.main .mock.km-v2{height:290px}
+.sk-svc .km-v2 .glow{position:absolute;left:50%;bottom:-60px;width:320px;height:200px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(98,140,255,.55),transparent);z-index:0}
+.sk-svc .km-v2 .ph{position:absolute;z-index:2;left:50%;top:26px;width:168px;height:330px;transform:translateX(-50%);border-radius:26px;background:#0a0f1e;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.8),inset 0 0 0 1px rgba(255,255,255,.12)}
+.sk-svc .km-v2 .ph .scr{position:absolute;inset:7px;border-radius:20px;overflow:hidden;background:#fff}
+.sk-svc .km-v2 .ph .km-fill{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:966/1360;height:100%;overflow:hidden}
+.sk-svc .km-v2 .kw{position:absolute;z-index:3;left:50%;top:52px;transform:translateX(-50%);font-size:9.5px;font-weight:700;color:#fff;background:rgba(10,20,48,.82);border-radius:999px;padding:3px 9px;white-space:nowrap}
+.sk-svc .km-v2 .chip.l{left:16px;top:70px;flex-direction:row;align-items:center;gap:8px}
+.sk-svc .km-v2 .chip.l b{width:30px;height:30px;border-radius:10px;background:#fff;color:#0b1633;display:grid;place-items:center;font-size:17px}
+.sk-svc .km-v2 .chip.l span{font-size:11px;font-weight:700;line-height:1.3}
+.sk-svc .km-v2 .chip.r{right:16px;top:150px}
+/* 칼럼 */
+.sk-svc .km-v3 .sh{position:absolute;left:50%;top:34px;width:58%;height:230px;border-radius:10px;background:#fff;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
+.sk-svc .km-v3 .s3{transform:translateX(-38%) rotate(9deg);background:#c9d3ec}
+.sk-svc .km-v3 .s2{transform:translateX(-46%) rotate(4deg);background:#e4e9f6}
+.sk-svc .km-v3 .s1{transform:translateX(-58%) rotate(-4deg);padding:20px 18px;display:flex;flex-direction:column;gap:8px;background:#fffdf8}
+.sk-svc .km-v3 .s1 small{font-size:8.5px;font-weight:800;letter-spacing:.08em;color:#8a96b4}
+.sk-svc .km-v3 .s1 b{font-size:15px;line-height:1.35;color:#0e1a3c;font-weight:800}
+.sk-svc .km-v3 .s1 i{display:block;height:6px;border-radius:3px;background:#e6eaf3}.sk-svc .km-v3 .s1 i.s{width:62%}
+.sk-svc .km-v3 .s1 .hl{position:absolute;left:18px;top:78px;width:104px;height:9px;background:rgba(255,214,70,.55);z-index:-1;border-radius:2px}
+.sk-svc .km-v3 .st{position:absolute;right:12px;top:14px;font-size:12px;font-weight:900;color:#d23a3a;border:2px solid #d23a3a;border-radius:6px;padding:1px 7px;transform:rotate(10deg);opacity:.9}
+.sk-svc .km-v3 .chip{right:14px;bottom:18px}
+@media(max-width:640px){.sk-svc .card .mock.km-v{height:230px}.sk-svc .card.main .mock.km-v2{height:260px}.sk-svc .km-v2 .ph{width:150px}}
 .sk-cli .km-kts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:64px}
 .sk-cli .km-kt{border-radius:20px;background:#b2c3d9;padding:10px;box-shadow:0 20px 40px -28px rgba(10,20,48,.5)}
 .sk-cli .km-kt img{width:100%;height:360px;object-fit:contain;object-position:top;border-radius:12px;background:#b2c3d9}

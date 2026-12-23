@@ -12,7 +12,7 @@ CASES = [  # (업종, 키워드, 월 검색량, 시작→결과, 설명, 캡처,
  ('요식업', '여수 카페', '7만 3천', ('300위', '2위'), '관광지라는 지역 특색으로 키워드를 따로 뽑아, 이순신 광장 카페·맛집까지 함께 노출했습니다.', '20240828/be659f36763a0.png', 'food'),
  ('전문직', '부산 한의원', '6천', ('27위', '4위'), '연산역 한의원 9위→2위, 연제구 한의원 23위→3위. 지역 상권 키워드를 모두 노출했습니다.', '20240828/5b907ea62fa77.png', 'pro'),
  ('숙박업', '경주 펜션', '9만 2천', ('28위', '1위'), '극성수기에 맞춰 작업을 시작해, 경주와 감포까지 펜션 관련 키워드를 모두 노출했습니다.', '20240828/72d4a2a00ea4f.png', 'stay'),
- ('스포츠업', '수내역 필라테스', '1,700', ('14위', '1위'), '분당 필라테스 23위→1위, 수내 필라테스 15위→1위. 한 키워드 작업으로 주변 지역까지 함께 노출했습니다.', '20240829/831463407904c.png', 'stay'),
+ ('스포츠업', '수내역 필라테스', '1,700', ('14위', '1위'), '분당 필라테스 23위→1위, 수내 필라테스 15위→1위. 한 키워드 작업으로 주변 지역까지 함께 노출했습니다.', '20240829/831463407904c.png', 'sport'),
 ]
 SALES = [('20240911/9ad899efbfdb6', '월 매출 +5,000만 원'), ('20240911/1f64ffe70c604', '월 매출 +1,700만 원'), ('20240911/3e355a6dcaa00', '월 매출 +800만 원'),
          ('20240911/c5c4a165bd933', '매출 600% 상승'), ('20240911/f2e1eb625fd36', '매출 300% 상승'), ('20240911/a79bb9c16bcf7', '방문자 300% 증가')]
@@ -46,11 +46,12 @@ d.section('sk-pab', f'''<section class="sk sk-pab km-cases">
       <h2>순위가 <em>이렇게</em> 바뀌었습니다</h2>
       <p>다른 대행사에서 올리지 못했던 순위, 케마팅에서 되찾았습니다.<br>월 검색량 10만이 넘는 대형 키워드부터 세부 전환 키워드까지 잡습니다.</p>
     </div>
-    <div class="km-flt km-flt-l" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" aria-selected="true">전체</button><button type="button" data-f="pro" aria-selected="false">전문직</button><button type="button" data-f="food" aria-selected="false">맛집</button><button type="button" data-f="stay" aria-selected="false">숙박·레저</button></div>
+    <div class="km-flt km-flt-l" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="업종, 업체 불문한 성공 사례" aria-selected="true">전체</button><button type="button" data-f="pro" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">전문직</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button><button type="button" data-f="sport" data-t="“구매 의사가 명확한 소비자에게 우리 매장을 소개해요”" aria-selected="false">스포츠업</button></div>
+    <p class="km-tg" aria-live="polite">업종, 업체 불문한 성공 사례</p>
     <div class="km-csl">{case_html}</div>
   </div>
 </section>
-<script>(function(){{var r=document.querySelector('.km-cases');if(!r||r.dataset.init)return;r.dataset.init=1;var B=r.querySelectorAll('.km-flt button'),C=r.querySelectorAll('.km-cs');B.forEach(function(b){{b.addEventListener('click',function(){{var f=b.getAttribute('data-f');B.forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});C.forEach(function(c){{c.hidden=!(f==='all'||c.getAttribute('data-g')===f)}})}})}})}})();</script>''')
+<script>(function(){{var r=document.querySelector('.km-cases');if(!r||r.dataset.init)return;r.dataset.init=1;var B=r.querySelectorAll('.km-flt button'),C=r.querySelectorAll('.km-cs');B.forEach(function(b){{b.addEventListener('click',function(){{r.querySelector('.km-tg').textContent=b.getAttribute('data-t');var f=b.getAttribute('data-f');B.forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});C.forEach(function(c){{c.hidden=!(f==='all'||c.getAttribute('data-g')===f)}})}})}})}})();</script>''')
 
 # ---------- 매출 증가 자료 ----------
 sales_html = ''.join(f'<figure class="km-sf"><img src="{I}{p}.png" alt="{t} — 케마팅 고객사 매출 자료" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>' for p, t in SALES)
@@ -63,16 +64,8 @@ d.section('sk-pin', f'''<section class="sk sk-pin km-sales">
   </div>
 </section>''')
 
-# ---------- 고객 카톡 ----------
-kakao_html = ''.join(f'<figure class="km-kf"><img src="{I}{p}" alt="{t} — 고객사 카카오톡" loading="lazy" decoding="async"><figcaption>{t}</figcaption></figure>' for p, t in KAKAO[:5])
-d.section('sk-ppt', f'''<section class="sk sk-ppt km-voice">
-  <div class="wrap">
-    <div class="reveal"><span class="eyebrow">Client voice</span>
-      <p class="pre">"믿는 구석이 되어 주셔서 감사합니다"</p>
-      <h2>매일 보고하고,<br><em>매일 감사 인사를 받습니다.</em></h2></div>
-    <div class="km-kg">{kakao_html}</div>
-  </div>
-</section>''')
+# ---------- 고객 카톡: 삭제 (요청) ----------
+d.section('sk-ppt', '')
 
 # 나머지(블루프린트·가격·진행) 대신 플레이스 흐름 한 섹션만 남김
 d.sub('<span class="eyebrow">Built on Data</span>', '<span class="eyebrow">Why Place?</span>')
@@ -122,6 +115,7 @@ extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''
 .sk .km-flt{display:flex;justify-content:center;gap:8px;margin:34px 0 0;flex-wrap:wrap}
 .sk .km-flt button{height:44px;padding:0 22px;border-radius:999px;border:1px solid #d7deee;background:#fff;color:#5d6778;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .sk .km-flt button.on{background:#0b1633;border-color:#0b1633;color:#fff}
+.sk .km-tg{text-align:center;margin:14px 0 0;font-size:15px;color:#5d6778;font-weight:600}
 .sk .km-flt button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
 .sk-pab.km-cases .km-csl{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:40px}
 .sk-pab.km-cases .km-cs{display:grid;grid-template-columns:190px 1fr;gap:26px;align-items:center;background:#fff;border:1px solid #e3e8f3;border-radius:22px;padding:22px;text-align:left}
@@ -150,7 +144,7 @@ extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''
 @media(max-width:640px){
 .sk-hero.km-ch .km-hst{height:380px;margin-top:20px}.sk-hero.km-ch .km-hc{width:150px}.sk-hero.km-ch .km-hc:nth-child(1){left:0;top:50px}.sk-hero.km-ch .km-hc:nth-child(2){left:calc(50% - 75px)}.sk-hero.km-ch .km-hc:nth-child(3){left:auto;right:0;top:60px}
 .sk .km-rk{padding:6px 12px}.sk .km-rk b{font-size:16px}.sk .km-rk s{font-size:12px}
-.sk .km-flt{gap:6px;flex-wrap:nowrap}.sk .km-flt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}
+.sk .km-flt{gap:6px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin-left:-20px;margin-right:-20px;padding:0 20px 4px;scrollbar-width:none}.sk .km-flt::-webkit-scrollbar{display:none}.sk .km-flt button{flex:0 0 auto;height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}.sk .km-tg{font-size:13.5px}
 .sk-pab.km-cases .km-cs{grid-template-columns:110px 1fr;gap:14px;padding:14px;align-items:start}
 .sk-pab.km-cases .km-ct h3{font-size:19px;margin:4px 0 10px}
 .sk-pab.km-cases .km-rank{padding:10px 12px;gap:8px}.sk-pab.km-cases .km-rank b{font-size:21px}.sk-pab.km-cases .km-rank .vol{margin-left:0}
