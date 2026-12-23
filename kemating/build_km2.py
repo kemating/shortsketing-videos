@@ -1,0 +1,303 @@
+"""숏제이 메인(home_code.html)의 구성 요소를 그대로 가져와 남색으로 바꾸고 케마팅 내용으로 교체한다."""
+import re, colorsys
+
+SRC = '/home/claude/shortsketing-videos/home_code.html'
+OUT = '/home/claude/shortsketing-videos/kemating/km2_home_code.html'
+t = open(SRC, encoding='utf-8').read()
+lines = t.split('\n')
+I = 'https://cdn.imweb.me/thumbnail/'
+
+def cut(a, b):
+    """1부터 세는 줄 번호 a..b(포함)를 지운다 — 원본 줄 기준으로 미리 표시만 해 둔다."""
+    for i in range(a - 1, b):
+        lines[i] = None
+
+# 쓰지 않는 섹션: 인사이트(css+html 567~629), 세로 영상 포트폴리오(630~682)
+cut(567, 682)
+t = '\n'.join(l for l in lines if l is not None)
+
+# 영상 미리보기 스크립트(케마팅은 영상이 없음)
+s = t.index('<script>(function(){if(window.__skVidInit)')
+e = t.index('</script>', s) + len('</script>')
+t = t[:s] + t[e:]
+
+# ---------- 색 바꾸기: 청록 → 남색 ----------
+def shift(r, g, b):
+    h, l, s_ = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    hd = h * 360
+    if 150 <= hd <= 205 and s_ > 0.08:
+        h = 224 / 360
+        s_ = min(1, s_ * 1.15)
+        r2, g2, b2 = colorsys.hls_to_rgb(h, l, s_)
+        return round(r2 * 255), round(g2 * 255), round(b2 * 255)
+    return r, g, b
+
+def hexrep(m):
+    v = m.group(1)
+    if len(v) == 3:
+        v = ''.join(c * 2 for c in v)
+    r, g, b = int(v[0:2], 16), int(v[2:4], 16), int(v[4:6], 16)
+    r2, g2, b2 = shift(r, g, b)
+    return '#%02x%02x%02x' % (r2, g2, b2)
+
+t = re.sub(r'#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z])', hexrep, t)
+
+def rgbrep(m):
+    r, g, b = int(m.group(2)), int(m.group(3)), int(m.group(4))
+    r2, g2, b2 = shift(r, g, b)
+    return '%s(%d,%d,%d%s' % (m.group(1), r2, g2, b2, m.group(5))
+t = re.sub(r'(rgba?)\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,[^)]*\)|\))', rgbrep, t)
+t = t.replace('--glow:42,133,128', '--glow:%d,%d,%d' % shift(42, 133, 128))
+
+def sub(old, new, count=1):
+    global t
+    n = t.count(old)
+    assert n >= 1, ('없음', old[:80])
+    t = t.replace(old, new, count if count else n)
+
+def between(start, end, new, include_end=True):
+    global t
+    s = t.index(start)
+    e = t.index(end, s) + (len(end) if include_end else 0)
+    t = t[:s] + new + t[e:]
+
+sub('<!-- 숏제이 홈페이지 (자동 생성) -->', '<!-- 케마팅 메인 (숏제이 구성 요소 기반, 남색) -->')
+
+# ---------- 1. 히어로 ----------
+shots = [
+    ('20261111/131a93663c7c9.png', '강남 부동산 전문 변호사'),
+    ('20261111/c01c9741f097b.png', '신논현역 한의원'),
+    ('20261111/afbdd93f16595.png', '구로디지털단지역 치과'),
+    ('20261111/dae59fccf26ea.png', '부산 도산 변호사'),
+    ('20240828/5b907ea62fa77.png', '연산역 한의원'),
+    ('20261111/0ad2e6133f823.png', '구로동 치과'),
+    ('20261111/393ecae86795c.png', '부산 변호사'),
+    ('20261111/7f65da8894b99.png', '신논현 한의원'),
+    ('20261111/1a7b02bd0db78.png', '강남 변호사'),
+    ('20240828/a7d99d38f2ae6.png', '연제구 한의원'),
+]
+pf = ''.join(
+    f'<div class="pf km-shot" style="background-image:url(\'{I}{p}\')"><span class="vw">{k}</span></div>'
+    for p, k in shots)
+between('<section class="sk sk-hero hvE">', '</section>', f'''<section class="sk sk-hero hvE">
+  <div class="bgx" aria-hidden="true"><span class="dt"></span><span class="gl"></span></div>
+  <div class="wrap grid">
+    <div class="copy">
+      <h1>저희는 대행이 아니라<br><em>매출을 올려주는</em><br class="mbr"> 회사입니다.</h1>
+      <p>케마팅에 103곳 이상의 업체가 찾아온 이유,<br>실제 매출 자료로 증명합니다.</p>
+      <div class="chips"><span>네이버 플레이스</span><span>브랜드 블로그</span></div>
+    </div>
+  </div>
+  <div class="cf">{pf}</div>
+</section>''')
+
+# ---------- 2. 문제(피드 스테이지) ----------
+sub('data-text="숏폼 마케팅?"', 'data-text="네이버 마케팅?"')
+sub('<p class="sk_lead">복사 붙여 넣기 형식의 영상,<br>눈으로 보고, 직접 겪어본 분들이 태반입니다.</p>',
+    '<p class="sk_lead">노출은 되는데 매출은 그대로인 광고,<br>직접 겪어본 분들이 태반입니다.</p>')
+sub('<span class="copy">COPY</span><div class="sub">요즘 <i>이거</i> 모르면<br>손해입니다</div>',
+    '<span class="copy">광고</span><div class="sub">지금 <i>이 가격</i>에<br>만나보세요</div>', 0)
+sub('<span class="views">▶ <span class="sk-pc-views">1,284,392</span></span>',
+    '<span class="views">노출 <span class="sk-pc-views">1,284,392</span></span>')
+between('<div class="bub b1">', '</div></div>\n      <div class="bub b2">',
+        '<div class="bub b1"><div class="in"><span class="x">✕</span><div class="ic">AD</div><small>PROBLEM 01</small><h3>광고성, 상업성으로 인식됩니다</h3><p>99%가 하는 뻔한 광고가 아니라, 말로써 설득할 수 있어야 합니다.</p></div></div>\n      <div class="bub b2">', True)
+between('<div class="bub b2">', '</div></div>\n      <div class="bub b3">',
+        '<div class="bub b2"><div class="in"><span class="x">✕</span><div class="ic">?</div><small>PROBLEM 02</small><h3>구매 전환이 일어나는 구간을 모릅니다</h3><p>타깃 분석, 매체 이해도, 콘텐츠 기획. 세 가지를 갖춰야 전환이 오릅니다.</p></div></div>\n      <div class="bub b3">', True)
+between('<div class="bub b3">', '</div></div>\n    </div>',
+        '<div class="bub b3"><div class="in"><span class="x">✕</span><div class="ic">◎</div><small>PROBLEM 03</small><h3>노출에만 집착합니다</h3><p>1,000명 중 1명이 사는 걸 100만 명에게 보여주려는 셈입니다.</p></div></div>\n    </div>', True)
+sub('<p class="pre">사라진 <span class="vanish">브랜드의 정체성</span></p>',
+    '<p class="pre">사라진 <span class="vanish">구매 전환</span></p>')
+
+# ---------- 3. 매출 증빙(블루프린트) ----------
+sub('<span class="eyebrow">Why Short-J?</span>', '<span class="eyebrow">Why Kemating?</span>')
+sub('<p class="l1">숏제이는 <s>영상을 찍어내는 외주사</s>가 아니라,</p>',
+    '<p class="l1">케마팅은 <s>노출만 잡는 대행사</s>가 아니라,</p>')
+sub('<h2 class="fly"><span class="acc">매출 구조<svg', '<h2 class="fly"><span class="acc">매출을 올려주는<svg')
+sub('</svg></span>를 설계하는 팀입니다.</h2>', '</svg></span> 회사입니다.</h2>')
+# L 브랜드·S 업체 사례는 케마팅 자료가 아니므로 탭·패널에서 뺀다
+cx_s = t.index('<div class="cx reveal">')
+cx_e = t.index('<div class="cx-lb"', cx_s)
+cx = t[cx_s:cx_e]
+tabs = re.findall(r'<button type="button" class="cx-tab[^>]*>.*?</button>', cx)
+panes = re.findall(r'<div class="cx-pane.*?(?=<div class="cx-pane|<p class="cx-note">)', cx)
+assert len(tabs) == 6 and len(panes) == 6, (len(tabs), len(panes))
+keep = [i for i, tb in enumerate(tabs) if not re.search(r'<b>(L 브랜드|S 업체)</b>', tb)]
+nt = ''.join(tabs[i] for i in keep)
+np_ = ''.join(panes[i] for i in keep)
+nt = nt.replace('class="cx-tab"', 'class="cx-tab"', 1)
+nt = re.sub(r'class="cx-tab( on)?"( role="tab" aria-selected="(true|false)")', 'class="cx-tab"\\2', nt)
+nt = nt.replace('class="cx-tab" role="tab" aria-selected="false"', 'class="cx-tab on" role="tab" aria-selected="true"', 1)
+nt = nt.replace('class="cx-tab" role="tab" aria-selected="true"', 'class="cx-tab on" role="tab" aria-selected="true"', 1)
+np_ = re.sub(r'<div class="cx-pane( on)?"', '<div class="cx-pane"', np_)
+np_ = np_.replace('<div class="cx-pane"', '<div class="cx-pane on"', 1)
+tabs_s = cx.index(tabs[0]); tabs_e = cx.index(tabs[-1]) + len(tabs[-1])
+cx2 = cx[:tabs_s] + nt + cx[tabs_e:]
+p_s = cx2.index(panes[0]); p_e = cx2.index('<p class="cx-note">')
+cx2 = cx2[:p_s] + np_ + cx2[p_e:]
+t = t[:cx_s] + cx2 + t[cx_e:]
+sub('<span class="pill">조회수</span><span class="op">+</span><span class="pill b">매출 전환 구조 설계</span>',
+    '<span class="pill">노출</span><span class="op">+</span><span class="pill b">구매 전환 설계</span>')
+sub('<span class="wd" style="--d:.65s">숏폼을</span>', '<span class="wd" style="--d:.65s">마케팅을</span>')
+
+# ---------- 4. 플레이스 노출(커버플로우) ----------
+sub('<span class="eyebrow">Reels portfolio</span>', '<span class="eyebrow">Place portfolio</span>')
+sub('<h2 class="sk_h2">콘텐츠 한 편이<br><span class="hl">브랜드의 자산이 되는 순간</span></h2>',
+    '<h2 class="sk_h2">검색하는 그 순간,<br><span class="hl">우리 매장이 먼저 보입니다</span></h2>')
+sub('<p class="sk_lead">숏제이가 기획·제작한 릴스 조회수 사례입니다.</p>',
+    '<p class="sk_lead">케마팅이 노출을 잡은 실제 네이버 플레이스 화면입니다.</p>')
+reels = ''.join(
+    f'<div class="reel km-shot" style="background-image:url(\'{I}{p}\')"><span class="v">{k}</span><span class="pb" aria-hidden="true"></span></div>'
+    for p, k in shots)
+st = t.index('<div class="stage">', t.index('sk-ra sec'))
+rs = t.index('<div class="reel', st)
+re_ = t.index('<button class="nav p"', st)
+t = t[:rs] + reels + '\n      ' + t[re_:]
+sub('<div class="big"><span class="cnt">0</span><small>조회</small></div>',
+    '<div class="big"><span class="cnt km-kw">강남 부동산 전문 변호사</span></div>')
+sub('<p class="cap">지금 보고 있는 릴스의 조회수</p>', '<p class="cap">네이버 플레이스 1페이지 노출 키워드</p>')
+sub("var VIEWS=[2070000,2772000,1210000,1120000,1000000,970000,940000,408000,188000,166000,3307000];",
+    "var KW=" + str([k for _, k in shots]).replace("'", '"') + ";")
+sub("count(VIEWS[cur%VIEWS.length]);", "cnt.textContent=KW[cur%KW.length];")
+
+# ---------- 5. 일하는 방식 + 비교표 ----------
+sub('<div class="qel qc"><p><span class="mk">“</span>숏제이는 뭐가 다르냐고요<span class="q">?</span><span class="mk">”</span></p></div>',
+    '<div class="qel qc"><p><span class="mk">“</span>케마팅은 뭐가 다르냐고요<span class="q">?</span><span class="mk">”</span></p></div>')
+sub('<h2 class="sk_h2 main">사람들이 머물러야 하는 이유를<br><b>즉각 답할 수 있는 채널</b>을 운영합니다.</h2>',
+    '<h2 class="sk_h2 main">노출이 아니라<br><b>구매 전환</b>에 집착합니다.</h2>')
+between('<div class="phone"><div class="bub">STEP 01 · UNDERSTAND</div>', '</div></div>',
+        '<div class="phone"><div class="bub">STEP 01 · ANALYZE</div><div class="cap"><span class="on">지금 마케팅의<br><em>승패 원인</em>부터<br>분석합니다.</span><span>소비자가<br><em>사야 하는 이유</em>를<br>찾아냅니다.</span><span>네이버 로직으로<br><em>구매 의사가 분명한</em><br>사람에게 보입니다.</span><span>매일, 매주, 매월<br><em>모든 것을</em><br>보고드립니다.</span></div></div>')
+between('<div class="step s1 reveal">', '</div>\n        </div>\n      </div>',
+        '''<div class="step s1 reveal"><small>STEP 01 · ANALYZE</small><h3>시장과 타깃층, 경쟁사를 분석합니다.</h3><p>계약 전, 현재 마케팅 전략의 승패 원인을 분석해 해결 방안부터 제시합니다.</p></div>
+          <div class="step s2 reveal"><small>STEP 02 · CONTENT</small><h3>셀링 포인트를 뽑아 콘텐츠를 기획합니다.</h3><p>업체의 철학과 소비자의 고민을 엮어, 구매로 이어지는 내부 콘텐츠를 만듭니다.</p></div>
+          <div class="step s3 reveal"><small>STEP 03 · EXPOSURE</small><h3>네이버 로직을 기반으로 노출을 잡습니다.</h3><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>플레이스와 블로그를 잇는 키워드 설계</li></ul></div>
+          <div class="step s4 reveal"><small>STEP 04 · REPORT</small><h3>귀찮을 정도로 보고드립니다.</h3><p>매일 작업과 성과를, 매주와 매월 보고서를 드립니다.<br>비즈니스 매너는 서비스업의 기본입니다.</p></div>''', False)
+sub("var NAMES=['STEP 01 · UNDERSTAND','STEP 02 · STORY','STEP 03 · CONTENT','STEP 04 · HUMAN']",
+    "var NAMES=['STEP 01 · ANALYZE','STEP 02 · CONTENT','STEP 03 · EXPOSURE','STEP 04 · REPORT']")
+ck = '<svg class="ck" viewBox="0 0 28 28"><circle cx="14" cy="14" r="14"/><path d="M8 14.5l4 4 8-8.5"/></svg>'
+between('<div class="tbl reveal">', '\n    </div>\n    \n    <div class="sk_close">', f'''<div class="tbl reveal">
+      <div class="col lab"><div class="cell h">비교 항목</div><div class="cell">마케팅 방식</div><div class="cell">서비스 구성</div><div class="cell">성과 증명</div><div class="cell">보고 체계</div></div>
+      <div class="col oth"><div class="cell h">일반 광고 대행사</div><div class="cell"><i>✕</i>노출만 잡는 단순 대행</div><div class="cell"><i>✕</i>여러 서비스를 묶어 객단가 올리기</div><div class="cell"><i>✕</i>그럴싸한 카톡 내역, 블로그 노출 캡처</div><div class="cell"><i>✕</i>진행 상황을 알 수 없는 깜깜이 운영</div></div>
+      <div class="col me"><span class="sk_badge">Kemating</span><div class="cell h"><p>케마팅</p></div>
+        <div class="cell">{ck}<div class="tx"><b>대행이 아니라<br>마케팅을 잘합니다.</b><em>타깃 분석 → 콘텐츠 기획 → 네이버 로직 기반 노출, 세 단계로 전환을 끌어올립니다.</em></div></div>
+        <div class="cell">{ck}<div class="tx"><b>가장 잘하는 두 가지만 합니다.</b><em>실제 성공 사례가 있는 네이버 플레이스와 브랜드 블로그로만 함께합니다.</em></div></div>
+        <div class="cell">{ck}<div class="tx"><b>실제 매출 자료로 얘기합니다.</b><em>병원·학원·요식업부터 변호사·세무사까지, 고객사의 매출 증대 자료로 증명합니다.</em></div></div>
+        <div class="cell">{ck}<div class="tx"><b>매일·매주·매월 보고드립니다.</b><em>회사의 파트너사로서, 작업과 성과의 모든 것을 투명하게 공유합니다.</em></div></div>
+      </div>
+    </div>
+    \n    <div class="sk_close">''')
+sub('<h3><span class="fly">영상 한 편을 <br class="mbr"><span class="acc">브랜드의 스토리</span>로.</span><br><span class="ln2">사람들이 <b>먼저 찾는 채널</b>로 성장시킵니다.</span></h3>',
+    '<h3><span class="fly">노출 한 번을 <br class="mbr"><span class="acc">매출</span>로.</span><br><span class="ln2">경쟁사와 <b>걷잡을 수 없는 벽</b>을 세웁니다.</span></h3>')
+
+# ---------- 6. 고객사 로고 ----------
+L = ['20241007/f152a5d287c58.png', '20241008/c8dd5604db3da.png', '20241121/161b6dd1e6230.png', '20241121/e6be47ec849d6.png', '20241007/462a1edffee0f.png', '20241007/0b7f3722a186b.png', '20241007/75be9e35a94b9.png', '20241007/7dac49fae7f02.png', '20241007/85913da4efb08.png', '20241121/13aa4ecf4c3a0.png', '20241007/803fb7f7b9325.png', '20241007/c0084253f45af.png', '20241007/56120c36911de.png', '20241007/97987150fd7f0.png', '20241007/f54436ebf7419.png', '20241121/ad1789c490fc5.png', '20241007/b6f5483f0d217.png', '20241008/78d11c896836f.png', '20241007/dd56ad9aa01f0.png', '20241007/c357569079a22.png', '20241007/cd305ede49209.png', '20241007/373adc11c83d9.png', '20241007/77a08033cbe89.png', '20241007/33133be3d716b.png', '20241007/4ca6216006424.png']
+def row(items):
+    one = ''.join(f'<div class="logo lx"><img src="{I}{s}" alt="" decoding="async"></div>' for s in items)
+    return one + '\n      ' + one
+rows = [L[0:9], L[9:17], L[17:25]]
+s = t.index('<div class="rows">'); e = t.index('<div class="results">', s)
+t = t[:s] + f'''<div class="rows">
+    <div class="r1"><div class="track" style="animation-duration:70s">
+      {row(rows[0])}
+    </div></div>
+    <div class="r2"><div class="track" style="animation-duration:64s">
+      {row(rows[1])}
+    </div></div>
+    <div class="r3"><div class="track" style="animation-duration:72s">
+      {row(rows[2])}
+    </div></div>
+  </div>
+  ''' + t[e:]
+# 숏제이 고객 후기 문구 대신 카톡 대화 캡처
+s = t.index('<div class="results">'); e = t.index('</section>', s)
+kakao = [('20240226/44df1582ee66d.jpg', '블로그 문의 건수 보고'), ('20240226/13d510d234532.jpg', '문의가 늘었다는 소식'),
+         ('20240829/71dd45399b518.jpg', '플레이스 순위 보고'), ('20240226/4331bbb03ce67.jpg', '성과 공유'),
+         ('20240829/a9ec5e67f6400.png', '순위 변화 공유')]
+fig = ''.join(f'<figure class="km-kt"><img src="{I}{p}" alt="고객사와 나눈 카카오톡 대화 - {c}" loading="lazy"><figcaption>{c}</figcaption></figure>' for p, c in kakao)
+t = t[:s] + f'<div class="wrap"><div class="km-kts reveal">{fig}</div></div>\n' + t[e:]
+sub('<span class="eyebrow">Clients</span>\n    <p class="pre">저희와 함께한 소중한 인연들의 공통된 목소리</p>\n    <h2 class="sk_h2">숏제이는 <span class="acc">결과</span>를 만드는 곳.</h2>',
+    '<span class="eyebrow">Clients</span>\n    <p class="pre">매일 보고드리고, 매일 감사 인사를 받습니다</p>\n    <h2 class="sk_h2">케마팅은 <span class="acc">매출</span>을 만드는 곳.</h2>')
+
+# ---------- 7. 대표 편지 ----------
+sub('<h2 class="sk_h2">하지만,<br>아직 <span class="acc">망설여지시나요?</span></h2>',
+    '<h2 class="sk_h2">여기는 뭐 하는 곳이야?<br><span class="acc">믿을 만한 업체인가?</span></h2>')
+sub('<span class="t">정말 매출이 오를까?</span>', '<span class="t">여기는 뭐 하는 곳이야?</span>')
+sub('<span class="t">우리 사업체에 대한 이해도가 있을까?</span>', '<span class="t">믿을 만한 업체인가?</span>')
+sub('<span class="t">기본적인 비즈니스 매너는 지킬까?</span>', '<span class="t">정말 매출이 오를까?</span>')
+between('<h3>저희 어머니께서도 사업을 하셨고,', '<div class="sign">숏제이 대표 김준상</div>',
+        '''<h3>대한민국에 깔린 수많은 광고 대행사 중,<br>저희는 다르다는 확신이 있습니다.</h3>
+      <p class="qt">"고객사의 매출 증대 자료가 그 무엇보다 확실한 가치 입증일 텐데,<br>왜 이를 제시하지 못할까?"<span class="qg"></span>저는 의문이 들 수밖에 없었습니다.</p>
+      <p class="dv" aria-hidden="true"></p>
+      <p>블로그 마케팅, 파워링크 광고, 유튜브 영상 기획까지<br>다양한 매체에서 마케팅을 해왔습니다.</p><p>그 덕에 어떤 방법이 고객사의 매출에<br>가장 확실하게 기여하는지 알 수 있었습니다.</p><p>서비스를 묶어 객단가를 높였다면 더 큰 이익을 봤겠지만,<br>여러분이 원하는 건 단순한 노출이 아니라는 걸 압니다.</p><p>그래서 가장 잘하는 방법으로, 지불한 비용 이상을 돌려드리는<br>네이버 플레이스와 브랜드 블로그로만 함께하기로 했습니다.</p><p class="last">마케팅의 시작과 끝에 의뢰인을 대변하며, 회사의 파트너로 함께하겠습니다.</p>
+      <div class="sign">케마팅 대표 김준상</div>''')
+sub('<p>여러분들의 <b>소중한 인연</b>이 되어드릴 것을<br>약속드리겠습니다.</p>',
+    '<p>매출 증대로 직결되는 <b>가장 확실한 방법</b>으로<br>회사의 파트너가 되겠습니다.</p>')
+
+# ---------- 8. 서비스 카드 ----------
+s = t.index('<div class="grid">', t.index('<section class="sk sk-svc sec"'))
+e = t.index('</section>', s)
+mk = lambda img, alt: f'<div class="mock km-mock"><img src="{img}" alt="{alt}" loading="lazy"></div>'
+t = t[:s] + f'''<div class="grid">
+      <div class="card reveal"><span class="ck2">✓</span>
+        {mk('https://cdn.imweb.me/thumbnail/20240911/9ad899efbfdb6.png','브랜드 블로그 마케팅 이후 매출 5,000만 원 상승 화면')}<div class="body"><span class="sk_num">SERVICE 02</span><h3>퍼널형 브랜드 블로그</h3><p>고객사 평균 <b class="em">매출 214%</b> 상승</p><ul><li>상세·가치 입증·정보성 글로 짜는 퍼널 설계</li><li>블로그 디자인 세팅과 키워드 분석</li><li>블로그 지수 관리 · 누락 판별</li></ul><a class="sk_btn" href="/brandblog">브랜드 블로그 안내 →</a></div>
+      </div>
+      <div class="card main reveal"><span class="ck2">✓</span>
+        <span class="sk_badge">BEST · 가장 많이 선택</span>
+        {mk(I+'20261111/c01c9741f097b.png','신논현역 한의원 네이버 플레이스 노출 화면')}<div class="body"><span class="sk_num">SERVICE 01</span><h3>네이버 플레이스 마케팅</h3><div class="chips"><span>SEO 세팅</span><span>순위 작업</span><span>일일 보고</span></div><p>플레이스 하나로 <b class="em">월 매출 5,000만 원</b> 상승</p><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>구매 전환 키워드 추출 · 블로그 연동</li></ul><a class="sk_btn" href="/Nsmartplace">플레이스 안내 →</a></div>
+      </div>
+      <div class="card reveal"><span class="ck2">✓</span>
+        {mk(I+'20240205/da6e52aaa8583.png','케마팅 고급 칼럼')}<div class="body"><span class="sk_num">FREE</span><h3>고급 칼럼</h3><p>월 평균 광고비 <b class="em">약 300만 원</b>을 아끼는 정보</p><ul><li>대표님이 직접 판단할 수 있는 마케팅 기준</li><li>광고 대행사를 고르는 법</li><li>업종별 네이버 마케팅 노하우</li></ul><a class="sk_btn" href="/article">칼럼 보러 가기 →</a></div>
+      </div>
+    </div>
+  </div>
+''' + t[e:]
+
+# ---------- 9. FAQ ----------
+s = t.index('<details open>', t.index('<section class="sk sk-faq sec">'))
+e = t.index('\n    </div>', s)
+t = t[:s] + ('<details open><summary>효과를 보려면 얼마나 걸릴까요?</summary><div class="a">모든 업체에 효과를 보장하는 건 불가능합니다. 하지만 퍼널 설계와 키워드 분석으로 그 시간을 줄일 수 있습니다. 플레이스는 경쟁도에 따라 평균 7일에서 30일 정도 걸립니다.</div></details>'
+             '<details><summary>보통 몇 달씩 계약하나요?</summary><div class="a">한 번에 3개월 단위로 계약하는 업체도 있고, 한 달 진행 후 연장하는 업체도 많습니다. 자세히 상담한 뒤 결정하시길 추천드립니다.</div></details>'
+             '<details><summary>소통은 잘 되는 편인가요?</summary><div class="a">소통에는 자신 있습니다. 작업 전후, 매일·매주·매월 귀찮을 정도로 보고드립니다.</div></details>'
+             '<details><summary>블로그 글을 수정하면 추가 비용이 있나요?</summary><div class="a">아니요. 수정 비용은 받지 않으며 무제한으로 수정해 드립니다. 발행 전에 보고서를 먼저 전달해, 실제로 수정을 요청하시는 경우는 드뭅니다.</div></details>'
+             '<details><summary>어떤 업종까지 가능한가요?</summary><div class="a">병·의원, 학원, 요식업, 숙박업 같은 지역 상권부터 변호사·세무사 등 전문 직종까지 함께하고 있습니다.</div></details>') + t[e:]
+
+# ---------- 10. 마지막 CTA ----------
+sub('<h2>여러분의 <em>소중한 인연</em>이<br>되어 드리겠습니다.</h2>',
+    '<h2>다음 성공 사례의<br><em>주인공</em>은 여러분입니다.</h2>')
+sub('<a class="sk_btn" href="/consult">무료 상담 신청 →</a><a class="sk_btn ghost" href="#">포트폴리오 보기</a>',
+    '<a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/31">성공 사례 보기</a>')
+s = t.index('<div class="vzB" aria-hidden="true">'); e = t.index('</div></div>\n  </div>\n</section>', s) + len('</div></div>')
+t = t[:s] + f'''<div class="vzB" aria-hidden="true"><div class="stg">
+  <div class="ph pc km-ph"><div class="scr"><img src="{I}20261111/131a93663c7c9.png" alt=""></div></div>
+  <div class="nt n1"><i>1</i><div>플레이스 1페이지 진입<small>강남 부동산 전문 변호사</small></div></div>
+  <div class="nt n2"><i>↗</i><div>월 매출 +5,000만 원<small>고객사 매출 화면</small></div></div>
+  <div class="nt n3"><i>✓</i><div>이번 주 블로그 문의 14건<small>주간 보고</small></div></div>
+  <div class="nt n4"><i>↻</i><div>1년 이상 재계약 32곳<small>케마팅</small></div></div>
+  <div class="pill"><span class="on">네이버 플레이스</span><span>브랜드 블로그</span><span>일일 보고</span></div>
+</div></div>''' + t[e:]
+
+# ---------- 케마팅 전용 보정 CSS ----------
+extra = '''<style>
+/* 케마팅: 플레이스 화면 캡처는 잘리지 않게 */
+.sk .km-shot{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center top!important}
+.sk-hero .pf.km-shot .vw,.sk-ra .reel.km-shot .v{font-size:12px;white-space:nowrap}
+.sk-ra .big .km-kw{font-size:clamp(26px,3.4vw,40px)!important;letter-spacing:-.03em}
+.sk-svc .card .mock.km-mock{display:flex;align-items:center;justify-content:center;background:#eef2fb;overflow:hidden}
+.sk-svc .card .mock.km-mock img{width:100%;height:100%;object-fit:cover;object-position:top}
+.sk-cli .km-kts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:64px}
+.sk-cli .km-kt{border-radius:20px;background:#b2c3d9;padding:10px;box-shadow:0 20px 40px -28px rgba(10,20,48,.5)}
+.sk-cli .km-kt img{width:100%;height:360px;object-fit:contain;object-position:top;border-radius:12px;background:#b2c3d9}
+.sk-cli .km-kt figcaption{font-size:13.5px;font-weight:700;color:#24324d;padding:10px 4px 2px}
+.sk-cta .vzB .km-ph .scr{background:#fff;overflow:hidden}
+.sk-cta .vzB .km-ph .scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+@media(max-width:1024px){.sk-cli .km-kts{grid-template-columns:repeat(5,240px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.sk-cli .km-kt{scroll-snap-align:start}}
+</style>
+'''
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', extra + '<!-- [모바일 보정] PC 영향 없음 -->')
+
+# 남은 숏제이 흔적 점검
+for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', 'shortsketing-videos/q/', '.mp4']:
+    n = t.count(w)
+    if n:
+        print('남은 단어', w, n)
+open(OUT, 'w', encoding='utf-8').write(t)
+print('size', len(t))
