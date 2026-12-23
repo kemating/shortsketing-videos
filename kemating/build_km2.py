@@ -293,8 +293,10 @@ extra = '''<style>
 .sk-hero .pf[data-km] .vw::before{display:none}
 .sk-hero.hvE .cf .pf[data-km].c0::after{display:none!important}
 .sk-ra .reel[data-km] .pb{display:none!important}
-.sk-ra .reel[data-km],.sk-hero .pf[data-km]{aspect-ratio:4/5!important}
+.sk-hero .pf[data-km]{aspect-ratio:4/5!important}
+.sk-ra .reel[data-km]{background-size:cover!important;background-position:center top!important}
 .sk-ra .reel[data-km]::after{display:none!important}
+@media(min-width:768px){.sk-hero.hvE .cf .pf[data-km]{width:250px!important;margin-left:-125px!important}}
 .sk-cli .km-kt img{height:280px!important;object-fit:cover!important}
 
 .sk [data-km]{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center top!important}
