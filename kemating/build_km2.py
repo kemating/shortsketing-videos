@@ -77,7 +77,7 @@ shots = [
     ('20240828/a7d99d38f2ae6.png', '연제구 한의원'),
 ]
 pf = ''.join(
-    f'<div class="pf km-shot" style="background-image:url(\'{I}{p}\')"><span class="vw">{k}</span></div>'
+    f'<div class="pf" data-km="1" style="background-image:url(\'{I}{p}\')"><span class="vw">{k}</span></div>'
     for p, k in shots)
 between('<section class="sk sk-hero hvE">', '</section>', f'''<section class="sk sk-hero hvE">
   <div class="bgx" aria-hidden="true"><span class="dt"></span><span class="gl"></span></div>
@@ -146,7 +146,7 @@ sub('<h2 class="sk_h2">콘텐츠 한 편이<br><span class="hl">브랜드의 자
 sub('<p class="sk_lead">숏제이가 기획·제작한 릴스 조회수 사례입니다.</p>',
     '<p class="sk_lead">케마팅이 노출을 잡은 실제 네이버 플레이스 화면입니다.</p>')
 reels = ''.join(
-    f'<div class="reel km-shot" style="background-image:url(\'{I}{p}\')"><span class="v">{k}</span><span class="pb" aria-hidden="true"></span></div>'
+    f'<div class="reel" data-km="1" style="background-image:url(\'{I}{p}\')"><span class="v">{k}</span><span class="pb" aria-hidden="true"></span></div>'
     for p, k in shots)
 st = t.index('<div class="stage">', t.index('sk-ra sec'))
 rs = t.index('<div class="reel', st)
@@ -289,16 +289,16 @@ extra = '''<style>
 .sk-svc .km-doc .pp b{font-size:15px;line-height:1.35;color:#0e1a3c}
 .sk-svc .km-doc .pp i{display:block;height:7px;border-radius:4px;background:#e4e9f4}.sk-svc .km-doc .pp i.s{width:60%}
 .sk-svc .km-doc .st{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:#d23a3a;border:2px solid #d23a3a;border-radius:6px;padding:1px 7px;transform:rotate(8deg)}
-.sk-hero .pf.km-shot .vw{left:8px;right:8px;bottom:8px;justify-content:center;background:rgba(10,20,48,.82);border-radius:999px;padding:5px 8px;font-size:11px!important}
-.sk-hero .pf.km-shot .vw::before{display:none}
-.sk-hero.hvE .cf .pf.km-shot.c0::after{display:none!important}
-.sk-ra .reel.km-shot .pb{display:none!important}
-.sk-ra .reel.km-shot,.sk-hero .pf.km-shot{aspect-ratio:4/5!important}
-.sk-ra .reel.km-shot::after{display:none!important}
+.sk-hero .pf[data-km] .vw{left:8px;right:8px;bottom:8px;justify-content:center;background:rgba(10,20,48,.82);border-radius:999px;padding:5px 8px;font-size:11px!important}
+.sk-hero .pf[data-km] .vw::before{display:none}
+.sk-hero.hvE .cf .pf[data-km].c0::after{display:none!important}
+.sk-ra .reel[data-km] .pb{display:none!important}
+.sk-ra .reel[data-km],.sk-hero .pf[data-km]{aspect-ratio:4/5!important}
+.sk-ra .reel[data-km]::after{display:none!important}
 .sk-cli .km-kt img{height:280px!important;object-fit:cover!important}
 
-.sk .km-shot{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center top!important}
-.sk-hero .pf.km-shot .vw,.sk-ra .reel.km-shot .v{font-size:12px;white-space:nowrap}
+.sk [data-km]{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center top!important}
+.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{font-size:12px;white-space:nowrap}
 .sk-ra .big .km-kw{font-size:clamp(26px,3.4vw,40px)!important;letter-spacing:-.03em}
 .sk-svc .card .mock.km-mock{display:flex;align-items:center;justify-content:center;background:#eef2fb;overflow:hidden}
 .sk-svc .card .mock.km-mock img{width:100%;height:100%;object-fit:cover;object-position:top}
