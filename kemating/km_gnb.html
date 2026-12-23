@@ -1,0 +1,59 @@
+<!-- 케마팅 공통 상단 메뉴 (사이트 전체, Body Code) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+<style>
+#doz_header_wrap,#mobile_slide_menu_wrap{display:none!important}
+#km-gnb{position:fixed;top:0;left:0;right:0;z-index:9990;font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-serif;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(11,22,51,.07);transition:background .25s}
+#km-gnb *{box-sizing:border-box;margin:0;padding:0}
+#km-gnb .in{max-width:1200px;margin:0 auto;height:72px;padding:0 28px;display:flex;align-items:center;gap:40px}
+#km-gnb .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#0B1633;font-weight:800;font-size:20px;letter-spacing:-.04em}
+#km-gnb .logo img{width:30px;height:30px;object-fit:contain}
+#km-gnb nav{display:flex;gap:30px;margin-left:auto}
+#km-gnb nav a{font-size:15px;font-weight:600;color:#3A4558;text-decoration:none;letter-spacing:-.02em;padding:6px 0;position:relative}
+#km-gnb nav a:hover,#km-gnb nav a.on{color:#0B1633}
+#km-gnb nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:#2F6BE6}
+#km-gnb .cta{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:#0B1633;color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;letter-spacing:-.02em;transition:background .2s}
+#km-gnb .cta:hover{background:#2F6BE6}
+#km-gnb .mb{display:none;margin-left:auto;width:42px;height:42px;border:0;background:none;cursor:pointer;position:relative}
+#km-gnb .mb i,#km-gnb .mb i:before,#km-gnb .mb i:after{position:absolute;left:10px;width:22px;height:2px;border-radius:2px;background:#0B1633;content:"";transition:transform .25s}
+#km-gnb .mb i{top:20px}#km-gnb .mb i:before{left:0;top:-7px}#km-gnb .mb i:after{left:0;top:7px}
+#km-gnb.open .mb i{background:transparent}#km-gnb.open .mb i:before{transform:translateY(7px) rotate(45deg)}#km-gnb.open .mb i:after{transform:translateY(-7px) rotate(-45deg)}
+#km-gnb .mm{display:none}
+body{padding-top:0}
+@media(max-width:900px){
+#km-gnb .in{height:62px;padding:0 18px}
+#km-gnb nav,#km-gnb .in>.cta{display:none}
+#km-gnb .mb{display:block}
+#km-gnb .mm{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease;background:#fff}
+#km-gnb.open .mm{max-height:520px;border-top:1px solid #E3E8F2}
+#km-gnb .mm a{display:block;padding:15px 22px;font-size:16px;font-weight:600;color:#0B1633;text-decoration:none;border-bottom:1px solid #F0F3F8}
+#km-gnb .mm a.cta2{margin:14px 18px 18px;border:0;border-radius:12px;background:#2F6BE6;color:#fff;text-align:center}
+}
+</style>
+<header id="km-gnb">
+  <div class="in">
+    <a class="logo" href="/"><img src="https://cdn.imweb.me/upload/S20231121923fdf03f32a5/e30ab9c94cd40.png" alt="케마팅 로고">케마팅</a>
+    <nav>
+      <a href="/Companyintroduction">회사 소개</a>
+      <a href="/Nsmartplace">네이버 플레이스</a>
+      <a href="/brandblog">브랜드 블로그</a>
+      <a href="/31">성공 사례</a>
+      <a href="/article">고급 칼럼</a>
+    </nav>
+    <a class="cta" href="/Inquiry">무료 상담</a>
+    <button class="mb" type="button" aria-label="메뉴 열기"><i></i></button>
+  </div>
+  <div class="mm">
+    <a href="/Companyintroduction">회사 소개</a>
+    <a href="/serviceintroduction">서비스 소개</a>
+    <a href="/Nsmartplace">네이버 플레이스</a>
+    <a href="/brandblog">브랜드 블로그</a>
+    <a href="/31">성공 사례</a>
+    <a href="/article">고급 칼럼</a>
+    <a class="cta2" href="/Inquiry">무료 상담 신청</a>
+  </div>
+</header>
+<script>
+(function(){var g=document.getElementById('km-gnb');if(!g)return;
+g.querySelector('.mb').addEventListener('click',function(){g.classList.toggle('open')});
+var p=location.pathname.replace(/\/$/,'');g.querySelectorAll('nav a').forEach(function(a){if(p&&a.getAttribute('href')===p)a.classList.add('on')});})();
+</script>
