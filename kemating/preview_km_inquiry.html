@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>케마팅 문의하기 미리보기</title><style>body{margin:0;background:#fff}</style></head><body>
+<!-- 케마팅 공통 상단 메뉴 (사이트 전체, Body Code) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+#doz_header_wrap,#mobile_slide_menu_wrap{display:none!important}
+#km-gnb{position:fixed;top:0;left:0;right:0;z-index:9990;font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid rgba(11,22,51,.07);transition:background .25s}
+#km-gnb *{box-sizing:border-box;margin:0;padding:0}
+#km-gnb .in{max-width:1200px;margin:0 auto;height:72px;padding:0 28px;display:flex;align-items:center;gap:40px}
+#km-gnb .logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#0B1633;font-weight:800;font-size:20px;letter-spacing:-.04em}
+#km-gnb .logo img{width:30px;height:30px;object-fit:contain}
+#km-gnb nav{display:flex;gap:30px;margin-left:auto}
+#km-gnb nav a{font-size:15px;font-weight:600;color:#3A4558;text-decoration:none;letter-spacing:-.02em;padding:6px 0;position:relative}
+#km-gnb nav a:hover,#km-gnb nav a.on{color:#0B1633}
+#km-gnb nav a.on:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:#3767E0}
+#km-gnb .cta{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;background:#0B1633;color:#fff;font-size:14.5px;font-weight:700;text-decoration:none;letter-spacing:-.02em;transition:background .2s}
+#km-gnb .cta:hover{background:#3767E0}
+#km-gnb .mb{display:none;margin-left:auto;width:42px;height:42px;border:0;background:none;cursor:pointer;position:relative}
+#km-gnb .mb i,#km-gnb .mb i:before,#km-gnb .mb i:after{position:absolute;left:10px;width:22px;height:2px;border-radius:2px;background:#0B1633;content:"";transition:transform .25s}
+#km-gnb .mb i{top:20px}#km-gnb .mb i:before{left:0;top:-7px}#km-gnb .mb i:after{left:0;top:7px}
+#km-gnb.open .mb i{background:transparent}#km-gnb.open .mb i:before{transform:translateY(7px) rotate(45deg)}#km-gnb.open .mb i:after{transform:translateY(-7px) rotate(-45deg)}
+#km-gnb .mm{display:none}
+body{padding-top:0}
+@media(max-width:900px){
+#km-gnb .in{height:62px;padding:0 18px}
+#km-gnb nav,#km-gnb .in>.cta{display:none}
+#km-gnb .mb{display:block}
+#km-gnb .mm{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease;background:#fff}
+#km-gnb.open .mm{max-height:520px;border-top:1px solid #E3E8F2}
+#km-gnb .mm a{display:block;padding:15px 22px;font-size:16px;font-weight:600;color:#0B1633;text-decoration:none;border-bottom:1px solid #F0F3F8}
+#km-gnb .mm a.cta2{margin:14px 18px 18px;border:0;border-radius:12px;background:#3767E0;color:#fff;text-align:center}
+}
+</style>
+<header id="km-gnb">
+  <div class="in">
+    <a class="logo" href="/"><img src="https://cdn.imweb.me/upload/S20231121923fdf03f32a5/e30ab9c94cd40.png" alt="케마팅 로고">케마팅</a>
+    <nav>
+      <a href="/Companyintroduction">회사 소개</a>
+      <a href="/Nsmartplace">네이버 플레이스</a>
+      <a href="/brandblog">브랜드 블로그</a>
+      <a href="/31">성공 사례</a>
+      <a href="/article">고급 칼럼</a>
+    </nav>
+    <a class="cta" href="/Inquiry">무료 상담</a>
+    <button class="mb" type="button" aria-label="메뉴 열기"><i></i></button>
+  </div>
+  <div class="mm">
+    <a href="/Companyintroduction">회사 소개</a>
+    <a href="/serviceintroduction">서비스 소개</a>
+    <a href="/Nsmartplace">네이버 플레이스</a>
+    <a href="/brandblog">브랜드 블로그</a>
+    <a href="/31">성공 사례</a>
+    <a href="/article">고급 칼럼</a>
+    <a class="cta2" href="/Inquiry">무료 상담 신청</a>
+  </div>
+</header>
+<script>
+(function(){var g=document.getElementById('km-gnb');if(!g)return;
+g.querySelector('.mb').addEventListener('click',function(){g.classList.toggle('open')});
+var p=location.pathname.replace(/\/$/,'');g.querySelectorAll('nav a').forEach(function(a){if(p&&a.getAttribute('href')===p)a.classList.add('on')});})();
+</script>
+
+<!-- 케마팅 상단 헤더 (아래 아임웹 게시판·폼은 그대로 사용) -->
+<style>
+.kmh{font-family:'Pretendard Variable',Pretendard,-apple-system,sans-serif;background:radial-gradient(120% 140% at 85% 0%,#1f3f9a 0%,#0b1633 55%,#070e22 100%);color:#fff;padding:150px 24px 90px;text-align:center;position:relative;overflow:hidden}
+.kmh::after{content:"";position:absolute;inset:auto 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(142,176,255,.4),transparent)}
+.kmh .in{max-width:860px;margin:0 auto}
+.kmh .bd{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#b9c8f2;border:1px solid rgba(185,200,242,.3);border-radius:999px;padding:7px 16px}
+.kmh .bd i{width:7px;height:7px;border-radius:50%;background:#6f95ff}
+.kmh h1{font-size:52px;line-height:1.25;letter-spacing:-.03em;font-weight:800;margin:22px 0 0;word-break:keep-all}
+.kmh h1 em{font-style:normal;color:#8eb0ff}
+.kmh p{font-size:18px;line-height:1.7;color:#b8c3dd;margin:20px auto 0;max-width:620px;word-break:keep-all}
+.kmh .pts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.kmh .pts span{font-size:14px;font-weight:700;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 16px}
+@media(max-width:640px){.kmh{padding:110px 20px 60px}.kmh h1{font-size:32px}.kmh p{font-size:15.5px}.kmh .pts span{font-size:13px;padding:7px 12px}}
+</style>
+<section class="kmh"><div class="in"><span class="bd"><i></i>무료 상담</span><h1>다음 성공 사례의<br><em>주인공</em>은 여러분입니다</h1><p>지금 마케팅이 왜 매출로 이어지지 않는지, 무료 상담에서 먼저 진단해 드립니다. 남겨 주시면 빠르게 연락드리겠습니다.</p><div class="pts"><span>상담 무료</span><span>무리한 계약 권유 없음</span><span>경쟁도 진단</span></div></div></section>
+<div style="max-width:1100px;margin:0 auto;padding:60px 24px;font:15px/1.7 sans-serif;color:#8a93ab;text-align:center;border:2px dashed #dfe4ef;border-radius:16px;margin-top:40px;margin-bottom:40px">↓ 이 자리에 지금 아임웹 문의 폼이 그대로 나옵니다 (미리보기 자리 표시)</div>
+<footer style="background:#070E22;color:#8A94AA;font:14px/1.8 'Pretendard Variable',sans-serif;padding:56px 28px">
+<div style="max-width:1200px;margin:0 auto"><b style="color:#fff;font-size:17px">케마팅</b><br>대표 김준상 · 사업자등록번호 264-27-01600 · kim337755@naver.com<br>
+<span style="font-size:13px">* 미리보기용 하단입니다. 실제 하단은 아임웹 설정 정보가 그대로 나옵니다.</span></div></footer>
+</body></html>

@@ -193,7 +193,7 @@ extra = '<style>\n' + CARD_CSS + '''
 .sk-ppr .grid.km-g3[hidden]{display:none!important}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 @media(max-width:1024px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(3,1fr)}.sk-ppr .grid.km-g3{grid-template-columns:1fr 1fr!important}.sk-ppr .grid.km-g3 .side{grid-column:1/-1}}
-@media(max-width:640px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(2,1fr);gap:12px}.sk .km-card .km-kw{font-size:11px;padding:5px 8px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-flt button,.sk .km-pt button{height:40px;padding:0 16px;font-size:14px}}
+@media(max-width:640px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(2,1fr);gap:12px}.sk .km-card .km-kw{font-size:11px;padding:5px 8px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-flt{gap:6px;flex-wrap:nowrap}.sk .km-flt button,.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
 </style>
 '''
 d.sub('<!-- [모바일 보정] PC 영향 없음 -->', extra + '<!-- [모바일 보정] PC 영향 없음 -->')
