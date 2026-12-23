@@ -8,15 +8,15 @@ lines = t.split('\n')
 I = 'https://cdn.imweb.me/thumbnail/'
 
 # 플레이스 캡처의 실제 화면 영역(흰/투명 여백과 그림자 제외) — 픽셀 분석값
-CROP = {"20240828/5b907ea62fa77":[1200,1400,52,1148,72,1358],"20240828/a7d99d38f2ae6":[1200,1400,4,1194,70,1354],"20261111/0ad2e6133f823":[1200,1500,120,1080,68,1432],"20261111/131a93663c7c9":[1200,1500,116,1082,70,1428],"20261111/1a7b02bd0db78":[1200,1500,116,1082,60,1438],"20261111/393ecae86795c":[1200,1500,116,1082,86,1414],"20261111/7f65da8894b99":[1200,1500,102,1098,76,1424],"20261111/afbdd93f16595":[1200,1500,120,1080,64,1434],"20261111/c01c9741f097b":[1200,1500,108,1092,76,1424],"20261111/dae59fccf26ea":[1200,1500,116,1082,56,1444]}
+CROP = {"20240828/41175095e20c7":[1280,1963,120,1160,26,1962],"20250120/b9dd3f53bcec7":[1200,1500,230,968,48,1452],"20240828/8cb8b8bcab0b0":[1280,1963,108,1170,20,1962],"20240828/537193b608bf3":[1280,1963,106,1174,42,1962],"20240828/be659f36763a0":[1280,1963,102,1176,40,1952],"20240828/85716fc31157b":[1280,1963,120,1160,40,1952],"20240828/e54746d3c9307":[1280,1963,108,1170,30,1932],"20240828/72d4a2a00ea4f":[1280,1963,106,1174,32,1930],"20240828/2e624d2b98fbb":[1280,1963,72,1206,42,1920],"20240829/831463407904c":[1200,1500,84,1114,54,1476],"20240828/5b907ea62fa77":[1200,1400,52,1148,72,1358],"20240828/a7d99d38f2ae6":[1200,1400,4,1194,70,1354],"20261111/0ad2e6133f823":[1200,1500,120,1080,68,1432],"20261111/131a93663c7c9":[1200,1500,116,1082,70,1428],"20261111/1a7b02bd0db78":[1200,1500,116,1082,60,1438],"20261111/393ecae86795c":[1200,1500,116,1082,86,1414],"20261111/7f65da8894b99":[1200,1500,102,1098,76,1424],"20261111/afbdd93f16595":[1200,1500,120,1080,64,1434],"20261111/c01c9741f097b":[1200,1500,108,1092,76,1424],"20261111/dae59fccf26ea":[1200,1500,116,1082,56,1444]}
 def crop(path, alt=''):
     key = path.rsplit('.', 1)[0]
     W, H, x0, x1, y0, y1 = CROP[key]
-    ins = 30 if key.startswith('2024') else 8
+    W0 = W; ins = 30 if (W == 1280 or key.startswith('20240828/5') or key.startswith('20240828/a')) else 8
     x0 += ins; x1 -= ins; y0 += ins; y1 -= ins
     w = (x1 - x0 + 1) / W; h = (y1 - y0 + 1) / H
     return (f'<img class="km-cr" src="{I}{path}" alt="{alt}" loading="lazy" decoding="async" '
-            f'style="width:{100/w:.3f}%;height:{100/h:.3f}%;left:{-100*x0/W/w:.3f}%;top:{-100*y0/H/h:.3f}%">')
+            f'style="width:{100/w:.3f}%;left:{-100*x0/W/w:.3f}%;top:0;transform:translateY({-100*y0/H:.3f}%)">')
 
 def cut(a, b):
     """1부터 세는 줄 번호 a..b(포함)를 지운다 — 원본 줄 기준으로 미리 표시만 해 둔다."""
@@ -76,20 +76,30 @@ sub('<!-- 숏제이 홈페이지 (자동 생성) -->', '<!-- 케마팅 메인 (�
 
 # ---------- 1. 히어로 ----------
 shots = [
-    ('20261111/131a93663c7c9.png', '강남 부동산 전문 변호사'),
-    ('20261111/c01c9741f097b.png', '신논현역 한의원'),
-    ('20261111/afbdd93f16595.png', '구로디지털단지역 치과'),
-    ('20261111/dae59fccf26ea.png', '부산 도산 변호사'),
-    ('20240828/5b907ea62fa77.png', '연산역 한의원'),
-    ('20261111/0ad2e6133f823.png', '구로동 치과'),
-    ('20261111/393ecae86795c.png', '부산 변호사'),
-    ('20261111/7f65da8894b99.png', '신논현 한의원'),
-    ('20261111/1a7b02bd0db78.png', '강남 변호사'),
-    ('20240828/a7d99d38f2ae6.png', '연제구 한의원'),
+    ('20261111/131a93663c7c9.png', '강남 부동산 전문 변호사', 'pro'),
+    ('20240828/537193b608bf3.png', '노원역 맛집', 'food'),
+    ('20261111/c01c9741f097b.png', '신논현역 한의원', 'pro'),
+    ('20250120/b9dd3f53bcec7.png', '이태원 맛집', 'food'),
+    ('20261111/afbdd93f16595.png', '구로디지털단지역 치과', 'pro'),
+    ('20240828/8cb8b8bcab0b0.png', '성수 술집', 'food'),
+    ('20261111/dae59fccf26ea.png', '부산 도산 변호사', 'pro'),
+    ('20240828/72d4a2a00ea4f.png', '경주 펜션', 'stay'),
+    ('20240828/5b907ea62fa77.png', '연산역 한의원', 'pro'),
+    ('20240828/41175095e20c7.png', '순천 정식 맛집', 'food'),
+    ('20261111/0ad2e6133f823.png', '구로동 치과', 'pro'),
+    ('20240828/85716fc31157b.png', '여수 이순신 광장 맛집', 'food'),
+    ('20261111/393ecae86795c.png', '부산 변호사', 'pro'),
+    ('20240828/e54746d3c9307.png', '감포 풀빌라', 'stay'),
+    ('20261111/1a7b02bd0db78.png', '강남 변호사', 'pro'),
+    ('20240828/be659f36763a0.png', '여수 카페', 'food'),
+    ('20261111/7f65da8894b99.png', '신논현 한의원', 'pro'),
+    ('20240828/2e624d2b98fbb.png', '감포 펜션', 'stay'),
+    ('20240828/a7d99d38f2ae6.png', '연제구 한의원', 'pro'),
+    ('20240829/831463407904c.png', '분당 필라테스', 'stay'),
 ]
 pf = ''.join(
     f'<div class="pf" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="vw">{k}</span></div>'
-    for p, k in shots)
+    for p, k, g in shots[:12])
 between('<section class="sk sk-hero hvE">', '</section>', f'''<section class="sk sk-hero hvE">
   <div class="bgx" aria-hidden="true"><span class="dt"></span><span class="gl"></span></div>
   <div class="wrap grid">
@@ -116,6 +126,8 @@ between('<div class="bub b2">', '</div></div>\n      <div class="bub b3">',
         '<div class="bub b2"><div class="in"><span class="x">✕</span><div class="ic">?</div><small>PROBLEM 02</small><h3>구매 전환이 일어나는 구간을 모릅니다</h3><p>타깃 분석, 매체 이해도, 콘텐츠 기획. 세 가지를 갖춰야 전환이 오릅니다.</p></div></div>\n      <div class="bub b3">', True)
 between('<div class="bub b3">', '</div></div>\n    </div>',
         '<div class="bub b3"><div class="in"><span class="x">✕</span><div class="ic">◎</div><small>PROBLEM 03</small><h3>노출에만 집착합니다</h3><p>1,000명 중 1명이 사는 걸 100만 명에게 보여주려는 셈입니다.</p></div></div>\n    </div>', True)
+sub('<h3 class="main">여러분들과 같은 상황에서<br><span class="sk_mark"><span class="acc">매출이 오른</span> 실제 사례</span>를 봐주세요.</h3>',
+    '<h3 class="main">노출이 아니라<br><span class="sk_mark"><span class="acc">구매 전환</span>을 설계해야</span> 합니다.</h3>')
 sub('<p class="pre">사라진 <span class="vanish">브랜드의 정체성</span></p>',
     '<p class="pre">사라진 <span class="vanish">구매 전환</span></p>')
 
@@ -150,25 +162,44 @@ sub('<span class="pill">조회수</span><span class="op">+</span><span class="pi
     '<span class="pill">노출</span><span class="op">+</span><span class="pill b">구매 전환 설계</span>')
 sub('<span class="wd" style="--d:.65s">숏폼을</span>', '<span class="wd" style="--d:.65s">마케팅을</span>')
 
-# ---------- 4. 플레이스 노출(커버플로우) ----------
-sub('<span class="eyebrow">Reels portfolio</span>', '<span class="eyebrow">Place portfolio</span>')
-sub('<h2 class="sk_h2">콘텐츠 한 편이<br><span class="hl">브랜드의 자산이 되는 순간</span></h2>',
-    '<h2 class="sk_h2">검색하는 그 순간,<br><span class="hl">우리 매장이 먼저 보입니다</span></h2>')
-sub('<p class="sk_lead">숏제이가 기획·제작한 릴스 조회수 사례입니다.</p>',
-    '<p class="sk_lead">케마팅이 노출을 잡은 실제 네이버 플레이스 화면입니다.</p>')
+# ---------- 4. 플레이스 포트폴리오(커버플로우 + 업종 필터) ----------
 reels = ''.join(
-    f'<div class="reel" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="v">{k}</span></div>'
-    for p, k in shots)
-st = t.index('<div class="stage">', t.index('sk-ra sec'))
-rs = t.index('<div class="reel', st)
-re_ = t.index('<button class="nav p"', st)
-t = t[:rs] + reels + '\n      ' + t[re_:]
-sub('<div class="big"><span class="cnt">0</span><small>조회</small></div>',
-    '<div class="big"><span class="cnt km-kw">강남 부동산 전문 변호사</span></div>')
-sub('<p class="cap">지금 보고 있는 릴스의 조회수</p>', '<p class="cap">네이버 플레이스 1페이지 노출 키워드</p>')
-sub("var VIEWS=[2070000,2772000,1210000,1120000,1000000,970000,940000,408000,188000,166000,3307000];",
-    "var KW=" + str([k for _, k in shots]).replace("'", '"') + ";")
-sub("count(VIEWS[cur%VIEWS.length]);", "cnt.textContent=KW[cur%KW.length];")
+    f'<div class="reel" data-km="1" data-g="{g}" data-k="{k}">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="v">{k}</span></div>'
+    for p, k, g in shots)
+s_ = t.index('<section class="sk sk-ra sec">')
+e_ = t.index('</script>', t.index('</section>', s_)) + len('</script>')
+t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Place portfolio</span>
+      <h2 class="sk_h2">누적 작업 건수 3,000+<br><span class="hl">비교 불가한 레퍼런스부터 확인하세요</span></h2>
+      <p class="sk_lead">검색하는 그 순간, 우리 매장이 먼저 보입니다.</p>
+    </div>
+    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" aria-selected="true">전체</button><button type="button" data-f="pro" aria-selected="false">전문직</button><button type="button" data-f="food" aria-selected="false">맛집</button><button type="button" data-f="stay" aria-selected="false">숙박·레저</button></div>
+    <div class="stage">
+      {reels}
+      <button class="nav p" aria-label="이전">←</button><button class="nav n" aria-label="다음">→</button>
+    </div>
+    <div class="big"><span class="cnt km-kw">강남 부동산 전문 변호사</span></div>
+    <p class="cap">네이버 플레이스 1페이지 노출 키워드</p>
+    <div class="dots"></div>
+  </div>
+</section>
+<script>(function(){{var root=document.querySelector('.sk-ra');if(!root||root.dataset.init)return;root.dataset.init=1;
+var ALL=[].slice.call(root.querySelectorAll('.reel')),R=ALL.slice(),cur=0,dots=root.querySelector('.dots'),cnt=root.querySelector('.cnt'),timer,run=false;
+function build(){{dots.innerHTML='';R.forEach(function(r,i){{var d=document.createElement('i');d.onclick=function(){{go(i)}};dots.appendChild(d)}})}}
+ALL.forEach(function(r){{r.onclick=function(){{var i=R.indexOf(r);if(i>-1)go(i)}}}});
+function lay(){{var N=R.length,w=window.innerWidth<768?140:230;ALL.forEach(function(r){{if(R.indexOf(r)<0){{r.style.opacity=0;r.style.visibility='hidden';r.style.transform='translate3d(0,40px,0) scale(.6)'}}}});
+R.forEach(function(r,i){{var o=((i-cur)%N+N+Math.floor(N/2))%N-Math.floor(N/2),a=Math.abs(o);
+r.style.transform='translate3d('+(o*w)+'px,'+(a*14)+'px,0) scale('+(1-a*.12)+')';r.style.opacity=a>2?0:1-a*.2;r.style.visibility=a>2?'hidden':'visible';r.style.zIndex=10-a;r.classList.toggle('cur',i===cur)}});
+[].forEach.call(dots.children,function(d,i){{d.classList.toggle('on',i===cur)}});cnt.textContent=R[cur]?R[cur].getAttribute('data-k'):''}}
+function go(i){{cur=(i+R.length)%R.length;lay();restart()}}
+function restart(){{clearInterval(timer);if(run)timer=setInterval(function(){{cur=(cur+1)%R.length;lay()}},2800)}}
+root.querySelector('.nav.p').onclick=function(){{go(cur-1)}};root.querySelector('.nav.n').onclick=function(){{go(cur+1)}};
+root.querySelectorAll('.km-flt button').forEach(function(b){{b.onclick=function(){{root.querySelectorAll('.km-flt button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});var f=b.getAttribute('data-f');R=ALL.filter(function(r){{return f==='all'||r.getAttribute('data-g')===f}});cur=0;build();lay();restart()}}}});
+build();lay();window.addEventListener('resize',lay);
+if('IntersectionObserver' in window){{new IntersectionObserver(function(es){{es.forEach(function(e){{run=e.isIntersecting;restart()}})}},{{threshold:.3}}).observe(root)}}else{{run=true;restart()}}
+}})();</script>''' + t[e_:]
 
 # ---------- 5. 일하는 방식 + 비교표 ----------
 sub('<div class="qel qc"><p><span class="mk">“</span>숏제이는 뭐가 다르냐고요<span class="q">?</span><span class="mk">”</span></p></div>',
@@ -286,16 +317,31 @@ t = t[:s] + f'''<div class="vzB" aria-hidden="true"><div class="stg">
   <div class="pill"><span class="on">네이버 플레이스</span><span>브랜드 블로그</span><span>일일 보고</span></div>
 </div></div>''' + t[e:]
 
+
+# ---------- 섹션 순서 바꾸기: 히어로 → 플레이스 → 매출 → 고민 ----------
+m_pc = t.index('<!-- [문제 섹션 시안 C]')
+m_fa = t.index('<!-- [포트폴리오 시안 A] 블루프린트')
+m_ra = t.index('<!-- [릴스 포트폴리오 시안 A] 커버플로우')
+m_next = t.index('<!-- [차별점 시안 A]')
+pc_b, fa_b, ra_b = t[m_pc:m_fa], t[m_fa:m_ra], t[m_ra:m_next]
+t = t[:m_pc] + ra_b + fa_b + pc_b + t[m_next:]
+
 # ---------- 케마팅 전용 보정 CSS ----------
 extra = '''<style>
 /* 케마팅: 플레이스 화면 캡처를 실제 화면 영역만 잘라 카드에 꽉 채움 */
 .sk img.km-cr{position:absolute;max-width:none;display:block}
 .sk-hero .pf[data-km],.sk-ra .reel[data-km]{aspect-ratio:966/1360!important;background:#fff!important;border-radius:16px!important;overflow:hidden!important}
-.sk-hero .pf[data-km]::after,.sk-ra .reel[data-km]::after{display:block!important;content:""!important;position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(8,14,34,.55))!important;z-index:2!important;pointer-events:none}
-.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{position:absolute;z-index:4!important;left:10px;right:10px;bottom:10px;top:auto;justify-content:center;display:flex;background:rgba(10,20,48,.86);color:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px!important;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-hero .pf[data-km]::after,.sk-ra .reel[data-km]::after{display:block!important;content:""!important;position:absolute;inset:0;background:none!important;z-index:2!important;pointer-events:none}
+.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{position:absolute;z-index:4!important;left:10px;right:10px;top:13%;bottom:auto;justify-content:center;display:flex;background:rgba(10,20,48,.86);color:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px!important;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sk-hero .pf[data-km] .vw::before{display:none!important}
-.sk-hero.hvE .cf .pf[data-km].c0::after{width:auto!important;height:auto!important;right:0!important;bottom:0!important;border-radius:0!important;background:linear-gradient(transparent 70%,rgba(8,14,34,.55))!important}
+.sk-hero.hvE .cf .pf[data-km].c0::after{display:none!important}
 @media(min-width:768px){.sk-hero.hvE .cf .pf[data-km]{width:240px!important;margin-left:-120px!important}}
+.sk-ra .km-flt{display:flex;justify-content:center;gap:8px;margin-top:36px;flex-wrap:wrap}
+.sk-ra .km-flt button{height:44px;padding:0 22px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#c9d3ec;font:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.sk-ra .km-flt button:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.sk-ra .km-flt button.on{background:#fff;color:#0b1633;border-color:#fff}
+.sk-ra .km-flt button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
+.sk-ra .stage{margin-top:28px!important}
 .sk-ra .stage{height:480px!important}
 @media(max-width:768px){.sk-ra .stage{height:360px!important}}
 .sk-svc .card .mock.km-crm{position:relative;overflow:hidden;background:#fff}
