@@ -51,14 +51,14 @@ d.t = d.t.replace(cta_h2, re.sub(r'<h2>[\s\S]*?</h2>', '<h2>광고하지 마세�
 btn = re.search(r'<div class="btns">[\s\S]*?</div>', d.t[d.t.index('sk-cta'):]).group(0)
 d.sub(btn, '<div class="btns"><a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/31">성공 사례 보기</a></div>')
 d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</section>', f'''<div class="vzB" aria-hidden="true"><div class="stg">
-  <div class="ph pc km-ph"><div class="scr">{crop('20240828/72d4a2a00ea4f.png')}</div></div>
+  <div class="ph pc km-ph"><div class="scr">{phone('20240828/72d4a2a00ea4f.png')}</div></div>
   <div class="nt n1"><i>1</i><div>경주 펜션 1위<small>네이버 플레이스</small></div></div>
   <div class="nt n2"><i>↗</i><div>평균 매출 +214%<small>브랜드 블로그</small></div></div>
   <div class="nt n3"><i>✓</i><div>오늘 작업 보고 완료<small>일일 보고</small></div></div>
   <div class="nt n4"><i>✉</i><div>새 상담 문의<small>케마팅</small></div></div>
   <div class="pill"><span class="on">플레이스</span><span>블로그</span><span>칼럼</span></div>
 </div></div>''', False)
-extra = '<style>\n' + CARD_CSS + '''.sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
+extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''.sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 .sk-hero.km-sv .km-two{position:relative;height:500px}
 .sk-hero.km-sv .km-two .km-card{position:absolute;width:250px}
 .sk-hero.km-sv .km-two .a{left:8%;top:10px;transform:rotate(-5deg)}

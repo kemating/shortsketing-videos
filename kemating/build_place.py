@@ -16,7 +16,7 @@ d.section('sk-hero', f'''<section class="sk sk-hero">
       <div class="chips"><span>검색 엔진 최적화 SEO 세팅</span><span>어뷰징 없는 순위 작업</span><span>매일 보고하는 작업·성과 리포트</span></div>
     </div>
     <div class="vzA km-vz" aria-hidden="true"><div class="stg">
-  <div class="ph"><div class="scr km-scr">{crop(pro[0][0])}</div></div>
+  <div class="ph"><div class="scr km-scr">{phone(pro[0][0])}</div></div>
   <div class="gl k1"><div class="hd"><span class="lb">키워드 분석</span><small>지역 + 업종</small></div><div class="frs"><div class="fr"><i></i><small>지역 키워드</small></div><div class="fr"><i></i><small>업종 키워드</small></div><div class="fr"><i></i><small>경쟁도</small></div></div></div>
   <div class="gl k4"><div class="hd"><span class="lb">오늘의 작업 보고</span><small>매일</small></div><div class="up"><div><span class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span><span>SEO 세팅<span class="br"></span></span><span class="ok">완료</span></div><div><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/></svg></span><span>순위 리포트<span class="br"></span></span><span class="ok">발송</span></div></div></div>
   <div class="gl k5"><div class="hd"><span class="lb">플레이스 순위</span><small>강남 부동산 전문 변호사</small></div><div class="big km-big">1페이지<small>▲ 상위 노출</small></div><div class="bars"><i style="height:56px"></i><i style="height:44px"></i><i style="height:36px"></i><i style="height:25px"></i><i style="height:17px"></i><i style="height:10px"></i></div><div class="ms"><span>평균 노출<b>7~30일</b></span><span>재계약<b>32곳</b></span></div></div>
@@ -163,7 +163,7 @@ d.t = d.t.replace(cta_h2, re.sub(r'<h2>[\s\S]*?</h2>', '<h2>다음 성공 사례
 m = re.search(r'<div class="btns">[\s\S]*?</div>', d.t[d.t.index('sk-cta'):]); btn = m.group(0)
 d.sub(btn, '<div class="btns"><a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/31">성공 사례 보기</a></div>')
 d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</section>', f'''<div class="vzB" aria-hidden="true"><div class="stg">
-  <div class="ph pc km-ph"><div class="scr">{crop('20261111/c01c9741f097b.png')}</div></div>
+  <div class="ph pc km-ph"><div class="scr">{phone('20261111/c01c9741f097b.png')}</div></div>
   <div class="nt n1"><i>1</i><div>플레이스 1페이지 진입<small>신논현역 한의원</small></div></div>
   <div class="nt n2"><i>↗</i><div>월 매출 +5,000만 원<small>플레이스 마케팅 이후</small></div></div>
   <div class="nt n3"><i>✓</i><div>오늘 작업 보고 완료<small>일일 보고</small></div></div>
@@ -172,7 +172,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
 </div></div>''', False)
 
 # ---------- 케마팅 보정 CSS ----------
-extra = '<style>\n' + CARD_CSS + '''
+extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''
 .sk-hero .km-vz .ph .scr.km-scr{position:relative;overflow:hidden;background:#fff}
 .sk-hero .km-vz .km-big{font-size:30px!important;letter-spacing:-.03em}
 .sk-pin.km-pf{background:#0b1633;color:#fff}

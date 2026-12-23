@@ -99,6 +99,12 @@ CARD_CSS = '''.sk img.km-cr{position:absolute;max-width:none;display:block}
 .sk .km-card .km-kw{position:absolute;z-index:3;left:10px;right:10px;top:13%;display:flex;justify-content:center;background:rgba(10,20,48,.86);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 '''
 
+def phone(path):
+    """휴대폰 화면처럼 세로로 긴 칸을 캡처로 꽉 채운다 (양옆을 조금 잘라 가운데 맞춤)."""
+    return f'<div class="km-fill">{crop(path)}</div>'
+PHONE_CSS = ('.sk .km-fill{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);aspect-ratio:966/1360;height:100%;overflow:hidden;background:#fff}'
+             '.sk .km-fill img.km-cr{position:absolute;max-width:none}')
+
 def card(path, kw, extra_cls=''):
     return f'<div class="km-card {extra_cls}">{crop(path, kw + " 네이버 플레이스 노출 화면")}<span class="km-kw">{kw}</span></div>'
 

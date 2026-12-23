@@ -107,7 +107,7 @@ d.t = d.t.replace(cta_h2, re.sub(r'<h2>[\s\S]*?</h2>', '<h2>돈과 시간을 낭
 btn = re.search(r'<div class="btns">[\s\S]*?</div>', d.t[d.t.index('sk-cta'):]).group(0)
 d.sub(btn, '<div class="btns"><a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/31">성공 사례 보기</a></div>')
 d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</section>', f'''<div class="vzB" aria-hidden="true"><div class="stg">
-  <div class="ph pc km-ph"><div class="scr">{crop('20261111/131a93663c7c9.png')}</div></div>
+  <div class="ph pc km-ph"><div class="scr">{phone('20261111/131a93663c7c9.png')}</div></div>
   <div class="nt n1"><i>✓</i><div>오늘 작업 보고<small>매일</small></div></div>
   <div class="nt n2"><i>↗</i><div>월 매출 +5,000만 원<small>고객사 사례</small></div></div>
   <div class="nt n3"><i>✉</i><div>주간 보고서 도착<small>매주</small></div></div>
@@ -115,7 +115,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="pill"><span class="on">브랜드 블로그</span><span>네이버 플레이스</span></div>
 </div></div>''', False)
 
-extra = '<style>\n' + '''.sk img.km-cr{position:absolute;max-width:none;display:block}
+extra = '<style>\n' + PHONE_CSS + '''.sk img.km-cr{position:absolute;max-width:none;display:block}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 .sk-hero.km-co .km-ltw{display:flex;justify-content:center;align-items:center;min-height:460px}
 .sk-hero.km-co .km-lt{position:relative;width:min(400px,100%);background:#fffdf8;color:#1b2440;border-radius:6px;padding:46px 40px 40px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2.5deg)}

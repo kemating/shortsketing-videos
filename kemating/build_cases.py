@@ -101,7 +101,7 @@ d.t = d.t.replace(cta_h2, re.sub(r'<h2>[\s\S]*?</h2>', '<h2>다음 성공 사례
 btn = re.search(r'<div class="btns">[\s\S]*?</div>', d.t[d.t.index('sk-cta'):]).group(0)
 d.sub(btn, '<div class="btns"><a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/Nsmartplace">플레이스 서비스 보기</a></div>')
 d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</section>', f'''<div class="vzB" aria-hidden="true"><div class="stg">
-  <div class="ph pc km-ph"><div class="scr">{crop('20240828/72d4a2a00ea4f.png')}</div></div>
+  <div class="ph pc km-ph"><div class="scr">{phone('20240828/72d4a2a00ea4f.png')}</div></div>
   <div class="nt n1"><i>1</i><div>경주 펜션 28위 → 1위<small>극성수기 작업</small></div></div>
   <div class="nt n2"><i>↗</i><div>월 매출 +5,000만 원<small>플레이스 마케팅 이후</small></div></div>
   <div class="nt n3"><i>✓</i><div>오늘 작업 보고 완료<small>일일 보고</small></div></div>
@@ -109,7 +109,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="pill"><span class="on">노출</span><span>유지</span><span>매출</span></div>
 </div></div>''', False)
 
-extra = '<style>\n' + CARD_CSS + '''
+extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''
 .sk-hero.km-ch .km-hst{position:relative;height:520px}
 .sk-hero.km-ch .km-hc{position:absolute;width:230px}
 .sk-hero.km-ch .km-hc:nth-child(1){left:2%;top:70px;transform:rotate(-6deg)}
