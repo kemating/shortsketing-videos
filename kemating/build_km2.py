@@ -7,6 +7,17 @@ t = open(SRC, encoding='utf-8').read()
 lines = t.split('\n')
 I = 'https://cdn.imweb.me/thumbnail/'
 
+# 플레이스 캡처의 실제 화면 영역(흰/투명 여백과 그림자 제외) — 픽셀 분석값
+CROP = {"20240828/5b907ea62fa77":[1200,1400,52,1148,72,1358],"20240828/a7d99d38f2ae6":[1200,1400,4,1194,70,1354],"20261111/0ad2e6133f823":[1200,1500,120,1080,68,1432],"20261111/131a93663c7c9":[1200,1500,116,1082,70,1428],"20261111/1a7b02bd0db78":[1200,1500,116,1082,60,1438],"20261111/393ecae86795c":[1200,1500,116,1082,86,1414],"20261111/7f65da8894b99":[1200,1500,102,1098,76,1424],"20261111/afbdd93f16595":[1200,1500,120,1080,64,1434],"20261111/c01c9741f097b":[1200,1500,108,1092,76,1424],"20261111/dae59fccf26ea":[1200,1500,116,1082,56,1444]}
+def crop(path, alt=''):
+    key = path.rsplit('.', 1)[0]
+    W, H, x0, x1, y0, y1 = CROP[key]
+    ins = 30 if key.startswith('2024') else 8
+    x0 += ins; x1 -= ins; y0 += ins; y1 -= ins
+    w = (x1 - x0 + 1) / W; h = (y1 - y0 + 1) / H
+    return (f'<img class="km-cr" src="{I}{path}" alt="{alt}" loading="lazy" decoding="async" '
+            f'style="width:{100/w:.3f}%;height:{100/h:.3f}%;left:{-100*x0/W/w:.3f}%;top:{-100*y0/H/h:.3f}%">')
+
 def cut(a, b):
     """1부터 세는 줄 번호 a..b(포함)를 지운다 — 원본 줄 기준으로 미리 표시만 해 둔다."""
     for i in range(a - 1, b):
@@ -77,7 +88,7 @@ shots = [
     ('20240828/a7d99d38f2ae6.png', '연제구 한의원'),
 ]
 pf = ''.join(
-    f'<div class="pf" data-km="1" style="background-image:url(\'{I}{p}\')"><span class="vw">{k}</span></div>'
+    f'<div class="pf" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="vw">{k}</span></div>'
     for p, k in shots)
 between('<section class="sk sk-hero hvE">', '</section>', f'''<section class="sk sk-hero hvE">
   <div class="bgx" aria-hidden="true"><span class="dt"></span><span class="gl"></span></div>
@@ -146,7 +157,7 @@ sub('<h2 class="sk_h2">콘텐츠 한 편이<br><span class="hl">브랜드의 자
 sub('<p class="sk_lead">숏제이가 기획·제작한 릴스 조회수 사례입니다.</p>',
     '<p class="sk_lead">케마팅이 노출을 잡은 실제 네이버 플레이스 화면입니다.</p>')
 reels = ''.join(
-    f'<div class="reel" data-km="1" style="background-image:url(\'{I}{p}\')"><span class="v">{k}</span><span class="pb" aria-hidden="true"></span></div>'
+    f'<div class="reel" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="v">{k}</span></div>'
     for p, k in shots)
 st = t.index('<div class="stage">', t.index('sk-ra sec'))
 rs = t.index('<div class="reel', st)
@@ -242,7 +253,7 @@ t = t[:s] + f'''<div class="grid">
       </div>
       <div class="card main reveal"><span class="ck2">✓</span>
         <span class="sk_badge">BEST · 가장 많이 선택</span>
-        {mk(I+'20261111/c01c9741f097b.png','신논현역 한의원 네이버 플레이스 노출 화면')}<div class="body"><span class="sk_num">SERVICE 01</span><h3>네이버 플레이스 마케팅</h3><div class="chips"><span>SEO 세팅</span><span>순위 작업</span><span>일일 보고</span></div><p>플레이스 하나로 <b class="em">월 매출 5,000만 원</b> 상승</p><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>구매 전환 키워드 추출 · 블로그 연동</li></ul><a class="sk_btn" href="/Nsmartplace">플레이스 안내 →</a></div>
+        <div class="mock km-mock km-crm">{crop('20261111/c01c9741f097b.png','신논현역 한의원 네이버 플레이스 노출 화면')}</div><div class="body"><span class="sk_num">SERVICE 01</span><h3>네이버 플레이스 마케팅</h3><div class="chips"><span>SEO 세팅</span><span>순위 작업</span><span>일일 보고</span></div><p>플레이스 하나로 <b class="em">월 매출 5,000만 원</b> 상승</p><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>구매 전환 키워드 추출 · 블로그 연동</li></ul><a class="sk_btn" href="/Nsmartplace">플레이스 안내 →</a></div>
       </div>
       <div class="card reveal"><span class="ck2">✓</span>
         <div class="mock km-doc" aria-hidden="true"><div class="pp"><span class="st">극비</span><small>KEMATING REPORT</small><b>월 광고비 300만 원을<br>아끼는 방법</b><i></i><i></i><i class="s"></i></div></div><div class="body"><span class="sk_num">FREE</span><h3>고급 칼럼</h3><p>월 평균 광고비 <b class="em">약 300만 원</b>을 아끼는 정보</p><ul><li>대표님이 직접 판단할 수 있는 마케팅 기준</li><li>광고 대행사를 고르는 법</li><li>업종별 네이버 마케팅 노하우</li></ul><a class="sk_btn" href="/article">칼럼 보러 가기 →</a></div>
@@ -267,7 +278,7 @@ sub('<a class="sk_btn" href="/consult">무료 상담 신청 →</a><a class="sk_
     '<a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/31">성공 사례 보기</a>')
 s = t.index('<div class="vzB" aria-hidden="true">'); e = t.index('</div></div>\n  </div>\n</section>', s) + len('</div></div>')
 t = t[:s] + f'''<div class="vzB" aria-hidden="true"><div class="stg">
-  <div class="ph pc km-ph"><div class="scr"><img src="{I}20261111/131a93663c7c9.png" alt=""></div></div>
+  <div class="ph pc km-ph"><div class="scr">{crop('20261111/131a93663c7c9.png')}</div></div>
   <div class="nt n1"><i>1</i><div>플레이스 1페이지 진입<small>강남 부동산 전문 변호사</small></div></div>
   <div class="nt n2"><i>↗</i><div>월 매출 +5,000만 원<small>고객사 매출 화면</small></div></div>
   <div class="nt n3"><i>✓</i><div>이번 주 블로그 문의 14건<small>주간 보고</small></div></div>
@@ -277,7 +288,16 @@ t = t[:s] + f'''<div class="vzB" aria-hidden="true"><div class="stg">
 
 # ---------- 케마팅 전용 보정 CSS ----------
 extra = '''<style>
-/* 케마팅: 플레이스 화면 캡처는 잘리지 않게 */
+/* 케마팅: 플레이스 화면 캡처를 실제 화면 영역만 잘라 카드에 꽉 채움 */
+.sk img.km-cr{position:absolute;max-width:none;display:block}
+.sk-hero .pf[data-km],.sk-ra .reel[data-km]{aspect-ratio:966/1360!important;background:#fff!important;border-radius:16px!important;overflow:hidden!important}
+.sk-hero .pf[data-km]::after,.sk-ra .reel[data-km]::after{display:block!important;content:""!important;position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(8,14,34,.55))!important;z-index:2!important;pointer-events:none}
+.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{position:absolute;z-index:4!important;left:10px;right:10px;bottom:10px;top:auto;justify-content:center;display:flex;background:rgba(10,20,48,.86);color:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px!important;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk-hero .pf[data-km] .vw::before{display:none!important}
+.sk-hero.hvE .cf .pf[data-km].c0::after{width:auto!important;height:auto!important;right:0!important;bottom:0!important;border-radius:0!important;background:linear-gradient(transparent 70%,rgba(8,14,34,.55))!important}
+@media(min-width:768px){.sk-hero.hvE .cf .pf[data-km]{width:240px!important;margin-left:-120px!important}}
+.sk-svc .card .mock.km-crm{position:relative;overflow:hidden;background:#fff}
+.sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 .sk-svc .card .mock.km-fun{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(160deg,#eef2fd,#dfe7fb);position:relative}
 .sk-svc .km-fun span{display:flex;align-items:center;justify-content:space-between;height:34px;border-radius:10px;padding:0 14px;font-size:13px;font-weight:800;color:#fff;background:#2a4fb8}
 .sk-svc .km-fun span i{font-style:normal;font-weight:600;font-size:11px;opacity:.8;margin-left:10px}
@@ -289,18 +309,7 @@ extra = '''<style>
 .sk-svc .km-doc .pp b{font-size:15px;line-height:1.35;color:#0e1a3c}
 .sk-svc .km-doc .pp i{display:block;height:7px;border-radius:4px;background:#e4e9f4}.sk-svc .km-doc .pp i.s{width:60%}
 .sk-svc .km-doc .st{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:#d23a3a;border:2px solid #d23a3a;border-radius:6px;padding:1px 7px;transform:rotate(8deg)}
-.sk-hero .pf[data-km] .vw{left:8px;right:8px;bottom:8px;justify-content:center;background:rgba(10,20,48,.82);border-radius:999px;padding:5px 8px;font-size:11px!important}
-.sk-hero .pf[data-km] .vw::before{display:none}
-.sk-hero.hvE .cf .pf[data-km].c0::after{display:none!important}
-.sk-ra .reel[data-km] .pb{display:none!important}
-.sk-hero .pf[data-km]{aspect-ratio:4/5!important}
-.sk-ra .reel[data-km]{background-size:cover!important;background-position:center top!important}
-.sk-ra .reel[data-km]::after{display:none!important}
-@media(min-width:768px){.sk-hero.hvE .cf .pf[data-km]{width:250px!important;margin-left:-125px!important}}
 .sk-cli .km-kt img{height:280px!important;object-fit:cover!important}
-
-.sk [data-km]{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center top!important}
-.sk-hero .pf[data-km] .vw,.sk-ra .reel[data-km] .v{font-size:12px;white-space:nowrap}
 .sk-ra .big .km-kw{font-size:clamp(26px,3.4vw,40px)!important;letter-spacing:-.03em}
 .sk-svc .card .mock.km-mock{display:flex;align-items:center;justify-content:center;background:#eef2fb;overflow:hidden}
 .sk-svc .card .mock.km-mock img{width:100%;height:100%;object-fit:cover;object-position:top}
@@ -308,8 +317,6 @@ extra = '''<style>
 .sk-cli .km-kt{border-radius:20px;background:#b2c3d9;padding:10px;box-shadow:0 20px 40px -28px rgba(10,20,48,.5)}
 .sk-cli .km-kt img{width:100%;height:360px;object-fit:contain;object-position:top;border-radius:12px;background:#b2c3d9}
 .sk-cli .km-kt figcaption{font-size:13.5px;font-weight:700;color:#24324d;padding:10px 4px 2px}
-.sk-cta .vzB .km-ph .scr{background:#fff;overflow:hidden}
-.sk-cta .vzB .km-ph .scr img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
 @media(max-width:1024px){.sk-cli .km-kts{grid-template-columns:repeat(5,240px);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.sk-cli .km-kt{scroll-snap-align:start}}
 </style>
 '''
