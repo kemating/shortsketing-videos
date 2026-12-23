@@ -1208,14 +1208,14 @@ if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.
     </div>
     <div class="grid">
       <div class="card reveal"><span class="ck2">✓</span>
-        <div class="mock km-mock"><img src="https://cdn.imweb.me/thumbnail/20240911/9ad899efbfdb6.png" alt="브랜드 블로그 마케팅 이후 매출 5,000만 원 상승 화면" loading="lazy"></div><div class="body"><span class="sk_num">SERVICE 02</span><h3>퍼널형 브랜드 블로그</h3><p>고객사 평균 <b class="em">매출 214%</b> 상승</p><ul><li>상세·가치 입증·정보성 글로 짜는 퍼널 설계</li><li>블로그 디자인 세팅과 키워드 분석</li><li>블로그 지수 관리 · 누락 판별</li></ul><a class="sk_btn" href="/brandblog">브랜드 블로그 안내 →</a></div>
+        <div class="mock km-fun" aria-hidden="true"><span class="f1">인지<i>상세 페이지 글</i></span><span class="f2">흥미<i>가치 입증 글</i></span><span class="f3">고려<i>정보성 글</i></span><span class="f4">구매</span><b class="up">매출 +214%</b></div><div class="body"><span class="sk_num">SERVICE 02</span><h3>퍼널형 브랜드 블로그</h3><p>고객사 평균 <b class="em">매출 214%</b> 상승</p><ul><li>상세·가치 입증·정보성 글로 짜는 퍼널 설계</li><li>블로그 디자인 세팅과 키워드 분석</li><li>블로그 지수 관리 · 누락 판별</li></ul><a class="sk_btn" href="/brandblog">브랜드 블로그 안내 →</a></div>
       </div>
       <div class="card main reveal"><span class="ck2">✓</span>
         <span class="sk_badge">BEST · 가장 많이 선택</span>
         <div class="mock km-mock"><img src="https://cdn.imweb.me/thumbnail/20261111/c01c9741f097b.png" alt="신논현역 한의원 네이버 플레이스 노출 화면" loading="lazy"></div><div class="body"><span class="sk_num">SERVICE 01</span><h3>네이버 플레이스 마케팅</h3><div class="chips"><span>SEO 세팅</span><span>순위 작업</span><span>일일 보고</span></div><p>플레이스 하나로 <b class="em">월 매출 5,000만 원</b> 상승</p><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>구매 전환 키워드 추출 · 블로그 연동</li></ul><a class="sk_btn" href="/Nsmartplace">플레이스 안내 →</a></div>
       </div>
       <div class="card reveal"><span class="ck2">✓</span>
-        <div class="mock km-mock"><img src="https://cdn.imweb.me/thumbnail/20240205/da6e52aaa8583.png" alt="케마팅 고급 칼럼" loading="lazy"></div><div class="body"><span class="sk_num">FREE</span><h3>고급 칼럼</h3><p>월 평균 광고비 <b class="em">약 300만 원</b>을 아끼는 정보</p><ul><li>대표님이 직접 판단할 수 있는 마케팅 기준</li><li>광고 대행사를 고르는 법</li><li>업종별 네이버 마케팅 노하우</li></ul><a class="sk_btn" href="/article">칼럼 보러 가기 →</a></div>
+        <div class="mock km-doc" aria-hidden="true"><div class="pp"><span class="st">극비</span><small>KEMATING REPORT</small><b>월 광고비 300만 원을<br>아끼는 방법</b><i></i><i></i><i class="s"></i></div></div><div class="body"><span class="sk_num">FREE</span><h3>고급 칼럼</h3><p>월 평균 광고비 <b class="em">약 300만 원</b>을 아끼는 정보</p><ul><li>대표님이 직접 판단할 수 있는 마케팅 기준</li><li>광고 대행사를 고르는 법</li><li>업종별 네이버 마케팅 노하우</li></ul><a class="sk_btn" href="/article">칼럼 보러 가기 →</a></div>
       </div>
     </div>
   </div>
@@ -1436,6 +1436,25 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <style>
 /* 케마팅: 플레이스 화면 캡처는 잘리지 않게 */
+.sk-svc .card .mock.km-fun{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(160deg,#eef2fd,#dfe7fb);position:relative}
+.sk-svc .km-fun span{display:flex;align-items:center;justify-content:space-between;height:34px;border-radius:10px;padding:0 14px;font-size:13px;font-weight:800;color:#fff;background:#2a4fb8}
+.sk-svc .km-fun span i{font-style:normal;font-weight:600;font-size:11px;opacity:.8;margin-left:10px}
+.sk-svc .km-fun .f1{width:84%;background:#8ea9ee}.sk-svc .km-fun .f2{width:70%;background:#6b8ce4}.sk-svc .km-fun .f3{width:56%;background:#4a6fd6}.sk-svc .km-fun .f4{width:40%;justify-content:center;background:#1d3a8f}
+.sk-svc .km-fun .up{position:absolute;right:14px;top:14px;font-size:12px;font-weight:800;color:#1d3a8f;background:#fff;border-radius:999px;padding:5px 10px;box-shadow:0 6px 14px -6px rgba(29,58,143,.4)}
+.sk-svc .card .mock.km-doc{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#eef2fd,#dfe7fb)}
+.sk-svc .km-doc .pp{position:relative;width:62%;height:78%;background:#fff;border-radius:10px;box-shadow:0 14px 30px -14px rgba(10,20,48,.45);padding:18px 18px;transform:rotate(-3deg);display:flex;flex-direction:column;gap:8px}
+.sk-svc .km-doc .pp small{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#8a96b4}
+.sk-svc .km-doc .pp b{font-size:15px;line-height:1.35;color:#0e1a3c}
+.sk-svc .km-doc .pp i{display:block;height:7px;border-radius:4px;background:#e4e9f4}.sk-svc .km-doc .pp i.s{width:60%}
+.sk-svc .km-doc .st{position:absolute;right:12px;top:12px;font-size:13px;font-weight:900;color:#d23a3a;border:2px solid #d23a3a;border-radius:6px;padding:1px 7px;transform:rotate(8deg)}
+.sk-hero .pf.km-shot .vw{left:8px;right:8px;bottom:8px;justify-content:center;background:rgba(10,20,48,.82);border-radius:999px;padding:5px 8px;font-size:11px!important}
+.sk-hero .pf.km-shot .vw::before{display:none}
+.sk-hero.hvE .cf .pf.km-shot.c0::after{display:none!important}
+.sk-ra .reel.km-shot .pb{display:none!important}
+.sk-ra .reel.km-shot,.sk-hero .pf.km-shot{aspect-ratio:4/5!important}
+.sk-ra .reel.km-shot::after{display:none!important}
+.sk-cli .km-kt img{height:280px!important;object-fit:cover!important}
+
 .sk .km-shot{background-color:#fff!important;background-size:contain!important;background-repeat:no-repeat!important;background-position:center top!important}
 .sk-hero .pf.km-shot .vw,.sk-ra .reel.km-shot .v{font-size:12px;white-space:nowrap}
 .sk-ra .big .km-kw{font-size:clamp(26px,3.4vw,40px)!important;letter-spacing:-.03em}
