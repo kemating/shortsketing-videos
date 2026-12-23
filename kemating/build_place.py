@@ -101,7 +101,7 @@ d.sub('<p class="l1"><s>벤치마킹</s>이 아니라,</p>', '<p class="l1"><s>�
 d.sub('<h2><em>수 년간의 데이터<svg', '<h2><em>구매 직전의 소비자<svg')
 d.sub('</svg></em>로 움직입니다.</h2>', '</svg></em>를 만납니다.</h2>')
 d.sub('<p>릴스 한 편에 들어가는 요소 하나하나를<br>수 년간 쌓아 온 성과 데이터로 결정합니다.</p>',
-      '<p>90%의 소비자는 이렇게 우리 매장을 찾아옵니다.<br>그 길목마다 우리 매장이 먼저 보이게 만듭니다.</p>')
+      '<p>소비자는 이렇게 우리 매장을 찾아옵니다.<br>그 길목마다 우리 매장이 먼저 보이게 만듭니다.</p>')
 d.sub('<h3><b>소비자의 극심한 고민</b>을 주제로</h3><p class="ef">채널의 관심도를 올리고</p>',
       '<h3><b>"지역 + 업종"</b>으로 검색하고</h3><p class="ef">플레이스 1페이지에서 우리 매장을 발견하고</p>')
 d.sub('<h3><b>사업체 소구점</b>을 스토리로</h3><p class="ef">채널의 궁금증을 유발시키고</p>',
@@ -113,9 +113,9 @@ d.sub('<p class="o1">사람들과의 신뢰를 쌓는 채널 운영,<br><em><spa
       '<p class="o1">인스타? 유튜브?<br><em><span>비교 불가한 구매 전환율</span></em></p><p class="o2">구매 의사가 명확한 소비자에게 <b>우리 매장을 소개</b>합니다.</p>')
 
 # ---------- 가격 (두 가지 견적 방식, 탭) ----------
-plansA = '''<div class="plan reveal"><span class="name">경쟁도 하<em>지역 + 키워드</em></span><span class="desc">평균 7일 노출</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">45만<small>원~</small><i>VAT 포함</i></div><span class="note">타 업체 작업 여부에 따라 결정</span><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 200% 순위 작업</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청</a></div>
-      <div class="plan best reveal"><span class="rib">가장 많이 선택</span><span class="name">경쟁도 중<em>지역 + 키워드</em></span><span class="desc">평균 14일 노출</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">65만<small>원~</small><i>VAT 포함</i></div><span class="note">타 업체 작업 여부에 따라 결정</span><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 200% 순위 작업</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청 →</a></div>
-      <div class="plan reveal"><span class="name">경쟁도 상<em>지역 + 키워드</em></span><span class="desc">평균 30일 노출</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">120만<small>원~</small><i>VAT 포함</i></div><span class="note">타 업체 작업 여부에 따라 결정</span><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 200% 순위 작업</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청</a></div>'''
+plansA = '''<div class="plan reveal"><span class="name">경쟁도 하<em>지역 + 키워드</em></span><span class="desc">평균 7일 노출</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">45만<small>원~</small><i>VAT 포함</i></div><span class="note">타 업체 작업 여부에 따라 결정</span><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청</a></div>
+      <div class="plan best reveal"><span class="rib">가장 많이 선택</span><span class="name">경쟁도 중<em>지역 + 키워드</em></span><span class="desc">평균 14일 노출</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">65만<small>원~</small><i>VAT 포함</i></div><span class="note">타 업체 작업 여부에 따라 결정</span><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청 →</a></div>
+      <div class="plan reveal"><span class="name">경쟁도 상<em>지역 + 키워드</em></span><span class="desc">평균 30일 노출</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">120만<small>원~</small><i>VAT 포함</i></div><span class="note">타 업체 작업 여부에 따라 결정</span><ul><li>검색 엔진 최적화 SEO 세팅</li><li>어뷰징 없는 순위 작업</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청</a></div>'''
 plansB = '''<div class="plan reveal"><span class="name">1개월<em>네이버 플레이스 서비스</em></span><span class="desc">처음 시작하는 대표님께</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">55만<small>원~</small><i>견적</i></div><span class="note">네이버 SEO 세팅 포함</span><ul><li>네이버 SEO 세팅 (업장명·업종·키워드·소개글·찾아오는 길)</li><li>구매 전환 키워드 추출 · 블로그 연동</li><li>일일 보고 체계</li></ul><a class="cta" href="/Inquiry">상담 신청</a></div>
       <div class="plan best reveal"><span class="rib">고객사 82% 이용</span><span class="name">2개월<em>네이버 플레이스 서비스</em></span><span class="desc">순위가 자리 잡는 기간</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">90만<small>원~</small><i>견적</i></div><span class="note">플레이스 로직 컨설팅 포함</span><ul><li>1개월 구성 전체</li><li>플레이스 로직 컨설팅</li><li>최적화 블로그 배포 2건</li><li>악성 리뷰 삭제 3건</li></ul><a class="cta" href="/Inquiry">상담 신청 →</a></div>
       <div class="plan reveal"><span class="name">4개월<em>네이버 플레이스 서비스</em></span><span class="desc">상위 노출을 길게 유지</span><div class="dc sp" aria-hidden="true">&nbsp;</div><div class="amt">190만<small>원~</small><i>견적</i></div><span class="note">플레이스 로직 컨설팅 포함</span><ul><li>1개월 구성 전체</li><li>플레이스 로직 컨설팅</li><li>최적화 블로그 배포 2건</li><li>악성 리뷰 삭제 3건</li></ul><a class="cta" href="/Inquiry">상담 신청</a></div>'''
@@ -129,7 +129,7 @@ d.section('sk-ppr', f'''<section class="sk sk-ppr" id="price">
     <div class="ttl reveal"><h3>서비스 가격</h3></div>
     <div class="km-pt" role="tablist" aria-label="견적 방식"><button type="button" class="on" data-t="a" aria-selected="true">경쟁도별 견적</button><button type="button" data-t="b" aria-selected="false">기간별 견적</button></div>
     <div class="grid km-g3" data-p="a">
-      <div class="side reveal"><span class="sk-k">Our Promise</span><h4>상위 노출 보장 +<br><em>월 25일 유지 보장</em></h4><p>지역과 키워드, 타 업체 작업 여부로<br>경쟁도를 판단해 견적을 드립니다.</p><a class="go" href="/Inquiry">무료 상담 신청 <i>›</i></a></div>
+      <div class="side reveal"><span class="sk-k">Our Promise</span><h4>1~5위 노출 +<br><em>월 25일 유지</em></h4><p>지역과 키워드, 타 업체 작업 여부로<br>경쟁도를 판단해 견적을 드립니다.</p><a class="go" href="/Inquiry">무료 상담 신청 <i>›</i></a></div>
       {plansA}
     </div>
     <div class="grid km-g3" data-p="b" hidden>
