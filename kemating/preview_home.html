@@ -83,9 +83,8 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 .km-hero .w{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .km-hero .q{font-size:16px;font-weight:600;color:var(--blue)}
 .km-hero h1{font-size:62px;line-height:1.2;font-weight:800;letter-spacing:-.055em;color:var(--ink);margin-top:18px}
-.km-hero h1 s{text-decoration:none;color:#9AA3B5;position:relative}
-.km-hero h1 s:after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:5px;border-radius:3px;background:var(--ink);transform-origin:left;transform:scaleX(0);animation:kmStrike .6s .9s cubic-bezier(.6,0,.2,1) forwards}
-@keyframes kmStrike{to{transform:scaleX(1)}}
+.km-hero h1 s{text-decoration:none;color:#9AA3B5;background:linear-gradient(var(--ink),var(--ink)) no-repeat 0 58%/0% 6px;animation:kmStrike .6s .9s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes kmStrike{to{background-size:100% 6px}}
 .km-hero p.d{font-size:19px;color:var(--sub);margin-top:24px}
 .km-hero .acts{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
 .km-hero .stats{display:flex;gap:44px;margin-top:56px;padding-top:30px;border-top:1px solid var(--line)}
@@ -96,7 +95,7 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 .km-serp .bar{display:flex;align-items:center;gap:10px;height:50px;border-radius:14px;background:var(--paper);padding:0 16px;font-size:15.5px;font-weight:600;color:var(--ink)}
 .km-serp .bar svg{flex:none}
 .km-serp .bar em{font-style:normal;color:var(--sub);font-weight:500;margin-left:auto;font-size:13px}
-.km-serp .list{position:relative;height:430px;margin-top:14px}
+.km-serp .list{position:relative;height:400px;margin-top:14px}
 .km-serp .it{position:absolute;left:0;right:0;height:78px;display:flex;align-items:center;gap:14px;padding:0 14px;border-radius:16px;transition:transform 1.4s cubic-bezier(.7,0,.2,1),background .6s,box-shadow .6s}
 .km-serp .it .rk{width:30px;font-size:17px;font-weight:800;color:#B3BBCA;text-align:center;font-variant-numeric:tabular-nums}
 .km-serp .it .th{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,#E8ECF4,#D7DDE9);flex:none}
@@ -133,8 +132,8 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 .km-svc .c.dk .tag{color:#8FB4FF}
 .km-svc .c h3{font-size:34px;font-weight:800;letter-spacing:-.045em;margin-top:10px;color:var(--ink)}
 .km-svc .c.dk h3{color:#fff}
-.km-svc .c .big{display:flex;align-items:baseline;gap:8px;margin-top:30px}
-.km-svc .c .big b{font-size:58px;font-weight:800;letter-spacing:-.05em;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
+.km-svc .c .big{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.km-svc .c .big b{white-space:nowrap;font-size:58px;font-weight:800;letter-spacing:-.05em;color:var(--blue);line-height:1;font-variant-numeric:tabular-nums}
 .km-svc .c.dk .big b{color:#fff}
 .km-svc .c .big span{font-size:16px;color:var(--sub)}
 .km-svc .c.dk .big span{color:#A9B4CC}
@@ -177,7 +176,7 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 .km-rank .shot img{width:100%;height:auto}
 .km-rank .kw{list-style:none;display:grid;gap:14px}
 .km-rank .kw li{display:flex;align-items:center;gap:18px;padding:22px 26px;border-radius:18px;background:var(--paper)}
-.km-rank .kw li b{font-size:30px;font-weight:800;color:var(--blue);width:64px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.km-rank .kw li b{font-size:26px;font-weight:800;color:var(--blue);width:64px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .km-rank .kw li span{font-size:19px;font-weight:700;color:var(--ink)}
 .km-rank .kw li small{margin-left:auto;font-size:13.5px;color:var(--sub)}
 .km-rank .pane h3{font-size:28px;font-weight:800;color:var(--ink);letter-spacing:-.04em;margin-bottom:8px}
@@ -187,7 +186,7 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 .km-voice{background:#fff;overflow:hidden}
 .km-voice .row{display:flex;gap:22px;margin-top:60px}
 .km-voice .ph{flex:1;border-radius:24px;background:#B2C7D9;padding:14px;box-shadow:0 26px 50px -34px rgba(11,22,51,.5)}
-.km-voice .ph img{width:100%;height:420px;object-fit:cover;object-position:top;border-radius:14px}
+.km-voice .ph img{width:100%;height:420px;object-fit:contain;object-position:top;border-radius:14px;background:#B2C7D9}
 .km-voice .ph figcaption{font-size:14px;color:#2B3A4D;font-weight:600;padding:12px 6px 2px}
 
 /* 7. 함께한 업체 */
@@ -197,12 +196,11 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 .km-logos .tr{display:flex;gap:18px;width:max-content;animation:kmMq 60s linear infinite}
 .km-logos .mq:hover .tr{animation-play-state:paused}
 .km-logos .tr span{width:168px;height:92px;border-radius:16px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:14px 20px;flex:none}
-.km-logos .tr img{max-height:60px;width:auto;object-fit:contain}
+.km-logos .tr img{max-height:64px;max-width:100%;width:auto;object-fit:contain}
 @keyframes kmMq{to{transform:translateX(-50%)}}
 
 /* 8. 대표 메시지 + CTA */
 .km-end{background:var(--ink);color:#fff;padding:150px 0;position:relative;overflow:hidden}
-.km-end:before{content:"";position:absolute;right:-180px;top:-200px;width:620px;height:620px;background:url("https://cdn.imweb.me/upload/S20231121923fdf03f32a5/e30ab9c94cd40.png") center/contain no-repeat;opacity:.06;filter:grayscale(1) brightness(3)}
 .km-end .w{position:relative}
 .km-end blockquote{font-size:44px;line-height:1.4;font-weight:800;letter-spacing:-.05em;max-width:860px}
 .km-end blockquote em{font-style:normal;color:#8FB4FF}
@@ -261,7 +259,7 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
 @media(prefers-reduced-motion:reduce){
 .km *,.km *:before,.km *:after{animation:none!important;transition:none!important}
 .km .rv{opacity:1;transform:none}
-.km-hero h1 s:after{transform:scaleX(1)}
+.km-hero h1 s{background-size:100% 6px}
 }
 </style>
 
@@ -372,24 +370,30 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
     <h2 class="rv">업종을 가리지 않는<br>플레이스 상위 노출</h2>
     <p class="lead rv">구매 의사가 분명한 소비자에게 우리 매장을 먼저 보여주는 곳, 네이버 플레이스입니다.</p>
     <div class="tabs rv" role="tablist">
-      <button type="button" role="tab" aria-selected="true" data-p="0">요식업</button>
-      <button type="button" role="tab" aria-selected="false" data-p="1">전문직</button>
-      <button type="button" role="tab" aria-selected="false" data-p="2">숙박업</button>
+      <button type="button" role="tab" aria-selected="true" data-p="0">변호사</button>
+      <button type="button" role="tab" aria-selected="false" data-p="1">한의원</button>
+      <button type="button" role="tab" aria-selected="false" data-p="2">치과</button>
+      <button type="button" role="tab" aria-selected="false" data-p="3">요식·숙박</button>
     </div>
     <div class="pane on" role="tabpanel">
-      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20261111/afbdd93f16595.png" alt="요식업 네이버 플레이스 상위 노출 화면" loading="lazy"></div>
-      <div><h3>인스타·유튜브와 비교할 수 없는 구매 전환율</h3><p class="sb">지금 먹을 곳을 찾는 사람에게 바로 보입니다.</p>
-      <ul class="kw"><li><b>1위</b><span>노원 맛집</span><small>네이버 플레이스</small></li><li><b>1위</b><span>노원역 맛집</span><small>네이버 플레이스</small></li></ul></div>
+      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20261111/131a93663c7c9.png" alt="강남 부동산 전문 변호사 네이버 플레이스 노출 화면" loading="lazy"></div>
+      <div><h3>소비자가 먼저 알아야 PR할 수 있습니다</h3><p class="sb">법률 상담이 필요한 순간, 검색하는 그 자리에 보입니다.</p>
+      <ul class="kw"><li><b>1P</b><span>부산 도산 변호사</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>강남 부동산 전문 변호사</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>부산 변호사</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>강남 변호사</span><small>플레이스 1페이지</small></li></ul></div>
     </div>
     <div class="pane" role="tabpanel">
-      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20261111/393ecae86795c.png" alt="전문직 네이버 플레이스 상위 노출 화면" loading="lazy"></div>
-      <div><h3>소비자가 우리 업장을 알아야 PR할 수 있습니다</h3><p class="sb">치과, 한의원, 변호사 등 전문 직종까지.</p>
-      <ul class="kw"><li><b>2위</b><span>연산역 한의원</span><small>네이버 플레이스</small></li><li><b>3위</b><span>연제구 한의원</span><small>네이버 플레이스</small></li><li><b>4위</b><span>부산 한의원</span><small>네이버 플레이스</small></li></ul></div>
+      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20261111/c01c9741f097b.png" alt="신논현역 한의원 네이버 플레이스 노출 화면" loading="lazy"></div>
+      <div><h3>지역 이름으로 찾는 환자에게</h3><p class="sb">역 이름, 동네 이름으로 검색하는 환자를 진료실까지 연결합니다.</p>
+      <ul class="kw"><li><b>1P</b><span>신논현역 한의원</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>신논현 한의원</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>연산역 한의원</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>연제구 한의원</span><small>플레이스 1페이지</small></li></ul></div>
     </div>
     <div class="pane" role="tabpanel">
-      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20261111/7f65da8894b99.png" alt="숙박업 네이버 플레이스 상위 노출 화면" loading="lazy"></div>
-      <div><h3>시즌을 놓치지 않는 마케팅</h3><p class="sb">예약이 몰리는 시기에 맞춰 최적화합니다.</p>
-      <ul class="kw"><li><b>1위</b><span>경주 펜션</span><small>네이버 플레이스</small></li><li><b>1위</b><span>감포 펜션</span><small>네이버 플레이스</small></li><li><b>1위</b><span>감포 풀빌라</span><small>네이버 플레이스</small></li></ul></div>
+      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20261111/afbdd93f16595.png" alt="구로 디지털단지역 치과 네이버 플레이스 노출 화면" loading="lazy"></div>
+      <div><h3>경쟁이 치열한 동네 치과도</h3><p class="sb">같은 건물에 치과가 여럿이어도, 먼저 보이는 곳이 선택받습니다.</p>
+      <ul class="kw"><li><b>1P</b><span>구로 디지털단지역 치과</span><small>플레이스 1페이지</small></li><li><b>1P</b><span>구로동 치과</span><small>플레이스 1페이지</small></li></ul></div>
+    </div>
+    <div class="pane" role="tabpanel">
+      <div class="shot"><img src="https://cdn.imweb.me/thumbnail/20240911/be13f1c64d707.png" alt="요식업 네이버 플레이스 상위 노출 사례" loading="lazy"></div>
+      <div><h3>인스타·유튜브와 비교할 수 없는 구매 전환율</h3><p class="sb">지금 먹을 곳, 묵을 곳을 찾는 사람에게 바로 보입니다.</p>
+      <ul class="kw"><li><b>1위</b><span>노원 맛집 · 노원역 맛집</span><small>요식업</small></li><li><b>1위</b><span>경주 펜션 · 감포 펜션</span><small>숙박업</small></li><li><b>1위</b><span>감포 풀빌라</span><small>숙박업</small></li></ul></div>
     </div>
   </div>
 </section>
@@ -403,7 +407,7 @@ font-family:'Wanted Sans Variable','Wanted Sans',Pretendard,-apple-system,sans-s
       <figure class="ph rv"><img src="https://cdn.imweb.me/thumbnail/20240226/44df1582ee66d.jpg" alt="고객사와 나눈 카카오톡 대화 - 블로그 문의 증가 보고" loading="lazy"><figcaption>블로그 문의 건수 보고</figcaption></figure>
       <figure class="ph rv"><img src="https://cdn.imweb.me/thumbnail/20240226/13d510d234532.jpg" alt="고객사와 나눈 카카오톡 대화 - 문의 증가 감사 인사" loading="lazy"><figcaption>문의가 늘었다는 소식</figcaption></figure>
       <figure class="ph rv"><img src="https://cdn.imweb.me/thumbnail/20240829/71dd45399b518.jpg" alt="고객사와 나눈 카카오톡 대화 - 플레이스 순위 보고" loading="lazy"><figcaption>플레이스 순위 보고</figcaption></figure>
-      <figure class="ph rv"><img src="https://cdn.imweb.me/thumbnail/20240226/931c40c3a21a0.jpg" alt="고객사와 나눈 카카오톡 대화 - 주간 성과 보고" loading="lazy"><figcaption>주간 성과 정리</figcaption></figure>
+      <figure class="ph rv"><img src="https://cdn.imweb.me/thumbnail/20240226/4331bbb03ce67.jpg" alt="고객사와 나눈 카카오톡 대화 - 성과 공유" loading="lazy"><figcaption>성과 공유</figcaption></figure>
     </div>
   </div>
 </section>
