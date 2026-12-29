@@ -461,6 +461,6 @@ for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', '
 import sys; sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
 import km_lib
 
-t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + km_lib.LB_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>' + km_lib.RC_ZOOM_JS + '\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
 open(OUT, 'w', encoding='utf-8').write(t)
 print('size', len(t))

@@ -1554,12 +1554,20 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .km-rc .bg .r b{font-size:11cqw;font-weight:900;letter-spacing:-.03em;line-height:1}
 .km-rc .bg>b{font-size:7.4cqw;font-weight:900}
 .km-rc .bg small{font-size:3.6cqw;color:#b9c6e6;font-weight:600}
-.km-rc .tbl{flex:1;min-height:0;margin:3.5cqw 4cqw 0;border:1px solid #edf0f6;border-radius:3cqw;padding:2cqw;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.km-rc .tbl img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.km-rc .tbl{flex:1;min-height:0;margin:3.5cqw 4cqw 0;border:1px solid #edf0f6;border-radius:3cqw;overflow:hidden;position:relative;background:#fff}
+.km-rc .tbl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.km-rc .tbl::after{content:"전체 보기";position:absolute;right:2.5cqw;bottom:2.5cqw;font-size:3.4cqw;font-weight:700;color:#fff;background:rgba(11,22,51,.78);border-radius:99px;padding:.8cqw 2.6cqw}
 .km-rc ul{list-style:none;margin:2.5cqw 5cqw 0;padding:0;display:flex;flex-direction:column;gap:1cqw}
 .km-rc li{display:flex;justify-content:space-between;gap:2cqw;font-size:3.5cqw;color:#4d5872}
 .km-rc li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km-rc li b{color:#3767E0;white-space:nowrap}
 .km-rc::after{content:"";display:block;height:4.5cqw;flex:none}
-.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>
+.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.km-lb img{max-width:min(1400px,100%);max-height:92vh;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.km-lb button{position:absolute;top:16px;right:20px;font:700 28px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
+.km-rc{cursor:zoom-in}.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style><script>(function(){if(window.__kmRcZoom)return;window.__kmRcZoom=1;
+document.addEventListener('click',function(e){var c=e.target.closest('.km-rc');if(!c)return;var host=c.closest('.reel');if(host&&!host.classList.contains('cur'))return;
+var im=c.querySelector('.tbl img');if(!im)return;e.stopPropagation();var o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+o.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;
+function x(){o.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')x()}o.addEventListener('click',x);document.addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('button').focus()},true)})();</script>
 <!-- [모바일 보정] PC 영향 없음 -->
 <style>@media(max-width:991px){.doz_sys.new_header_overlay_mobile>.section_first.mobile_section_first,.doz_sys.new_header_overlay_mobile>section>.section_first.mobile_section_first,.doz_sys.new_header_overlay_mobile .section_wrap.section_first.mobile_section_first{padding-top:0!important}}.sk-hero .mbr{display:none}@media(max-width:767px){.sk-cta .btns{flex-direction:column;align-items:stretch;max-width:340px}.sk-cta .btns .sk_btn{justify-content:center;text-align:center;width:100%;box-sizing:border-box}.sk-cta .vzB .stg{transform:translate(-50%,-50%) scale(.52)}.sk-hero .mbr{display:inline}.sk-hero h1{font-size:34px}.sk-da .qc p{font-size:21px;padding:14px 18px;white-space:nowrap}.sk-fa .cx-shots,.sk-fa .cx-shots.tall{grid-template-columns:1fr;gap:12px}.sk-fa .cx-fig{height:230px}.sk-fa .cx-shots.tall .cx-fig{height:300px}.sk-pf .gwrap .grid:not(.last) .v:nth-child(4){display:block!important}section.sk:not(.sk-hero):not(.sk-bh):not(.sk-mh){padding-top:72px!important;padding-bottom:72px!important}section.sk:not(.sk-hero):not(.sk-bh):not(.sk-mh) h2{font-size:25px!important;line-height:1.38!important;letter-spacing:-.03em!important}.sk .sk_btn{min-height:50px;padding:14px 26px;font-size:15.5px}.sk-wa .letter{padding:28px 22px}.sk-svc .body{padding:22px}.sk-da .step{padding:20px}.sk-pc .phone{width:210px;height:420px}.sk-pc .bub{padding:18px 20px}}</style>

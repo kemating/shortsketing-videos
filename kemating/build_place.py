@@ -192,7 +192,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
 </div></div>''', False)
 
 # ---------- 케마팅 보정 CSS ----------
-extra = '<style>\n' + PHONE_CSS + RCARD_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
+extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
 .sk-hero .km-vz .ph .scr.km-scr{position:relative;overflow:hidden;background:#fff}
 .sk-hero .km-vz .km-big{font-size:30px!important;letter-spacing:-.03em}
 .sk-pin.km-pf{background:#0b1633;color:#fff}

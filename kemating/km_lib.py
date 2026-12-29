@@ -309,10 +309,22 @@ RCARD_CSS = '''
 .km-rc .bg .r b{font-size:11cqw;font-weight:900;letter-spacing:-.03em;line-height:1}
 .km-rc .bg>b{font-size:7.4cqw;font-weight:900}
 .km-rc .bg small{font-size:3.6cqw;color:#b9c6e6;font-weight:600}
-.km-rc .tbl{flex:1;min-height:0;margin:3.5cqw 4cqw 0;border:1px solid #edf0f6;border-radius:3cqw;padding:2cqw;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.km-rc .tbl img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.km-rc .tbl{flex:1;min-height:0;margin:3.5cqw 4cqw 0;border:1px solid #edf0f6;border-radius:3cqw;overflow:hidden;position:relative;background:#fff}
+.km-rc .tbl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.km-rc .tbl::after{content:"전체 보기";position:absolute;right:2.5cqw;bottom:2.5cqw;font-size:3.4cqw;font-weight:700;color:#fff;background:rgba(11,22,51,.78);border-radius:99px;padding:.8cqw 2.6cqw}
 .km-rc ul{list-style:none;margin:2.5cqw 5cqw 0;padding:0;display:flex;flex-direction:column;gap:1cqw}
 .km-rc li{display:flex;justify-content:space-between;gap:2cqw;font-size:3.5cqw;color:#4d5872}
 .km-rc li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km-rc li b{color:#3767E0;white-space:nowrap}
 .km-rc::after{content:"";display:block;height:4.5cqw;flex:none}
 '''
+
+# 가운데 순위 카드를 누르면 전체 순위표를 크게 보여주는 스크립트
+RC_ZOOM_JS = """<script>(function(){if(window.__kmRcZoom)return;window.__kmRcZoom=1;
+document.addEventListener('click',function(e){var c=e.target.closest('.km-rc');if(!c)return;var host=c.closest('.reel');if(host&&!host.classList.contains('cur'))return;
+var im=c.querySelector('.tbl img');if(!im)return;e.stopPropagation();var o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+o.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;
+function x(){o.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')x()}o.addEventListener('click',x);document.addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('button').focus()},true)})();</script>"""
+LB_CSS = """.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.km-lb img{max-width:min(1400px,100%);max-height:92vh;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.km-lb button{position:absolute;top:16px;right:20px;font:700 28px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
+.km-rc{cursor:zoom-in}"""
