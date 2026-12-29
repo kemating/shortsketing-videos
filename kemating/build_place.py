@@ -73,16 +73,15 @@ for g, k, c, h in rank_cards():
 rc = lambda g, keep=False: [f'<div class="km-card rk">{h}</div>' for k, h in RC[g] if ('순위 유지' in k) == keep]
 pl = lambda names: [pcard(p_, k_) for p_, k_, g_ in SHOTS if k_ in names]
 dent_pl = pl(['구로디지털단지역 치과', '구로동 치과'])
-law_pl = pl(['강남 부동산 전문 변호사', '신논현역 한의원', '부산 도산 변호사', '연산역 한의원', '강남 변호사', '연제구 한의원'])
+law_pl = pl(['강남 부동산 전문 변호사', '부산 도산 변호사', '부산 변호사', '강남 변호사'])
 food_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'food' and k_ != '여수 이순신 광장 맛집']
 stay_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'stay']
 sport_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'sport']
 groups_html = (grp('derm', '피부과 케이스', '메인 지역 상권 키워드를 잡았습니다.', rc('derm') + rc('derm', True), 5)
                + grp('dent', '치과 케이스', '메인 지역 상권 키워드를 잡았습니다.', dent_pl + rc('dent'), 5)
-               + grp('law', '변호사 · 한의원 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.', law_pl + rc('law'), 5)
+               + grp('law', '변호사 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.', law_pl + rc('law'), 5)
                + grp('food', '요식업 케이스', '인스타? 유튜브? 비교 불가한 구매 전환율', food_pl, 5)
-               + '<div class="km-pair">' + grp('stay', '숙박업 케이스', '시즌기 마케팅 최적화', stay_pl, 3)
-               + grp('sport', '스포츠업 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요', sport_pl, 1) + '</div>')
+               + grp('stay', '숙박업 케이스', '시즌기 마케팅 최적화', stay_pl, 5))
 d.section('sk-pin', f'''<section class="sk sk-pin km-pf">
   <div class="wrap">
     <div class="reveal km-pfh">
@@ -183,8 +182,8 @@ d.t = d.t.replace(cta_h2, re.sub(r'<h2>[\s\S]*?</h2>', '<h2>다음 성공 사례
 m = re.search(r'<div class="btns">[\s\S]*?</div>', d.t[d.t.index('sk-cta'):]); btn = m.group(0)
 d.sub(btn, '<div class="btns"><a class="sk_btn" href="/Inquiry">무료 상담 신청 →</a><a class="sk_btn ghost" href="/31">성공 사례 보기</a></div>')
 d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</section>', f'''<div class="vzB" aria-hidden="true"><div class="stg">
-  <div class="ph pc km-ph"><div class="scr">{phone('20261111/c01c9741f097b.png')}</div></div>
-  <div class="nt n1"><i>1</i><div>플레이스 1페이지 진입<small>신논현역 한의원</small></div></div>
+  <div class="ph pc km-ph"><div class="scr">{phone('20261111/afbdd93f16595.png')}</div></div>
+  <div class="nt n1"><i>1</i><div>플레이스 1페이지 진입<small>구로디지털단지역 치과</small></div></div>
   <div class="nt n2"><i>↗</i><div>월 매출 +5,000만 원<small>플레이스 마케팅 이후</small></div></div>
   <div class="nt n3"><i>✓</i><div>오늘 작업 보고 완료<small>일일 보고</small></div></div>
   <div class="nt n4"><i>↻</i><div>1년 이상 재계약 32곳<small>케마팅</small></div></div>

@@ -278,7 +278,7 @@ def rank_card_inner(kw, vol, a, b, more, img, keep=False):
     ex = ''.join(f'<li><span>{m}</span><b>{x} → {y}</b></li>' for m, x, y in more[:2])
     top = (f'<div class="bg"><b>순위 유지</b><small>매일 확인한 순위 기록</small></div>' if keep else
            f'<div class="bg"><span class="r"><s>{a}</s><i>→</i><b>{b}</b></span><small>월 검색량 {vol}</small></div>')
-    return (f'<div class="km-rc"><div class="hb"><i></i><i></i><i></i><span>순위 추적</span></div>'
+    return (f'<div class="km-rc">'
             f'<div class="kw">{kw}</div>{top}'
             f'<div class="tbl"><img src="{I}{img}" alt="{kw} 네이버 플레이스 순위 추적 화면" loading="lazy" decoding="async"></div>'
             f'{f"<ul>{ex}</ul>" if ex else ""}</div>')
@@ -301,7 +301,7 @@ RCARD_CSS = '''
 .km-rc .hb{display:flex;align-items:center;gap:1.6cqw;height:9cqw;padding:0 4.5cqw;background:#eef1f7;border-bottom:1px solid #e2e6ef;flex:none}
 .km-rc .hb i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:#c6cede}
 .km-rc .hb span{margin-left:2cqw;font-size:4cqw;font-weight:700;color:#6b7590}
-.km-rc .kw{margin:5cqw 5cqw 0;font-size:7.6cqw;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-rc .kw{margin:6cqw 5cqw 0;font-size:7.6cqw;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .km-rc .bg{margin:3cqw 5cqw 0;padding:3.4cqw 4cqw;border-radius:3.5cqw;background:linear-gradient(135deg,#1d3a8f,#0b1633);color:#fff;display:flex;flex-direction:column;gap:.6cqw}
 .km-rc .bg .r{display:flex;align-items:baseline;gap:2cqw}
 .km-rc .bg s{font-size:5.4cqw;font-weight:700;color:#93a3cc}
@@ -328,3 +328,11 @@ LB_CSS = """.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,
 .km-lb img{max-width:min(1400px,100%);max-height:92vh;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .km-lb button{position:absolute;top:16px;right:20px;font:700 28px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
 .km-rc{cursor:zoom-in}"""
+
+# 한의원·스포츠 사례 제외 (요청)
+_drop = lambda k: ('한의원' in k) or ('필라테스' in k)
+SHOTS = [s for s in SHOTS if not _drop(s[1])]
+for _k in list(RANK):
+    _l, _items, _keep = RANK[_k]
+    RANK[_k] = ('변호사' if _k == 'law' else _l, [i for i in _items if not _drop(i[0])], _keep)
+GROUPS = [g for g in GROUPS if g[0] != 'sport']

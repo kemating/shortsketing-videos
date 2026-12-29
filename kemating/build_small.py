@@ -16,7 +16,7 @@ V3 = '''<div class="mock km-v km-v3" aria-hidden="true">
           <div class="chip"><small>월 광고비</small><b>−300만</b></div>
         </div>'''
 def V2(): return f'''<div class="mock km-v km-v2"><div class="glow" aria-hidden="true"></div>
-          <div class="ph"><div class="scr"><div class="km-fill">{crop('20261111/c01c9741f097b.png','')}</div></div><span class="kw">신논현역 한의원</span></div>
+          <div class="ph"><div class="scr"><div class="km-fill">{crop('20261111/afbdd93f16595.png','')}</div></div><span class="kw">구로디지털단지역 치과</span></div>
           <div class="chip l" aria-hidden="true"><b>1</b><span>플레이스<br>1페이지</span></div>
           <div class="chip r" aria-hidden="true"><small>월 매출</small><b>+5,000만</b></div>
         </div>'''
@@ -33,7 +33,7 @@ d.section('sk-hero', f'''<section class="sk sk-hero km-sv">
       <div class="chips"><span>네이버 플레이스</span><span>브랜드 블로그</span></div>
     </div>
     <div class="km-two" aria-hidden="true">
-      <div class="km-card a">{crop('20261111/c01c9741f097b.png')}<span class="km-kw">신논현역 한의원</span></div>
+      <div class="km-card a">{crop('20261111/afbdd93f16595.png')}<span class="km-kw">구로디지털단지역 치과</span></div>
       <div class="km-card b">{crop('20240828/537193b608bf3.png')}<span class="km-kw">노원역 맛집</span></div>
     </div>
   </div>
