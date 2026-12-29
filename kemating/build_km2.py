@@ -104,8 +104,8 @@ between('<section class="sk sk-hero hvE">', '</section>', f'''<section class="sk
   <div class="bgx" aria-hidden="true"><span class="dt"></span><span class="gl"></span></div>
   <div class="wrap grid">
     <div class="copy">
-      <h1>저희는 대행이 아니라<br><em>매출을 올려주는</em><br class="mbr"> 회사입니다.</h1>
-      <p>케마팅에 103곳 이상의 업체가 찾아온 이유,<br>실제 매출 자료로 증명합니다.</p>
+      <h1>담당 업체 108곳, <br class="mbr">작업 건수 5,000+<br><em>네이버 플레이스 마케팅 전문 업체</em></h1>
+      <p>비교 불가한 압도적 성공 사례부터 확인하세요</p>
       <div class="chips"><span>네이버 플레이스</span><span>브랜드 블로그</span></div>
     </div>
   </div>

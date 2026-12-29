@@ -128,3 +128,108 @@ GROUPS = [('pro', '전문직 케이스', '소비자들이 우리 업장을 알�
           ('food', '요식업 케이스', '인스타? 유튜브? 비교 불가한 구매 전환율'),
           ('stay', '숙박업 케이스', '시즌기 마케팅 최적화'),
           ('sport', '스포츠업 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요')]
+
+# ---------- 원래 /Nsmartplace 의 순위 케이스 (순위 추적 화면) ----------
+# (키워드, 월 검색량, 시작, 결과, [추가 키워드 (이름, 시작, 결과)], 이미지들)
+RANK = {
+ 'derm': ('피부과', [
+   ('부산 피부과', '15,100', '21위', '2위', [], ['20261111/10605efd17a3d.png']),
+   ('천안 피부과', '15,500', '40위', '3위', [], ['20261111/91e2b7500b5ee.png']),
+   ('수원 피부과', '19,400', '22위', '3위', [('수원역 피부과', '103위', '1위')], ['20261111/1eb4658426172.png']),
+   ('분당 피부과', '14,100', '28위', '3위', [], ['20261111/921617f2998ac.png']),
+   ('일산 피부과', '15,500', '12위', '1위', [], ['20261111/0e73aaf022db3.png']),
+   ('안산 피부과', '16,400', '62위', '3위', [], ['20261111/41ffa21cdd7ab.png']),
+   ('청주 피부과', '13,700', '8위', '3위', [], ['20261111/e782e2d90e65c.png']),
+   ('인천 피부과', '9,000', '218위', '2위', [('송도 피부과', '196위', '3위')], ['20261111/b5bc5377c653d.png']),
+  ], ['20261111/e3a960b41fd37.png', '20261111/432afff2edd70.png']),
+ 'dent': ('치과', [
+   ('수원 치과', '15,500', '32위', '2위', [], ['20261111/60c9104c396b5.png']),
+   ('송도 치과', '11,600', '28위', '3위', [], ['20261111/598a15c1f2908.png']),
+   ('구리 치과', '11,500', '14위', '1위', [], ['20261111/8848697c63014.png']),
+   ('의정부 치과', '21,000', '9위', '1위', [], ['20261111/8873a6e00fdd7.png']),
+   ('강남 치과', '11,800', '186위', '1위', [], ['20261111/7ae01cf16bd4e.png']),
+   ('안산 치과', '21,500', '11위', '1위', [], ['20261111/15a070d6d5a6f.png']),
+   ('평택 치과', '8,440', '24위', '2위', [], ['20261111/00354a61be17d.png']),
+   ('춘천 치과', '7,160', '34위', '4위', [], ['20261111/1d705220ba000.png']),
+   ('구로동 치과', '2,160', '7위', '3위', [('구로디지털단지역 치과', '6위', '3위')], ['20261111/afbdd93f16595.png']),
+  ], ['20261111/fccc39eb52af9.png', '20261111/0778cea33b3c2.png']),
+ 'law': ('변호사 · 한의원', [
+   ('인천 변호사', '8,220', '10위', '1위', [], ['20261111/271dfbd7f9069.png']),
+   ('대구 변호사', '6,720', '40위', '3위', [], ['20261111/0cf4dc21bfbb9.png']),
+   ('남양주 변호사', '8,920', '29위', '1위', [], ['20261111/3affe891fb778.png']),
+   ('김해 변호사', '2,130', '12위', '2위', [], ['20261111/12bf18c1c37e1.png']),
+   ('부산 변호사', '10,300', '300위', '2위', [('부산 도산 변호사', '300위', '1위')], ['20261111/393ecae86795c.png']),
+   ('강남 변호사', '2,860', '108위', '3위', [('강남 부동산 전문 변호사', '78위', '2위')], ['20261111/1a7b02bd0db78.png']),
+   ('부산 한의원', '6,000', '27위', '4위', [('연산역 한의원', '9위', '2위'), ('연제구 한의원', '23위', '3위')], ['20240828/5b907ea62fa77.png']),
+   ('신논현 한의원', '2,020', '28위', '1위', [('신논현역 한의원', '19위', '1위')], ['20261111/7f65da8894b99.png']),
+  ], []),
+}
+PLACE_SHOT = {'20261111/afbdd93f16595.png', '20261111/393ecae86795c.png', '20261111/1a7b02bd0db78.png', '20240828/5b907ea62fa77.png', '20261111/7f65da8894b99.png'}
+
+def rank_section(theme='light', sec_cls='km-rk-sec', head=True):
+    """순위 추적 화면 케이스 섹션 (탭: 피부과 / 치과 / 변호사·한의원)"""
+    tabs, panels = '', ''
+    for n, (key, (label, items, keep)) in enumerate(RANK.items()):
+        tabs += f'<button type="button" role="tab" data-p="{key}" aria-selected="{"true" if n == 0 else "false"}"{" class=on" if n == 0 else ""}>{label} <small>{len(items)}</small></button>'
+        cards = ''
+        for kw, vol, a, b, more, imgs in items:
+            img = imgs[0]
+            if img in PLACE_SHOT:
+                vis = f'<div class="fr pl">{card(img, kw)}</div>'
+            else:
+                vis = f'<div class="fr"><img src="{I}{img}" alt="{kw} 네이버 플레이스 순위 추적 화면" loading="lazy" decoding="async"></div>'
+            extra = ''.join(f'<li><span>{m}</span><s>{x}</s><i>→</i><b>{y}</b></li>' for m, x, y in more)
+            cards += (f'<article class="rc"><div class="top"><div><h3>{kw}</h3><small>월 검색량 {vol}</small></div>'
+                      f'<div class="rk"><s>{a}</s><i>→</i><b>{b}</b></div></div>'
+                      f'{f"<ul>{extra}</ul>" if extra else ""}{vis}</article>')
+        keep_html = ''
+        if keep:
+            keep_html = ('<div class="keep"><div class="kh"><b>순위 유지까지 잘합니다</b><span>한 번 올리고 끝나는 게 아니라, 매일 지켜봅니다.</span></div><div class="kg">'
+                         + ''.join(f'<div class="fr"><img src="{I}{k}" alt="{label} 키워드 순위 유지 추적 화면" loading="lazy" decoding="async"></div>' for k in keep) + '</div></div>')
+        panels += f'<div class="pn" role="tabpanel" data-p="{key}"{"" if n == 0 else " hidden"}><div class="rg">{cards}</div>{keep_html}</div>'
+    hd = ('<div class="hd reveal"><span class="eyebrow">Ranking proof</span><h2>메인 지역 키워드,<br><em>순위로 증명합니다</em></h2>'
+          '<p>실제 순위 추적 화면입니다. 지역 상권 키워드를 잡고, 순위 유지까지 책임집니다.</p></div>') if head else ''
+    return f'''<section class="sk {sec_cls} t-{theme}">
+  <div class="wrap">{hd}
+    <div class="tb" role="tablist" aria-label="업종별 순위 사례">{tabs}</div>
+    {panels}
+  </div>
+</section>
+<script>(function(){{var r=document.querySelector('.{sec_cls}');if(!r||r.dataset.init)return;r.dataset.init=1;var B=r.querySelectorAll('.tb button');B.forEach(function(b){{b.addEventListener('click',function(){{B.forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});r.querySelectorAll('.pn').forEach(function(p){{p.hidden=p.getAttribute('data-p')!==b.getAttribute('data-p')}})}})}})}})();</script>'''
+
+RANK_CSS = '''
+.sk.km-rk-sec{padding:120px 0;background:#f4f6fb;color:#0b1633}
+.sk.km-rk-sec .hd{text-align:center;max-width:720px;margin:0 auto}
+.sk.km-rk-sec .hd h2{color:#0b1633}.sk.km-rk-sec .hd p{color:#5d6778;margin-top:16px}
+.sk.km-rk-sec .tb{display:flex;justify-content:center;gap:8px;margin:36px 0 34px;flex-wrap:wrap}
+.sk.km-rk-sec .tb button{height:46px;padding:0 22px;border-radius:999px;border:1px solid #d7deee;background:#fff;color:#4d5872;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+.sk.km-rk-sec .tb button small{font-size:12px;font-weight:800;color:#3767E0;margin-left:4px}
+.sk.km-rk-sec .tb button.on{background:#0b1633;border-color:#0b1633;color:#fff}.sk.km-rk-sec .tb button.on small{color:#8eb0ff}
+.sk.km-rk-sec .tb button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
+.sk.km-rk-sec .pn[hidden]{display:none}
+.sk.km-rk-sec .rg{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sk.km-rk-sec .rc{background:#fff;border:1px solid #e2e7f2;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.sk.km-rk-sec .rc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.sk.km-rk-sec .rc h3{margin:0;font-size:19px;font-weight:800;color:#0b1633;letter-spacing:-.02em}
+.sk.km-rk-sec .rc .top small{display:block;margin-top:4px;font-size:12.5px;color:#7d879e;font-weight:600}
+.sk.km-rk-sec .rk{display:flex;align-items:baseline;gap:6px;white-space:nowrap;background:#eef2fd;border-radius:12px;padding:7px 12px}
+.sk.km-rk-sec .rk s,.sk.km-rk-sec .rc li s{color:#9aa3b8;font-weight:700;font-size:14px}
+.sk.km-rk-sec .rk i,.sk.km-rk-sec .rc li i{font-style:normal;color:#9aa3b8;font-size:13px}
+.sk.km-rk-sec .rk b{color:#3767E0;font-size:22px;font-weight:900;letter-spacing:-.02em}
+.sk.km-rk-sec .rc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+.sk.km-rk-sec .rc li{display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:#4d5872}
+.sk.km-rk-sec .rc li span{margin-right:auto;font-weight:600}
+.sk.km-rk-sec .rc li b{color:#3767E0;font-weight:800}
+.sk.km-rk-sec .fr{margin-top:auto;border-radius:12px;overflow:hidden;border:1px solid #edf0f6;background:#fff}
+.sk.km-rk-sec .fr img{display:block;width:100%;height:auto}
+.sk.km-rk-sec .fr.pl{border:0;background:none;max-width:200px;align-self:center;width:100%}
+.sk.km-rk-sec .keep{margin-top:26px;background:#0b1633;border-radius:24px;padding:30px;color:#fff}
+.sk.km-rk-sec .keep .kh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.sk.km-rk-sec .keep .kh b{font-size:21px;font-weight:800}.sk.km-rk-sec .keep .kh span{color:#aebbdb;font-size:15px}
+.sk.km-rk-sec .keep .kg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sk.km-rk-sec .keep .fr{border:0}
+@media(max-width:1024px){.sk.km-rk-sec .rg{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sk.km-rk-sec{padding:72px 0}.sk.km-rk-sec .tb{gap:6px;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;margin:28px -20px 24px;padding:0 16px 4px;scrollbar-width:none}.sk.km-rk-sec .tb::-webkit-scrollbar{display:none}.sk.km-rk-sec .tb button{flex:0 0 auto;height:38px;padding:0 13px;font-size:13.5px}
+.sk.km-rk-sec .rg{grid-template-columns:1fr;gap:12px}.sk.km-rk-sec .rc{padding:16px}.sk.km-rk-sec .rc h3{font-size:17px}.sk.km-rk-sec .rk b{font-size:19px}
+.sk.km-rk-sec .keep{padding:20px;border-radius:18px}.sk.km-rk-sec .keep .kg{grid-template-columns:1fr}.sk.km-rk-sec .keep .kh b{font-size:18px}}
+'''
