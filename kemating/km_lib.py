@@ -283,7 +283,7 @@ def rank_card_inner(kw, vol, a, b, more, img, keep=False):
             f'<div class="tbl"><img src="{I}{img}" alt="{kw} 네이버 플레이스 순위 추적 화면" loading="lazy" decoding="async"></div>'
             f'{f"<ul>{ex}</ul>" if ex else ""}</div>')
 
-def rank_cards():
+def rank_cards(keep_cards=False):
     """(그룹, 키워드, 캡션, 안쪽 HTML) — 플레이스 화면이 아닌 순위표 케이스와 유지 화면"""
     out = []
     for key, (label, items, keep) in RANK.items():
@@ -292,7 +292,7 @@ def rank_cards():
                 continue
             cap = f'월 검색량 {vol} · {a} → {b}' + ''.join(f' · {m} {x} → {y}' for m, x, y in more)
             out.append((key, kw, cap, rank_card_inner(kw, vol, a, b, more, imgs[0])))
-        for k in keep:
+        for k in (keep if keep_cards else []):
             out.append((key, f'{label} 순위 유지', '한 번 올리고 끝나지 않고, 매일 순위를 지켜봅니다', rank_card_inner(f'{label} 키워드', '', '', '', [], k, keep=True)))
     return out
 
@@ -320,8 +320,8 @@ RCARD_CSS = '''
 
 # 가운데 순위 카드를 누르면 전체 순위표를 크게 보여주는 스크립트
 RC_ZOOM_JS = """<script>(function(){if(window.__kmRcZoom)return;window.__kmRcZoom=1;
-document.addEventListener('click',function(e){var c=e.target.closest('.km-rc');if(!c)return;var host=c.closest('.reel');if(host&&!host.classList.contains('cur'))return;
-var im=c.querySelector('.tbl img');if(!im)return;e.stopPropagation();var o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+document.addEventListener('click',function(e){var c=e.target.closest('.km-rc,.km-kz');if(!c)return;var host=c.closest('.reel');if(host&&!host.classList.contains('cur'))return;
+var im=c.querySelector('img');if(!im)return;e.stopPropagation();var o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
 o.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;
 function x(){o.remove();document.removeEventListener('keydown',k)}function k(ev){if(ev.key==='Escape')x()}o.addEventListener('click',x);document.addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('button').focus()},true)})();</script>"""
 LB_CSS = """.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
@@ -336,3 +336,36 @@ _l, _items, _keep = RANK['law']
 RANK['law'] = ('변호사', [i for i in _items if not _etc(i[0])], _keep)
 RANK['etc'] = ('기타', [i for i in _items if _etc(i[0])], [])
 GROUPS = [g for g in GROUPS if g[0] != 'sport'] + [('etc', '기타 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요')]
+
+# ---------- 순위 유지 섹션 ----------
+def keep_section(bg='#091023'):
+    items = []
+    for key in ('derm', 'dent'):
+        label, _i, keep = RANK[key]
+        for n, k in enumerate(keep):
+            items.append(f'<figure class="kf"><div class="kb"><span>{label} 키워드</span><b>순위 유지 기록 {n+1}</b></div>'
+                         f'<button type="button" class="km-kz" aria-label="{label} 순위 유지 화면 크게 보기"><img src="{I}{k}" alt="{label} 키워드 순위 유지 추적 화면" loading="lazy" decoding="async"><span class="zi" aria-hidden="true">크게 보기</span></button></figure>')
+    return f'''<section class="sk km-keep" style="--kbg:{bg}">
+  <div class="wrap">
+    <div class="hd reveal"><span class="eyebrow">Ranking retention</span>
+      <h2>노출만 한다고 끝이 아닙니다<br><em>유지까지 잘해야 합니다</em></h2>
+      <p>한 번 올리고 끝나는 게 아니라, 매일 순위를 기록하고 지킵니다.</p></div>
+    <div class="kgrid">{"".join(items)}</div>
+  </div>
+</section>'''
+KEEP_CSS = """
+.sk.km-keep{padding:110px 0 120px;background:var(--kbg);color:#fff;text-align:center;border-top:1px solid rgba(255,255,255,.07)}
+.sk.km-keep .hd{max-width:760px;margin:0 auto}
+.sk.km-keep .hd h2{color:#fff}.sk.km-keep .hd h2 em{font-style:normal;color:#8eb0ff}
+.sk.km-keep .hd p{color:#aebbdb;margin-top:16px}
+.sk.km-keep .kgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px;text-align:left}
+.sk.km-keep .kf{margin:0;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.sk.km-keep .kb{display:flex;flex-direction:column;gap:2px;padding:4px 6px 0}
+.sk.km-keep .kb span{font-size:12px;color:#9fb0d8;font-weight:600}.sk.km-keep .kb b{font-size:16px;font-weight:800}
+.sk.km-keep .km-kz{all:unset;position:relative;display:block;aspect-ratio:1/1;background:#fff;border-radius:12px;overflow:hidden;cursor:zoom-in;box-sizing:border-box}
+.sk.km-keep .km-kz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.sk.km-keep .km-kz:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
+.sk.km-keep .zi{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(11,22,51,.78);border-radius:999px;padding:3px 9px}
+@media(max-width:1024px){.sk.km-keep .kgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.sk.km-keep{padding:72px 0}.sk.km-keep .kgrid{gap:10px;margin-top:32px}.sk.km-keep .kf{padding:8px;border-radius:14px}.sk.km-keep .kb b{font-size:13.5px}.sk.km-keep .kb span{font-size:11px}}
+"""

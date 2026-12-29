@@ -178,9 +178,8 @@ for p, k, g in shots:
     _place.append((_grp(k, g), k, cap, f'{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="v">{k}</span>', 'pl'))
 _rank = [(g, k, c, h, 'rk') for g, k, c, h in _kl.rank_cards()]
 _items = []
-for i in range(max(len(_place), len(_rank))):   # 전체 보기에서 두 종류가 번갈아 나오게
-    if i < len(_place): _items.append(_place[i])
-    if i < len(_rank): _items.append(_rank[i])
+for _g in ('dent', 'law', 'derm', 'food', 'stay', 'etc'):   # 업종마다 순위표 먼저, 그다음 검색 화면
+    _items += [x for x in _rank if x[0] == _g] + [x for x in _place if x[0] == _g]
 reels = ''.join(f'<div class="reel {kind}" data-km="1" data-g="{g}" data-k="{k}" data-r="{c}">{h}</div>' for g, k, c, h, kind in _items)
 s_ = t.index('<section class="sk sk-ra sec">')
 e_ = t.index('</script>', t.index('</section>', s_)) + len('</script>')
@@ -191,8 +190,8 @@ t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
       <h2 class="sk_h2">누적 작업 건수 3,000+<br><span class="hl">비교 불가한 레퍼런스부터 확인하세요</span></h2>
       <p class="sk_lead">검색하는 그 순간, 우리 매장이 먼저 보입니다.</p>
     </div>
-    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요" aria-selected="true">전체</button><button type="button" data-f="derm" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">피부과</button><button type="button" data-f="dent" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">치과</button><button type="button" data-f="law" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">변호사</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button><button type="button" data-f="etc" data-t="“구매 의사가 명확한 소비자에게 우리 매장을 소개해요”" aria-selected="false">기타</button></div>
-    <p class="km-tg" aria-live="polite">검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요</p>
+    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="dent" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="true">치과</button><button type="button" data-f="law" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">변호사</button><button type="button" data-f="derm" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">피부과</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button><button type="button" data-f="etc" data-t="“구매 의사가 명확한 소비자에게 우리 매장을 소개해요”" aria-selected="false">기타</button></div>
+    <p class="km-tg" aria-live="polite">“메인 지역 상권 키워드를 잡았습니다.”</p>
     <div class="stage">
       {reels}
       <button class="nav p" aria-label="이전">←</button><button class="nav n" aria-label="다음">→</button>
@@ -214,7 +213,7 @@ function go(i){{cur=(i+R.length)%R.length;lay();restart()}}
 function restart(){{clearInterval(timer);if(run)timer=setInterval(function(){{cur=(cur+1)%R.length;lay()}},2800)}}
 root.querySelector('.nav.p').onclick=function(){{go(cur-1)}};root.querySelector('.nav.n').onclick=function(){{go(cur+1)}};
 root.querySelectorAll('.km-flt button').forEach(function(b){{b.onclick=function(){{root.querySelectorAll('.km-flt button').forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});root.querySelector('.km-tg').textContent=b.getAttribute('data-t');var f=b.getAttribute('data-f');R=ALL.filter(function(r){{return f==='all'||r.getAttribute('data-g')===f}});cur=0;build();lay();restart()}}}});
-build();lay();window.addEventListener('resize',lay);
+var f0=root.querySelector('.km-flt .on');if(f0){{R=ALL.filter(function(r){{return r.getAttribute('data-g')===f0.getAttribute('data-f')}})}}build();lay();window.addEventListener('resize',lay);
 if('IntersectionObserver' in window){{new IntersectionObserver(function(es){{es.forEach(function(e){{run=e.isIntersecting;restart()}})}},{{threshold:.3}}).observe(root)}}else{{run=true;restart()}}
 }})();</script>''' + t[e_:]
 
@@ -463,6 +462,8 @@ for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', '
 import sys; sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
 import km_lib
 
-t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + km_lib.LB_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>' + km_lib.RC_ZOOM_JS + '\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + km_lib.LB_CSS + km_lib.KEEP_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>' + km_lib.RC_ZOOM_JS + '\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
+_s = t.index('<section class="sk sk-fa')
+t = t[:_s] + km_lib.keep_section() + '\n' + t[_s:]
 open(OUT, 'w', encoding='utf-8').write(t)
 print('size', len(t))

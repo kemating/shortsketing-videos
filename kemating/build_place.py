@@ -77,9 +77,9 @@ law_pl = pl(['강남 부동산 전문 변호사', '부산 도산 변호사', '�
 food_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'food' and k_ != '여수 이순신 광장 맛집']
 stay_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'stay']
 sport_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'sport']
-groups_html = (grp('derm', '피부과 케이스', '메인 지역 상권 키워드를 잡았습니다.', rc('derm') + rc('derm', True), 5)
-               + grp('dent', '치과 케이스', '메인 지역 상권 키워드를 잡았습니다.', dent_pl + rc('dent'), 5)
-               + grp('law', '변호사 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.', law_pl + rc('law'), 5)
+groups_html = (grp('dent', '치과 케이스', '메인 지역 상권 키워드를 잡았습니다.', rc('dent') + dent_pl, 5)
+               + grp('law', '변호사 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.', rc('law') + law_pl, 5)
+               + grp('derm', '피부과 케이스', '메인 지역 상권 키워드를 잡았습니다.', rc('derm'), 5)
                + grp('food', '요식업 케이스', '인스타? 유튜브? 비교 불가한 구매 전환율', food_pl, 5)
                + grp('stay', '숙박업 케이스', '시즌기 마케팅 최적화', stay_pl, 5)
                + grp('etc', '기타 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요', [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'etc'] + rc('etc'), 5))
@@ -94,6 +94,8 @@ d.section('sk-pin', f'''<section class="sk sk-pin km-pf">
     <p class="km-note">실제 네이버 플레이스 검색 화면입니다. 고객사 업체명은 가려 두었습니다.</p>
   </div>
 </section>''')
+
+d.t = d.t.replace('<section class="sk sk-ppt', keep_section('#0b1633') + '\n<section class="sk sk-ppt', 1)
 
 # ---------- 역할표 ----------
 d.section('sk-ppt', '''<section class="sk sk-ppt">
@@ -192,7 +194,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
 </div></div>''', False)
 
 # ---------- 케마팅 보정 CSS ----------
-extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
+extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
 .sk-hero .km-vz .ph .scr.km-scr{position:relative;overflow:hidden;background:#fff}
 .sk-hero .km-vz .km-big{font-size:30px!important;letter-spacing:-.03em}
 .sk-pin.km-pf{background:#0b1633;color:#fff}
