@@ -163,9 +163,23 @@ sub('<span class="pill">조회수</span><span class="op">+</span><span class="pi
 sub('<span class="wd" style="--d:.65s">숏폼을</span>', '<span class="wd" style="--d:.65s">마케팅을</span>')
 
 # ---------- 4. 플레이스 포트폴리오(커버플로우 + 업종 필터) ----------
-reels = ''.join(
-    f'<div class="reel" data-km="1" data-g="{g}" data-k="{k}">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="v">{k}</span></div>'
-    for p, k, g in shots)
+import sys as _sys; _sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
+import km_lib as _kl
+def _grp(k, g):
+    if g == 'pro':
+        return 'dent' if '치과' in k else 'law'
+    return 'stay' if g in ('stay', 'sport') else g
+_place = []
+for p, k, g in shots:
+    r = _kl.RANK_OF.get(k)
+    cap = f'네이버 플레이스 1페이지 · {r[0]} → {r[1]}' if r else '네이버 플레이스 1페이지 노출 키워드'
+    _place.append((_grp(k, g), k, cap, f'{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="v">{k}</span>', 'pl'))
+_rank = [(g, k, c, h, 'rk') for g, k, c, h in _kl.rank_cards()]
+_items = []
+for i in range(max(len(_place), len(_rank))):   # 전체 보기에서 두 종류가 번갈아 나오게
+    if i < len(_place): _items.append(_place[i])
+    if i < len(_rank): _items.append(_rank[i])
+reels = ''.join(f'<div class="reel {kind}" data-km="1" data-g="{g}" data-k="{k}" data-r="{c}">{h}</div>' for g, k, c, h, kind in _items)
 s_ = t.index('<section class="sk sk-ra sec">')
 e_ = t.index('</script>', t.index('</section>', s_)) + len('</script>')
 t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
@@ -175,14 +189,14 @@ t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
       <h2 class="sk_h2">누적 작업 건수 3,000+<br><span class="hl">비교 불가한 레퍼런스부터 확인하세요</span></h2>
       <p class="sk_lead">검색하는 그 순간, 우리 매장이 먼저 보입니다.</p>
     </div>
-    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="업종, 업체 불문한 성공 사례" aria-selected="true">전체</button><button type="button" data-f="pro" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">전문직</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button><button type="button" data-f="sport" data-t="“구매 의사가 명확한 소비자에게 우리 매장을 소개해요”" aria-selected="false">스포츠업</button></div>
-    <p class="km-tg" aria-live="polite">업종, 업체 불문한 성공 사례</p>
+    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요" aria-selected="true">전체</button><button type="button" data-f="derm" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">피부과</button><button type="button" data-f="dent" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">치과</button><button type="button" data-f="law" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">변호사·한의원</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박·스포츠</button></div>
+    <p class="km-tg" aria-live="polite">검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요</p>
     <div class="stage">
       {reels}
       <button class="nav p" aria-label="이전">←</button><button class="nav n" aria-label="다음">→</button>
     </div>
     <div class="big"><span class="cnt km-kw">강남 부동산 전문 변호사</span></div>
-    <p class="cap">네이버 플레이스 1페이지 노출 키워드</p>
+    <p class="cap km-cap">네이버 플레이스 1페이지 노출 키워드</p>
     <div class="dots"></div>
   </div>
 </section>
@@ -193,7 +207,7 @@ ALL.forEach(function(r){{r.onclick=function(){{var i=R.indexOf(r);if(i>-1)go(i)}
 function lay(){{var N=R.length,w=window.innerWidth<768?140:230;ALL.forEach(function(r){{if(R.indexOf(r)<0){{r.style.opacity=0;r.style.visibility='hidden';r.style.transform='translate3d(0,40px,0) scale(.6)'}}}});
 R.forEach(function(r,i){{var o=((i-cur)%N+N+Math.floor(N/2))%N-Math.floor(N/2),a=Math.abs(o);
 r.style.transform='translate3d('+(o*w)+'px,'+(a*14)+'px,0) scale('+(1-a*.12)+')';r.style.opacity=a>2?0:1-a*.2;r.style.visibility=a>2?'hidden':'visible';r.style.zIndex=10-a;r.classList.toggle('cur',i===cur)}});
-[].forEach.call(dots.children,function(d,i){{d.classList.toggle('on',i===cur)}});cnt.textContent=R[cur]?R[cur].getAttribute('data-k'):''}}
+[].forEach.call(dots.children,function(d,i){{d.classList.toggle('on',i===cur)}});cnt.textContent=R[cur]?R[cur].getAttribute('data-k'):'';var cp=root.querySelector('.km-cap');if(cp&&R[cur])cp.textContent=R[cur].getAttribute('data-r')}}
 function go(i){{cur=(i+R.length)%R.length;lay();restart()}}
 function restart(){{clearInterval(timer);if(run)timer=setInterval(function(){{cur=(cur+1)%R.length;lay()}},2800)}}
 root.querySelector('.nav.p').onclick=function(){{go(cur-1)}};root.querySelector('.nav.n').onclick=function(){{go(cur+1)}};
@@ -446,8 +460,7 @@ for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', '
 # ---------- 순위 추적 케이스 (피부과·치과·변호사) : 플레이스 포트폴리오 바로 아래 ----------
 import sys; sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
 import km_lib
-_s = t.index('<section class="sk sk-fa')
-t = t[:_s] + km_lib.rank_section(head=False, joined=True) + '\n' + t[_s:]
-t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.CARD_CSS + km_lib.RANK_CSS + '.sk-ra.sec{padding-bottom:60px}@media(max-width:640px){.sk-ra.sec{padding-bottom:36px}}</style>\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
+
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
 open(OUT, 'w', encoding='utf-8').write(t)
 print('size', len(t))

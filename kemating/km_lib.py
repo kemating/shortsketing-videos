@@ -264,3 +264,55 @@ RANK_CSS = '''
 .sk.km-rk-sec .meta h3{font-size:16.5px}.sk.km-rk-sec .rk b{font-size:18px}
 .sk.km-rk-sec .keep{padding:16px;border-radius:18px}.sk.km-rk-sec .keep .kg{grid-template-columns:1fr}.sk.km-rk-sec .keep .kh b{font-size:17px}}
 '''
+
+# ---------- 플레이스 화면과 같은 크기의 '순위 확인' 카드 ----------
+RANK_OF = {}   # 키워드 → (시작, 결과)
+for _k, (_l, _items, _keep) in RANK.items():
+    for kw, vol, a, b, more, imgs in _items:
+        RANK_OF[kw] = (a, b)
+        for m, x, y in more: RANK_OF[m] = (x, y)
+RANK_OF.update({'노원역 맛집': ('263위', '1위'), '성수 술집': ('24위', '1위'), '여수 카페': ('300위', '2위'),
+                '경주 펜션': ('28위', '1위'), '분당 필라테스': ('23위', '1위')})
+
+def rank_card_inner(kw, vol, a, b, more, img, keep=False):
+    ex = ''.join(f'<li><span>{m}</span><b>{x} → {y}</b></li>' for m, x, y in more[:2])
+    top = (f'<div class="bg"><b>순위 유지</b><small>매일 확인한 순위 기록</small></div>' if keep else
+           f'<div class="bg"><span class="r"><s>{a}</s><i>→</i><b>{b}</b></span><small>월 검색량 {vol}</small></div>')
+    return (f'<div class="km-rc"><div class="hb"><i></i><i></i><i></i><span>순위 추적</span></div>'
+            f'<div class="kw">{kw}</div>{top}'
+            f'<div class="tbl"><img src="{I}{img}" alt="{kw} 네이버 플레이스 순위 추적 화면" loading="lazy" decoding="async"></div>'
+            f'{f"<ul>{ex}</ul>" if ex else ""}</div>')
+
+def rank_cards():
+    """(그룹, 키워드, 캡션, 안쪽 HTML) — 플레이스 화면이 아닌 순위표 케이스와 유지 화면"""
+    out = []
+    for key, (label, items, keep) in RANK.items():
+        for kw, vol, a, b, more, imgs in items:
+            if imgs[0] in PLACE_SHOT:
+                continue
+            cap = f'월 검색량 {vol} · {a} → {b}' + ''.join(f' · {m} {x} → {y}' for m, x, y in more)
+            out.append((key, kw, cap, rank_card_inner(kw, vol, a, b, more, imgs[0])))
+        for k in keep:
+            out.append((key, f'{label} 순위 유지', '한 번 올리고 끝나지 않고, 매일 순위를 지켜봅니다', rank_card_inner(f'{label} 키워드', '', '', '', [], k, keep=True)))
+    return out
+
+RCARD_CSS = '''
+.km-rc{position:absolute;inset:0;container-type:inline-size;background:#fff;color:#0b1633;display:flex;flex-direction:column;text-align:left;font-family:inherit}
+.km-rc .hb{display:flex;align-items:center;gap:1.6cqw;height:9cqw;padding:0 4.5cqw;background:#eef1f7;border-bottom:1px solid #e2e6ef;flex:none}
+.km-rc .hb i{width:2.4cqw;height:2.4cqw;border-radius:50%;background:#c6cede}
+.km-rc .hb span{margin-left:2cqw;font-size:4cqw;font-weight:700;color:#6b7590}
+.km-rc .kw{margin:5cqw 5cqw 0;font-size:7.6cqw;font-weight:800;letter-spacing:-.03em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.km-rc .bg{margin:3cqw 5cqw 0;padding:3.4cqw 4cqw;border-radius:3.5cqw;background:linear-gradient(135deg,#1d3a8f,#0b1633);color:#fff;display:flex;flex-direction:column;gap:.6cqw}
+.km-rc .bg .r{display:flex;align-items:baseline;gap:2cqw}
+.km-rc .bg s{font-size:5.4cqw;font-weight:700;color:#93a3cc}
+.km-rc .bg i{font-style:normal;font-size:5cqw;color:#93a3cc}
+.km-rc .bg .r b{font-size:11cqw;font-weight:900;letter-spacing:-.03em;line-height:1}
+.km-rc .bg>b{font-size:7.4cqw;font-weight:900}
+.km-rc .bg small{font-size:3.6cqw;color:#b9c6e6;font-weight:600}
+.km-rc .tbl{flex:1;min-height:0;margin:3.5cqw 4cqw 0;border:1px solid #edf0f6;border-radius:3cqw;padding:2cqw;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.km-rc .tbl img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.km-rc ul{list-style:none;margin:2.5cqw 5cqw 0;padding:0;display:flex;flex-direction:column;gap:1cqw}
+.km-rc li{display:flex;justify-content:space-between;gap:2cqw;font-size:3.5cqw;color:#4d5872}
+.km-rc li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km-rc li b{color:#3767E0;white-space:nowrap}
+.km-rc::after{content:"";display:block;height:4.5cqw;flex:none}
+'''
