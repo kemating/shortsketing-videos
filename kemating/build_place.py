@@ -60,30 +60,40 @@ d.section('sk-pab', '''<section class="sk sk-pab">
 </section>''')
 
 # ---------- 업종별 사례 (제공 서비스 자리를 포트폴리오로) ----------
-def grp(key, title, quote, items, cols):
-    cs = ''.join(card(pp, kk) for pp, kk, gg in items)
+def pcard(pp, kk):
+    r = RANK_OF.get(kk)
+    rb = f'<span class="km-rb"><s>{r[0]}</s> → <b>{r[1]}</b></span>' if r else ''
+    return card(pp, kk).replace('</div>', rb + '</div>', 1) if False else f'<div class="km-card">{crop(pp, kk + " 네이버 플레이스 노출 화면")}<span class="km-kw">{kk}</span>{rb}</div>'
+def grp(key, title, quote, cards, cols):
     return (f'<div class="km-grp g-{key}"><div class="gh"><h3>{title}</h3><p>“{quote}”</p></div>'
-            f'<div class="km-grid" style="--c:{cols}">{cs}</div></div>')
-by = {k: [s for s in SHOTS if s[2] == k] for k, _, _ in GROUPS}
-by['food'] = [s for s in by['food'] if s[1] != '여수 이순신 광장 맛집']   # 5칸에 맞춤
-G = {k: (t_, q) for k, t_, q in GROUPS}
-groups_html = (grp('pro', *G['pro'], by['pro'], 5) + grp('food', *G['food'], by['food'], 5)
-               + '<div class="km-pair">' + grp('stay', *G['stay'], by['stay'], 3) + grp('sport', *G['sport'], by['sport'], 1) + '</div>')
+            f'<div class="km-grid" style="--c:{cols}">{"".join(cards)}</div></div>')
+RC = {}
+for g, k, c, h in rank_cards():
+    RC.setdefault(g, []).append((k, h))
+rc = lambda g, keep=False: [f'<div class="km-card rk">{h}</div>' for k, h in RC[g] if ('순위 유지' in k) == keep]
+pl = lambda names: [pcard(p_, k_) for p_, k_, g_ in SHOTS if k_ in names]
+dent_pl = pl(['구로디지털단지역 치과', '구로동 치과'])
+law_pl = pl(['강남 부동산 전문 변호사', '신논현역 한의원', '부산 도산 변호사', '연산역 한의원', '강남 변호사', '연제구 한의원'])
+food_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'food' and k_ != '여수 이순신 광장 맛집']
+stay_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'stay']
+sport_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'sport']
+groups_html = (grp('derm', '피부과 케이스', '메인 지역 상권 키워드를 잡았습니다.', rc('derm') + rc('derm', True), 5)
+               + grp('dent', '치과 케이스', '메인 지역 상권 키워드를 잡았습니다.', dent_pl + rc('dent'), 5)
+               + grp('law', '변호사 · 한의원 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.', law_pl + rc('law'), 5)
+               + grp('food', '요식업 케이스', '인스타? 유튜브? 비교 불가한 구매 전환율', food_pl, 5)
+               + '<div class="km-pair">' + grp('stay', '숙박업 케이스', '시즌기 마케팅 최적화', stay_pl, 3)
+               + grp('sport', '스포츠업 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요', sport_pl, 1) + '</div>')
 d.section('sk-pin', f'''<section class="sk sk-pin km-pf">
   <div class="wrap">
     <div class="reveal km-pfh">
       <span class="eyebrow">Place portfolio</span>
       <h2>업종, 업체 불문한<br><em>플레이스 성공 사례</em></h2>
-      <p>1년 이상 재계약한 업체 32곳, 2,000건이 넘는 성공 사례.<br>내 매장이 1페이지에 자리 잡는다면, 경쟁사의 부러움을 사는 건 과언이 아닙니다.</p>
+      <p>검색 화면과 매일 쌓인 순위 기록을 함께 보여드립니다.<br>1년 이상 재계약한 업체 32곳, 2,000건이 넘는 성공 사례.</p>
     </div>
     {groups_html}
     <p class="km-note">실제 네이버 플레이스 검색 화면입니다. 고객사 업체명은 가려 두었습니다.</p>
   </div>
 </section>''')
-
-# ---------- 순위 추적 케이스 (원래 /Nsmartplace) ----------
-_s = d.t.index('<section class="sk sk-ppt') if 'sk-ppt' in d.t and 'build_place.py' == 'build_place.py' else d.t.index('<section class="sk sk-pin')
-d.t = d.t[:_s] + rank_section(head=False, joined=True) + '\n' + d.t[_s:]
 
 # ---------- 역할표 ----------
 d.section('sk-ppt', '''<section class="sk sk-ppt">
@@ -182,7 +192,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
 </div></div>''', False)
 
 # ---------- 케마팅 보정 CSS ----------
-extra = '<style>\n' + PHONE_CSS + RANK_CSS + '.sk.km-rk-sec{background:#0b1633}.sk-pin.km-pf{padding-bottom:60px}' + CARD_CSS + '''
+extra = '<style>\n' + PHONE_CSS + RCARD_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
 .sk-hero .km-vz .ph .scr.km-scr{position:relative;overflow:hidden;background:#fff}
 .sk-hero .km-vz .km-big{font-size:30px!important;letter-spacing:-.03em}
 .sk-pin.km-pf{background:#0b1633;color:#fff}
