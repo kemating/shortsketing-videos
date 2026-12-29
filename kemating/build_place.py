@@ -207,7 +207,8 @@ extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '
 .sk-pin.km-pf .gh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sk-pin.km-pf .gh h3{margin:0;font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em}
 .sk-pin.km-pf .gh p{margin:0;font-size:15.5px;color:#9fb0d8;font-weight:500}
-.sk-pin.km-pf .km-grid{display:grid;grid-template-columns:repeat(var(--c),1fr);gap:18px}
+.sk-pin.km-pf .km-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.sk-pin.km-pf .km-grid>.km-card{flex:0 0 calc((100% - 72px)/5);box-sizing:border-box}
 .sk-pin.km-pf .km-pair{display:grid;grid-template-columns:3fr 2fr;gap:18px}
 .sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(2,1fr)}
 .sk-pin.km-pf .km-note{text-align:center;font-size:13.5px;color:#8f9cbc;margin-top:26px}
@@ -217,8 +218,8 @@ extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '
 .sk-ppr .grid.km-g3{grid-template-columns:1.05fr 1fr 1fr 1fr!important}
 .sk-ppr .grid.km-g3[hidden]{display:none!important}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
-@media(max-width:1024px){.sk-pin.km-pf .km-grid{grid-template-columns:repeat(3,1fr)}.sk-pin.km-pf .km-pair{grid-template-columns:1fr}.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(3,1fr)}.sk-ppr .grid.km-g3{grid-template-columns:1fr 1fr!important}.sk-ppr .grid.km-g3 .side{grid-column:1/-1}}
-@media(max-width:640px){.sk-pin.km-pf .km-grid,.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(2,1fr);gap:12px}.sk-pin.km-pf .km-grp{margin-top:44px}.sk-pin.km-pf .gh{gap:6px;flex-direction:column;align-items:flex-start}.sk-pin.km-pf .gh h3{font-size:20px}.sk-pin.km-pf .gh p{font-size:14px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
+@media(max-width:1024px){.sk-pin.km-pf .km-grid>.km-card{flex-basis:calc((100% - 36px)/3)}.sk-pin.km-pf .km-pair{grid-template-columns:1fr}.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(3,1fr)}.sk-ppr .grid.km-g3{grid-template-columns:1fr 1fr!important}.sk-ppr .grid.km-g3 .side{grid-column:1/-1}}
+@media(max-width:640px){.sk-pin.km-pf .km-grid{gap:12px}.sk-pin.km-pf .km-grid>.km-card{flex-basis:calc((100% - 12px)/2)}.sk-pin.km-pf .km-grp{margin-top:44px}.sk-pin.km-pf .gh{gap:6px;flex-direction:column;align-items:flex-start}.sk-pin.km-pf .gh h3{font-size:20px}.sk-pin.km-pf .gh p{font-size:14px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
 </style>
 '''
 d.sub('<!-- [모바일 보정] PC 영향 없음 -->', extra + '<!-- [모바일 보정] PC 영향 없음 -->')
