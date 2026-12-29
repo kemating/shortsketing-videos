@@ -70,7 +70,7 @@ def grp(key, title, quote, cards, cols):
 RC = {}
 for g, k, c, h in rank_cards():
     RC.setdefault(g, []).append((k, h))
-rc = lambda g, keep=False: [f'<div class="km-card rk">{h}</div>' for k, h in RC[g] if ('순위 유지' in k) == keep]
+rc = lambda g, keep=False: [f'<div class="km-card rk">{h}</div>' for k, h in RC.get(g, []) if ('순위 유지' in k) == keep]
 pl = lambda names: [pcard(p_, k_) for p_, k_, g_ in SHOTS if k_ in names]
 dent_pl = pl(['구로디지털단지역 치과', '구로동 치과'])
 law_pl = pl(['강남 부동산 전문 변호사', '부산 도산 변호사', '부산 변호사', '강남 변호사'])
