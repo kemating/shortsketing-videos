@@ -442,5 +442,12 @@ for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', '
     n = t.count(w)
     if n:
         print('남은 단어', w, n)
+
+# ---------- 순위 추적 케이스 (피부과·치과·변호사) : 플레이스 포트폴리오 바로 아래 ----------
+import sys; sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
+import km_lib
+_s = t.index('<section class="sk sk-fa')
+t = t[:_s] + km_lib.rank_section() + '\n' + t[_s:]
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.CARD_CSS + km_lib.RANK_CSS + '</style>\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
 open(OUT, 'w', encoding='utf-8').write(t)
 print('size', len(t))
