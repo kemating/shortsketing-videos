@@ -166,77 +166,101 @@ RANK = {
 }
 PLACE_SHOT = {'20261111/afbdd93f16595.png', '20261111/393ecae86795c.png', '20261111/1a7b02bd0db78.png', '20240828/5b907ea62fa77.png', '20261111/7f65da8894b99.png'}
 
-def rank_section(theme='light', sec_cls='km-rk-sec', head=True):
-    """순위 추적 화면 케이스 섹션 (탭: 피부과 / 치과 / 변호사·한의원)"""
+def rank_section(sec_cls='km-rk-sec', head=True, joined=False):
+    """순위 확인 화면 (위 플레이스 화면과 같은 남색 톤, 같은 크기 카드가 옆으로 넘어감)"""
     tabs, panels = '', ''
     for n, (key, (label, items, keep)) in enumerate(RANK.items()):
-        tabs += f'<button type="button" role="tab" data-p="{key}" aria-selected="{"true" if n == 0 else "false"}"{" class=on" if n == 0 else ""}>{label} <small>{len(items)}</small></button>'
+        on = n == 0
+        tabs += f'<button type="button" role="tab" data-p="{key}" aria-selected="{"true" if on else "false"}"{" class=on" if on else ""}>{label} <small>{len(items)}</small></button>'
         cards = ''
         for kw, vol, a, b, more, imgs in items:
             img = imgs[0]
-            if img in PLACE_SHOT:
-                vis = f'<div class="fr pl">{card(img, kw)}</div>'
-            else:
-                vis = f'<div class="fr"><button type="button" class="zm" aria-label="{kw} 순위 화면 크게 보기"><img src="{I}{img}" alt="{kw} 네이버 플레이스 순위 추적 화면" loading="lazy" decoding="async"></button><span class="zi">크게 보기</span></div>'
+            pl = img in PLACE_SHOT
             extra = ''.join(f'<li><span>{m}</span><s>{x}</s><i>→</i><b>{y}</b></li>' for m, x, y in more)
-            cards += (f'<article class="rc"><div class="top"><div><h3>{kw}</h3><small>월 검색량 {vol}</small></div>'
-                      f'<div class="rk"><s>{a}</s><i>→</i><b>{b}</b></div></div>'
-                      f'{f"<ul>{extra}</ul>" if extra else ""}{vis}</article>')
+            cards += (f'<article class="rc">'
+                      f'<div class="win"><div class="bar"><i></i><i></i><i></i><span>{"네이버 플레이스" if pl else "순위 추적"} · {kw}</span></div>'
+                      f'<button type="button" class="zm{" pl" if pl else ""}" aria-label="{kw} 화면 크게 보기"><img src="{I}{img}" alt="{kw} {"네이버 플레이스 검색 화면" if pl else "네이버 플레이스 순위 추적 화면"}" loading="lazy" decoding="async"></button>'
+                      f'<span class="zi" aria-hidden="true">크게 보기</span></div>'
+                      f'<div class="meta"><div><h3>{kw}</h3><small>월 검색량 {vol}</small></div><div class="rk"><s>{a}</s><i>→</i><b>{b}</b></div></div>'
+                      f'{f"<ul>{extra}</ul>" if extra else ""}</article>')
         keep_html = ''
         if keep:
             keep_html = ('<div class="keep"><div class="kh"><b>순위 유지까지 잘합니다</b><span>한 번 올리고 끝나는 게 아니라, 매일 지켜봅니다.</span></div><div class="kg">'
-                         + ''.join(f'<div class="fr"><button type="button" class="zm" aria-label="순위 유지 화면 크게 보기"><img src="{I}{k}" alt="{label} 키워드 순위 유지 추적 화면" loading="lazy" decoding="async"></button><span class="zi">크게 보기</span></div>' for k in keep) + '</div></div>')
-        panels += f'<div class="pn" role="tabpanel" data-p="{key}"{"" if n == 0 else " hidden"}><div class="rg">{cards}</div>{keep_html}</div>'
-    hd = ('<div class="hd reveal"><span class="eyebrow">Ranking proof</span><h2>메인 지역 키워드,<br><em>순위로 증명합니다</em></h2>'
-          '<p>실제 순위 추적 화면입니다. 지역 상권 키워드를 잡고, 순위 유지까지 책임집니다.</p></div>') if head else ''
-    return f'''<section class="sk {sec_cls} t-{theme}">
+                         + ''.join(f'<div class="win"><div class="bar"><i></i><i></i><i></i><span>순위 유지 · {label}</span></div><button type="button" class="zm" aria-label="순위 유지 화면 크게 보기"><img src="{I}{k}" alt="{label} 키워드 순위 유지 추적 화면" loading="lazy" decoding="async"></button><span class="zi" aria-hidden="true">크게 보기</span></div>' for k in keep)
+                         + '</div></div>')
+        panels += (f'<div class="pn" role="tabpanel" data-p="{key}"{"" if on else " hidden"}>'
+                   f'<div class="cw"><button type="button" class="nv p" aria-label="이전">←</button><div class="rg">{cards}</div><button type="button" class="nv n" aria-label="다음">→</button></div>{keep_html}</div>')
+    if head:
+        hd = ('<div class="hd reveal"><span class="eyebrow">Ranking proof</span><h2>메인 지역 키워드,<br><em>순위로 증명합니다</em></h2>'
+              '<p>실제 순위 추적 화면입니다. 지역 상권 키워드를 잡고, 순위 유지까지 책임집니다.</p></div>')
+    else:
+        hd = ('<div class="hd sm reveal"><h3>검색 화면 뒤에는, <em>매일 쌓인 순위 기록</em>이 있습니다</h3>'
+              '<p>실제 순위 추적 화면입니다. 메인 지역 키워드를 잡고, 순위 유지까지 책임집니다.</p></div>')
+    return f'''<section class="sk {sec_cls}{" jn" if joined else ""}">
   <div class="wrap">{hd}
     <div class="tb" role="tablist" aria-label="업종별 순위 사례">{tabs}</div>
     {panels}
   </div>
 </section>
-<script>(function(){{var r=document.querySelector('.{sec_cls}');if(!r||r.dataset.init)return;r.dataset.init=1;var B=r.querySelectorAll('.tb button');B.forEach(function(b){{b.addEventListener('click',function(){{B.forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});r.querySelectorAll('.pn').forEach(function(p){{p.hidden=p.getAttribute('data-p')!==b.getAttribute('data-p')}})}})}});r.querySelectorAll('.zm').forEach(function(z){{z.addEventListener('click',function(){{var im=z.querySelector('img'),o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;function c(){{o.remove();document.removeEventListener('keydown',k);z.focus()}}function k(e){{if(e.key==='Escape')c()}}o.addEventListener('click',c);document.addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('button').focus()}})}})}})();</script>'''
+<script>(function(){{var r=document.querySelector('.{sec_cls}');if(!r||r.dataset.init)return;r.dataset.init=1;
+var B=r.querySelectorAll('.tb button');B.forEach(function(b){{b.addEventListener('click',function(){{B.forEach(function(x){{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',x===b)}});r.querySelectorAll('.pn').forEach(function(p){{p.hidden=p.getAttribute('data-p')!==b.getAttribute('data-p')}})}})}});
+r.querySelectorAll('.cw').forEach(function(w){{var g=w.querySelector('.rg');function st(d){{var c=g.querySelector('.rc');g.scrollBy({{left:d*(c?c.offsetWidth+20:300),behavior:'smooth'}})}}w.querySelector('.nv.p').onclick=function(){{st(-1)}};w.querySelector('.nv.n').onclick=function(){{st(1)}}}});
+r.querySelectorAll('.zm').forEach(function(z){{z.addEventListener('click',function(){{var im=z.querySelector('img'),o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;function c(){{o.remove();document.removeEventListener('keydown',k);z.focus()}}function k(e){{if(e.key==='Escape')c()}}o.addEventListener('click',c);document.addEventListener('keydown',k);document.body.appendChild(o);o.querySelector('button').focus()}})}})}})();</script>'''
 
 RANK_CSS = '''
-.sk.km-rk-sec{padding:120px 0;background:#f4f6fb;color:#0b1633}
-.sk.km-rk-sec .hd{text-align:center;max-width:720px;margin:0 auto}
-.sk.km-rk-sec .hd h2{color:#0b1633}.sk.km-rk-sec .hd p{color:#5d6778;margin-top:16px}
-.sk.km-rk-sec .tb{display:flex;justify-content:center;gap:8px;margin:36px 0 34px;flex-wrap:wrap}
-.sk.km-rk-sec .tb button{height:46px;padding:0 22px;border-radius:999px;border:1px solid #d7deee;background:#fff;color:#4d5872;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
-.sk.km-rk-sec .tb button small{font-size:12px;font-weight:800;color:#3767E0;margin-left:4px}
-.sk.km-rk-sec .tb button.on{background:#0b1633;border-color:#0b1633;color:#fff}.sk.km-rk-sec .tb button.on small{color:#8eb0ff}
-.sk.km-rk-sec .tb button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
+.sk.km-rk-sec{padding:110px 0 120px;background:#091023;color:#fff;text-align:center}
+.sk.km-rk-sec.jn{padding-top:20px;border-top:0}
+.sk.km-rk-sec .hd{max-width:720px;margin:0 auto}
+.sk.km-rk-sec .hd h2{color:#fff}.sk.km-rk-sec .hd p{color:#aebbdb;margin-top:16px}
+.sk.km-rk-sec .hd.sm h3{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em;color:#fff}
+.sk.km-rk-sec .hd.sm h3 em{font-style:normal;color:#8eb0ff}
+.sk.km-rk-sec .hd.sm p{font-size:15px;margin-top:10px}
+.sk.km-rk-sec.jn .hd.sm{padding-top:56px;border-top:1px solid rgba(255,255,255,.08)}
+.sk.km-rk-sec .tb{display:flex;justify-content:center;gap:8px;margin:28px 0 30px;flex-wrap:wrap}
+.sk.km-rk-sec .tb button{height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#c9d3ec;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.sk.km-rk-sec .tb button small{font-size:12px;font-weight:800;color:#8eb0ff;margin-left:4px}
+.sk.km-rk-sec .tb button.on{background:#fff;border-color:#fff;color:#0b1633}.sk.km-rk-sec .tb button.on small{color:#3767E0}
+.sk.km-rk-sec button:focus-visible{outline:3px solid #8eb0ff;outline-offset:2px}
 .sk.km-rk-sec .pn[hidden]{display:none}
-.sk.km-rk-sec .rg{columns:2;column-gap:20px}
-.sk.km-rk-sec .rg .rc{break-inside:avoid;margin:0 0 20px;width:100%;box-sizing:border-box}
-.sk.km-rk-sec .rc{background:#fff;border:1px solid #e2e7f2;border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:12px;text-align:left}
-.sk.km-rk-sec .rc .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.sk.km-rk-sec .rc h3{margin:0;font-size:19px;font-weight:800;color:#0b1633;letter-spacing:-.02em}
-.sk.km-rk-sec .rc .top small{display:block;margin-top:4px;font-size:12.5px;color:#7d879e;font-weight:600}
-.sk.km-rk-sec .rk{display:flex;align-items:baseline;gap:6px;white-space:nowrap;background:#eef2fd;border-radius:12px;padding:7px 12px}
-.sk.km-rk-sec .rk s,.sk.km-rk-sec .rc li s{color:#9aa3b8;font-weight:700;font-size:14px}
-.sk.km-rk-sec .rk i,.sk.km-rk-sec .rc li i{font-style:normal;color:#9aa3b8;font-size:13px}
-.sk.km-rk-sec .rk b{color:#3767E0;font-size:22px;font-weight:900;letter-spacing:-.02em}
-.sk.km-rk-sec .rc ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
-.sk.km-rk-sec .rc li{display:flex;align-items:baseline;gap:6px;font-size:13.5px;color:#4d5872}
+.sk.km-rk-sec .cw{position:relative}
+.sk.km-rk-sec .rg{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:none}
+.sk.km-rk-sec .rg::-webkit-scrollbar{display:none}
+.sk.km-rk-sec .rc{flex:0 0 calc((100% - 40px)/3);scroll-snap-align:start;box-sizing:border-box;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:14px;text-align:left}
+.sk.km-rk-sec .win{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 18px 36px -18px rgba(0,0,0,.7)}
+.sk.km-rk-sec .bar{display:flex;align-items:center;gap:5px;height:28px;padding:0 12px;background:#eef1f7;border-bottom:1px solid #e2e6ef}
+.sk.km-rk-sec .bar i{width:7px;height:7px;border-radius:50%;background:#c6cede}
+.sk.km-rk-sec .bar span{margin-left:8px;font-size:11px;font-weight:700;color:#6b7590;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sk.km-rk-sec .zm{all:unset;display:block;width:100%;aspect-ratio:16/9;cursor:zoom-in;background:#fff;box-sizing:border-box;padding:10px}
+.sk.km-rk-sec .zm img{display:block;width:100%;height:100%;object-fit:contain}
+.sk.km-rk-sec .zm.pl{padding:0}
+.sk.km-rk-sec .zm.pl img{object-fit:cover;object-position:50% 4%}
+.sk.km-rk-sec .zm:focus-visible{outline:3px solid #8eb0ff;outline-offset:-3px}
+.sk.km-rk-sec .zi{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(11,22,51,.78);border-radius:999px;padding:3px 9px;pointer-events:none}
+.sk.km-rk-sec .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 4px}
+.sk.km-rk-sec .meta h3{margin:0;font-size:18px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.sk.km-rk-sec .meta small{display:block;margin-top:3px;font-size:12.5px;color:#9fb0d8;font-weight:600}
+.sk.km-rk-sec .rk{display:flex;align-items:baseline;gap:6px;white-space:nowrap;background:rgba(142,176,255,.14);border:1px solid rgba(142,176,255,.25);border-radius:12px;padding:6px 12px}
+.sk.km-rk-sec .rk s,.sk.km-rk-sec .rc li s{color:#8a97b8;font-weight:700;font-size:14px}
+.sk.km-rk-sec .rk i,.sk.km-rk-sec .rc li i{font-style:normal;color:#8a97b8;font-size:13px}
+.sk.km-rk-sec .rk b{color:#fff;font-size:21px;font-weight:900}
+.sk.km-rk-sec .rc ul{margin:-4px 4px 0;padding:10px 0 0;list-style:none;display:flex;flex-direction:column;gap:4px;border-top:1px solid rgba(255,255,255,.08)}
+.sk.km-rk-sec .rc li{display:flex;align-items:baseline;gap:6px;font-size:13px;color:#c9d3ec}
 .sk.km-rk-sec .rc li span{margin-right:auto;font-weight:600}
-.sk.km-rk-sec .rc li b{color:#3767E0;font-weight:800}
-.sk.km-rk-sec .fr{border-radius:12px;overflow:hidden;border:1px solid #edf0f6;background:#fff;position:relative}
-.sk.km-rk-sec .fr button.zm{all:unset;display:block;width:100%;cursor:zoom-in}
-.sk.km-rk-sec .fr button.zm:focus-visible{outline:3px solid #8eb0ff;outline-offset:-3px}
-.sk.km-rk-sec .fr .zi{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(11,22,51,.75);border-radius:999px;padding:3px 9px;pointer-events:none}
+.sk.km-rk-sec .rc li b{color:#8eb0ff;font-weight:800}
+.sk.km-rk-sec .nv{position:absolute;top:calc(50% - 40px);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(9,16,35,.8);color:#fff;font-size:18px;cursor:pointer;backdrop-filter:blur(6px)}
+.sk.km-rk-sec .nv.p{left:-23px}.sk.km-rk-sec .nv.n{right:-23px}
+.sk.km-rk-sec .keep{margin-top:26px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:26px;text-align:left}
+.sk.km-rk-sec .keep .kh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.sk.km-rk-sec .keep .kh b{font-size:20px;font-weight:800}.sk.km-rk-sec .keep .kh span{color:#aebbdb;font-size:15px}
+.sk.km-rk-sec .keep .kg{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.sk.km-rk-sec .keep .zm{aspect-ratio:16/10}
 .km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .km-lb img{max-width:min(1400px,100%);max-height:92vh;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .km-lb button{position:absolute;top:16px;right:20px;font:700 28px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
-.sk.km-rk-sec .fr img{display:block;width:100%;height:auto}
-.sk.km-rk-sec .fr.pl{border:0;background:none;max-width:200px;align-self:center;width:100%}
-.sk.km-rk-sec .keep{margin-top:6px;background:#0b1633;border-radius:24px;padding:30px;color:#fff}
-.sk.km-rk-sec .keep .kh{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.sk.km-rk-sec .keep .kh b{font-size:21px;font-weight:800}.sk.km-rk-sec .keep .kh span{color:#aebbdb;font-size:15px}
-.sk.km-rk-sec .keep .kg{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.sk.km-rk-sec .keep .fr{border:0}
-@media(max-width:1024px){.sk.km-rk-sec .rg{columns:1}}
-@media(max-width:640px){.sk.km-rk-sec{padding:72px 0}.sk.km-rk-sec .tb{gap:6px;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;margin:28px -20px 24px;padding:0 16px 4px;scrollbar-width:none}.sk.km-rk-sec .tb::-webkit-scrollbar{display:none}.sk.km-rk-sec .tb button{flex:0 0 auto;height:38px;padding:0 13px;font-size:13.5px}
-.sk.km-rk-sec .rg{columns:1}.sk.km-rk-sec .rg .rc{margin-bottom:12px}.sk.km-rk-sec .rc{padding:16px}.sk.km-rk-sec .rc h3{font-size:17px}.sk.km-rk-sec .rk b{font-size:19px}
-.sk.km-rk-sec .keep{padding:20px;border-radius:18px}.sk.km-rk-sec .keep .kg{grid-template-columns:1fr}.sk.km-rk-sec .keep .kh b{font-size:18px}}
+@media(max-width:1024px){.sk.km-rk-sec .rc{flex-basis:calc((100% - 20px)/2)}.sk.km-rk-sec .nv.p{left:-8px}.sk.km-rk-sec .nv.n{right:-8px}}
+@media(max-width:640px){.sk.km-rk-sec{padding:72px 0}.sk.km-rk-sec.jn{padding-top:8px}.sk.km-rk-sec.jn .hd.sm{padding-top:40px}.sk.km-rk-sec .hd.sm h3{font-size:20px}
+.sk.km-rk-sec .tb{gap:6px;flex-wrap:nowrap;justify-content:safe center;overflow-x:auto;margin:22px -20px 22px;padding:0 16px 4px;scrollbar-width:none}.sk.km-rk-sec .tb::-webkit-scrollbar{display:none}.sk.km-rk-sec .tb button{flex:0 0 auto;height:38px;padding:0 13px;font-size:13.5px}
+.sk.km-rk-sec .rg{margin:0 -20px;padding:4px 20px 14px;gap:12px;scroll-padding:0 20px}.sk.km-rk-sec .rc{flex-basis:84%;padding:12px}.sk.km-rk-sec .nv{display:none}
+.sk.km-rk-sec .meta h3{font-size:16.5px}.sk.km-rk-sec .rk b{font-size:18px}
+.sk.km-rk-sec .keep{padding:16px;border-radius:18px}.sk.km-rk-sec .keep .kg{grid-template-columns:1fr}.sk.km-rk-sec .keep .kh b{font-size:17px}}
 '''

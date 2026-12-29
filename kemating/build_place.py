@@ -83,7 +83,7 @@ d.section('sk-pin', f'''<section class="sk sk-pin km-pf">
 
 # ---------- 순위 추적 케이스 (원래 /Nsmartplace) ----------
 _s = d.t.index('<section class="sk sk-ppt') if 'sk-ppt' in d.t and 'build_place.py' == 'build_place.py' else d.t.index('<section class="sk sk-pin')
-d.t = d.t[:_s] + rank_section() + '\n' + d.t[_s:]
+d.t = d.t[:_s] + rank_section(head=False, joined=True) + '\n' + d.t[_s:]
 
 # ---------- 역할표 ----------
 d.section('sk-ppt', '''<section class="sk sk-ppt">
@@ -182,7 +182,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
 </div></div>''', False)
 
 # ---------- 케마팅 보정 CSS ----------
-extra = '<style>\n' + PHONE_CSS + RANK_CSS + CARD_CSS + '''
+extra = '<style>\n' + PHONE_CSS + RANK_CSS + '.sk.km-rk-sec{background:#0b1633}.sk-pin.km-pf{padding-bottom:60px}' + CARD_CSS + '''
 .sk-hero .km-vz .ph .scr.km-scr{position:relative;overflow:hidden;background:#fff}
 .sk-hero .km-vz .km-big{font-size:30px!important;letter-spacing:-.03em}
 .sk-pin.km-pf{background:#0b1633;color:#fff}

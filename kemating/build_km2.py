@@ -447,7 +447,7 @@ for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', '
 import sys; sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
 import km_lib
 _s = t.index('<section class="sk sk-fa')
-t = t[:_s] + km_lib.rank_section() + '\n' + t[_s:]
-t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.CARD_CSS + km_lib.RANK_CSS + '</style>\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
+t = t[:_s] + km_lib.rank_section(head=False, joined=True) + '\n' + t[_s:]
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.CARD_CSS + km_lib.RANK_CSS + '.sk-ra.sec{padding-bottom:60px}@media(max-width:640px){.sk-ra.sec{padding-bottom:36px}}</style>\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
 open(OUT, 'w', encoding='utf-8').write(t)
 print('size', len(t))
