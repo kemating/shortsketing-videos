@@ -81,7 +81,8 @@ groups_html = (grp('derm', '피부과 케이스', '메인 지역 상권 키워�
                + grp('dent', '치과 케이스', '메인 지역 상권 키워드를 잡았습니다.', dent_pl + rc('dent'), 5)
                + grp('law', '변호사 케이스', '소비자들이 우리 업장을 알아야 PR 할 수 있어요.', law_pl + rc('law'), 5)
                + grp('food', '요식업 케이스', '인스타? 유튜브? 비교 불가한 구매 전환율', food_pl, 5)
-               + grp('stay', '숙박업 케이스', '시즌기 마케팅 최적화', stay_pl, 5))
+               + grp('stay', '숙박업 케이스', '시즌기 마케팅 최적화', stay_pl, 5)
+               + grp('etc', '기타 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요', [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'etc'] + rc('etc'), 5))
 d.section('sk-pin', f'''<section class="sk sk-pin km-pf">
   <div class="wrap">
     <div class="reveal km-pfh">

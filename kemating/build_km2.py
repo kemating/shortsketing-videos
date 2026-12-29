@@ -97,7 +97,6 @@ shots = [
     ('20240828/a7d99d38f2ae6.png', '연제구 한의원', 'pro'),
     ('20240829/831463407904c.png', '분당 필라테스', 'sport'),
 ]
-shots = [s for s in shots if '한의원' not in s[1] and '필라테스' not in s[1]]
 pf = ''.join(
     f'<div class="pf" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="vw">{k}</span></div>'
     for p, k, g in shots[:12])
@@ -167,6 +166,8 @@ sub('<span class="wd" style="--d:.65s">숏폼을</span>', '<span class="wd" styl
 import sys as _sys; _sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
 import km_lib as _kl
 def _grp(k, g):
+    if '한의원' in k or '필라테스' in k:
+        return 'etc'
     if g == 'pro':
         return 'dent' if '치과' in k else 'law'
     return g
@@ -190,7 +191,7 @@ t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
       <h2 class="sk_h2">누적 작업 건수 3,000+<br><span class="hl">비교 불가한 레퍼런스부터 확인하세요</span></h2>
       <p class="sk_lead">검색하는 그 순간, 우리 매장이 먼저 보입니다.</p>
     </div>
-    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요" aria-selected="true">전체</button><button type="button" data-f="derm" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">피부과</button><button type="button" data-f="dent" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">치과</button><button type="button" data-f="law" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">변호사</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button></div>
+    <div class="km-flt" role="tablist" aria-label="업종별로 보기"><button type="button" class="on" data-f="all" data-t="검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요" aria-selected="true">전체</button><button type="button" data-f="derm" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">피부과</button><button type="button" data-f="dent" data-t="“메인 지역 상권 키워드를 잡았습니다.”" aria-selected="false">치과</button><button type="button" data-f="law" data-t="“소비자들이 우리 업장을 알아야 PR 할 수 있어요.”" aria-selected="false">변호사</button><button type="button" data-f="food" data-t="“인스타? 유튜브? 비교 불가한 구매 전환율”" aria-selected="false">요식업</button><button type="button" data-f="stay" data-t="“시즌기 마케팅 최적화”" aria-selected="false">숙박업</button><button type="button" data-f="etc" data-t="“구매 의사가 명확한 소비자에게 우리 매장을 소개해요”" aria-selected="false">기타</button></div>
     <p class="km-tg" aria-live="polite">검색 화면과 매일 쌓인 순위 기록, 함께 확인하세요</p>
     <div class="stage">
       {reels}

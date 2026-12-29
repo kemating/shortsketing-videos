@@ -329,10 +329,10 @@ LB_CSS = """.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,
 .km-lb button{position:absolute;top:16px;right:20px;font:700 28px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
 .km-rc{cursor:zoom-in}"""
 
-# 한의원·스포츠 사례 제외 (요청)
-_drop = lambda k: ('한의원' in k) or ('필라테스' in k)
-SHOTS = [s for s in SHOTS if not _drop(s[1])]
-for _k in list(RANK):
-    _l, _items, _keep = RANK[_k]
-    RANK[_k] = ('변호사' if _k == 'law' else _l, [i for i in _items if not _drop(i[0])], _keep)
-GROUPS = [g for g in GROUPS if g[0] != 'sport']
+# 한의원·스포츠 사례는 '기타'로 묶음 (요청)
+_etc = lambda k: ('한의원' in k) or ('필라테스' in k)
+SHOTS = [(p_, k_, 'etc' if _etc(k_) else g_) for p_, k_, g_ in SHOTS]
+_l, _items, _keep = RANK['law']
+RANK['law'] = ('변호사', [i for i in _items if not _etc(i[0])], _keep)
+RANK['etc'] = ('기타', [i for i in _items if _etc(i[0])], [])
+GROUPS = [g for g in GROUPS if g[0] != 'sport'] + [('etc', '기타 케이스', '구매 의사가 명확한 소비자에게 우리 매장을 소개해요')]
