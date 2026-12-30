@@ -74,7 +74,7 @@ rc = lambda g, keep=False: [f'<div class="km-card rk">{h}</div>' for k, h in RC.
 pl = lambda names: [pcard(p_, k_) for p_, k_, g_ in SHOTS if k_ in names]
 dent_pl = pl(['구로디지털단지역 치과', '구로동 치과'])
 law_pl = pl(['강남 부동산 전문 변호사', '부산 도산 변호사', '부산 변호사', '강남 변호사'])
-food_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'food' and k_ != '여수 이순신 광장 맛집']
+food_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'food']
 stay_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'stay']
 sport_pl = [pcard(p_, k_) for p_, k_, g_ in SHOTS if g_ == 'sport']
 groups_html = (grp('dent', '치과 케이스', '메인 지역 상권 키워드를 잡았습니다.', rc('dent') + dent_pl, 5)

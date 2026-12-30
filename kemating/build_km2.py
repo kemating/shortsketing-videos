@@ -97,6 +97,11 @@ shots = [
     ('20240828/a7d99d38f2ae6.png', '연제구 한의원', 'pro'),
     ('20240829/831463407904c.png', '분당 필라테스', 'sport'),
 ]
+import sys as _s0; _s0.path.insert(0, '/home/claude/shortsketing-videos/kemating')
+import km_lib as _k0
+for _p, _k, _g, _c in _k0._NEW:
+    CROP[_p.rsplit('.', 1)[0]] = _c
+    shots.append((_p, _k, 'sport' if '필라테스' in _k else ('pro' if '한의원' in _k else _g)))
 pf = ''.join(
     f'<div class="pf" data-km="1">{crop(p, k + " 네이버 플레이스 노출 화면")}<span class="vw">{k}</span></div>'
     for p, k, g in shots[:12])
