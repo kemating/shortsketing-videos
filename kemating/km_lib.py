@@ -369,3 +369,24 @@ KEEP_CSS = """
 @media(max-width:1024px){.sk.km-keep .kgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.sk.km-keep{padding:72px 0}.sk.km-keep .kgrid{gap:10px;margin-top:32px}.sk.km-keep .kf{padding:8px;border-radius:14px}.sk.km-keep .kb b{font-size:13.5px}.sk.km-keep .kb span{font-size:11px}}
 """
+
+# ---------- 모바일 전용 보정 ----------
+# 순위 카드: 모바일에서는 표를 칸 높이에 맞춰 키우고(최근 날짜가 읽히게) 오른쪽은 흐리게
+RCARD_CSS += """
+@media(max-width:640px){
+.km-rc .tbl img{inset:0 auto 0 0!important;width:auto!important;height:100%!important;max-width:none!important;object-fit:fill!important}
+.km-rc .tbl::before{content:"";position:absolute;top:0;right:0;bottom:0;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 85%);z-index:1;pointer-events:none}
+.km-rc .tbl::after{z-index:2}
+}"""
+# 서비스 템플릿 페이지 공통: 카드 압축
+MOBILE_TPL_CSS = """
+@media(max-width:640px){
+.sk-pab:not(.km-cases) .c:not(.km-sl){display:grid;grid-template-columns:44px 1fr;column-gap:14px;row-gap:0;padding:20px 18px;align-items:center}
+.sk-pab:not(.km-cases) .c:not(.km-sl) .n{display:none}
+.sk-pab:not(.km-cases) .c:not(.km-sl) .ic{grid-column:1;grid-row:1;width:44px;height:44px;margin:0}
+.sk-pab:not(.km-cases) .c:not(.km-sl) h3{grid-column:2;grid-row:1;margin:0;font-size:18px}
+.sk-pab:not(.km-cases) .c:not(.km-sl) p,.sk-pab:not(.km-cases) .c:not(.km-sl) ul{grid-column:1/-1}
+.sk-pab:not(.km-cases) .c:not(.km-sl) p{margin-top:12px}
+.sk-pab .cards{gap:12px!important;margin-top:36px!important}
+.sk-pab .facts{gap:10px!important}
+}"""

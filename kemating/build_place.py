@@ -65,7 +65,7 @@ def pcard(pp, kk):
     rb = f'<span class="km-rb"><s>{r[0]}</s> → <b>{r[1]}</b></span>' if r else ''
     return card(pp, kk).replace('</div>', rb + '</div>', 1) if False else f'<div class="km-card">{crop(pp, kk + " 네이버 플레이스 노출 화면")}<span class="km-kw">{kk}</span>{rb}</div>'
 def grp(key, title, quote, cards, cols):
-    return (f'<div class="km-grp g-{key}"><div class="gh"><h3>{title}</h3><p>“{quote}”</p></div>'
+    return (f'<div class="km-grp g-{key}"><div class="gh"><h3>{title}</h3><p>“{quote}”</p><span class="sw" aria-hidden="true">옆으로 넘겨 보기 →</span></div>'
             f'<div class="km-grid" style="--c:{cols}">{"".join(cards)}</div></div>')
 RC = {}
 for g, k, c, h in rank_cards():
@@ -194,7 +194,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
 </div></div>''', False)
 
 # ---------- 케마팅 보정 CSS ----------
-extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
+extra = RC_ZOOM_JS + '<style>\n' + MOBILE_TPL_CSS + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '.sk .km-card .km-rb{position:absolute;z-index:3;left:50%;bottom:5%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d3a8f,#0b1633);border-radius:999px;padding:4px 11px;box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}.sk .km-card .km-rb s{color:#93a3cc}.sk .km-card .km-rb b{font-size:12.5px}' + CARD_CSS + '''
 .sk-hero .km-vz .ph .scr.km-scr{position:relative;overflow:hidden;background:#fff}
 .sk-hero .km-vz .km-big{font-size:30px!important;letter-spacing:-.03em}
 .sk-pin.km-pf{background:#0b1633;color:#fff}
@@ -207,6 +207,7 @@ extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '
 .sk-pin.km-pf .gh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid rgba(255,255,255,.12)}
 .sk-pin.km-pf .gh h3{margin:0;font-size:24px;font-weight:800;color:#fff;letter-spacing:-.02em}
 .sk-pin.km-pf .gh p{margin:0;font-size:15.5px;color:#9fb0d8;font-weight:500}
+.sk-pin.km-pf .gh .sw{display:none;font-size:12.5px;font-weight:700;color:#8eb0ff}
 .sk-pin.km-pf .km-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
 .sk-pin.km-pf .km-grid>.km-card{flex:0 0 calc((100% - 72px)/5);box-sizing:border-box}
 .sk-pin.km-pf .km-pair{display:grid;grid-template-columns:3fr 2fr;gap:18px}
@@ -219,7 +220,7 @@ extra = RC_ZOOM_JS + '<style>\n' + PHONE_CSS + RCARD_CSS + LB_CSS + KEEP_CSS + '
 .sk-ppr .grid.km-g3[hidden]{display:none!important}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 @media(max-width:1024px){.sk-pin.km-pf .km-grid>.km-card{flex-basis:calc((100% - 36px)/3)}.sk-pin.km-pf .km-pair{grid-template-columns:1fr}.sk-pin.km-pf .km-pair .g-sport .km-grid{grid-template-columns:repeat(3,1fr)}.sk-ppr .grid.km-g3{grid-template-columns:1fr 1fr!important}.sk-ppr .grid.km-g3 .side{grid-column:1/-1}}
-@media(max-width:640px){.sk-pin.km-pf .km-grid{gap:12px}.sk-pin.km-pf .km-grid>.km-card{flex-basis:calc((100% - 12px)/2)}.sk-pin.km-pf .km-grp{margin-top:44px}.sk-pin.km-pf .gh{gap:6px;flex-direction:column;align-items:flex-start}.sk-pin.km-pf .gh h3{font-size:20px}.sk-pin.km-pf .gh p{font-size:14px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
+@media(max-width:640px){.sk-pin.km-pf .km-grid{gap:12px;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}.sk-pin.km-pf .km-grid::-webkit-scrollbar{display:none}.sk-pin.km-pf .km-grid>.km-card{flex:0 0 66%;scroll-snap-align:center}.sk-pin.km-pf .gh .sw{display:inline-block}.sk-pin.km-pf .km-grp{margin-top:44px}.sk-pin.km-pf .gh{gap:6px;flex-direction:column;align-items:flex-start}.sk-pin.km-pf .gh h3{font-size:20px}.sk-pin.km-pf .gh p{font-size:14px}.sk-ppr .grid.km-g3{grid-template-columns:1fr!important}.sk .km-pt button{height:38px;padding:0 14px;font-size:13.5px;white-space:nowrap}}
 </style>
 '''
 d.sub('<!-- [모바일 보정] PC 영향 없음 -->', extra + '<!-- [모바일 보정] PC 영향 없음 -->')

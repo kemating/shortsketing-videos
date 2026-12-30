@@ -106,7 +106,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="pill"><span class="on">노출</span><span>유지</span><span>매출</span></div>
 </div></div>''', False)
 
-extra = '<style>\n' + PHONE_CSS + RANK_CSS + CARD_CSS + '''
+extra = '<style>\n' + MOBILE_TPL_CSS + PHONE_CSS + RANK_CSS + CARD_CSS + '''
 .sk-hero.km-ch .km-hst{position:relative;height:520px}
 .sk-hero.km-ch .km-hc{position:absolute;width:230px}
 .sk-hero.km-ch .km-hc:nth-child(1){left:2%;top:70px;transform:rotate(-6deg)}

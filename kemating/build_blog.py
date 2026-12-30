@@ -168,7 +168,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="pill"><span class="on">퍼널 설계</span><span>키워드</span><span>일일 보고</span></div>
 </div></div>''', False)
 
-extra = '<style>\n' + '''
+extra = '<style>\n' + MOBILE_TPL_CSS + '''
 .sk .km-bl{position:absolute;inset:0;background:#f4f6fb;font-family:inherit;color:#1b2440;overflow:hidden;text-align:left}
 .sk .km-bl .bn{height:38%;background:linear-gradient(150deg,#1f3f9a,#0b1633);color:#fff;padding:22% 9% 0;display:flex;flex-direction:column;gap:6px}
 .sk .km-bl .bn small{font-size:9px;letter-spacing:.12em;opacity:.7}

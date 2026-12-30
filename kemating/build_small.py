@@ -78,7 +78,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="nt n4"><i>✉</i><div>새 상담 문의<small>케마팅</small></div></div>
   <div class="pill"><span class="on">플레이스</span><span>블로그</span><span>칼럼</span></div>
 </div></div>''', False)
-extra = '<style>\n' + PHONE_CSS + CARD_CSS + '''.sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
+extra = '<style>\n' + MOBILE_TPL_CSS + PHONE_CSS + CARD_CSS + '''.sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 .sk-hero.km-sv .km-two{position:relative;height:500px}
 .sk-hero.km-sv .km-two .km-card{position:absolute;width:250px}
 .sk-hero.km-sv .km-two .a{left:8%;top:10px;transform:rotate(-5deg)}

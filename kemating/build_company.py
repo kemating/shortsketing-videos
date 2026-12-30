@@ -115,7 +115,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="pill"><span class="on">브랜드 블로그</span><span>네이버 플레이스</span></div>
 </div></div>''', False)
 
-extra = '<style>\n' + PHONE_CSS + '''.sk img.km-cr{position:absolute;max-width:none;display:block}
+extra = '<style>\n' + MOBILE_TPL_CSS + PHONE_CSS + '''.sk img.km-cr{position:absolute;max-width:none;display:block}
 .sk-cta .vzB .km-ph .scr{position:relative;background:#fff;overflow:hidden}
 .sk-hero.km-co .km-ltw{display:flex;justify-content:center;align-items:center;min-height:460px}
 .sk-hero.km-co .km-lt{position:relative;width:min(440px,100%);background:#fffdf8;color:#1b2440;border-radius:6px;padding:46px 40px 40px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);transform:rotate(-2.5deg)}

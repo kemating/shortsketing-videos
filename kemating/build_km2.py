@@ -205,7 +205,7 @@ t = t[:s_] + f'''<section class="sk sk-ra sec" id="place">
 var ALL=[].slice.call(root.querySelectorAll('.reel')),R=ALL.slice(),cur=0,dots=root.querySelector('.dots'),cnt=root.querySelector('.cnt'),timer,run=false;
 function build(){{dots.innerHTML='';R.forEach(function(r,i){{var d=document.createElement('i');d.onclick=function(){{go(i)}};dots.appendChild(d)}})}}
 ALL.forEach(function(r){{r.onclick=function(){{var i=R.indexOf(r);if(i>-1)go(i)}}}});
-function lay(){{var N=R.length,w=window.innerWidth<768?140:230;ALL.forEach(function(r){{if(R.indexOf(r)<0){{r.style.opacity=0;r.style.visibility='hidden';r.style.transform='translate3d(0,40px,0) scale(.6)'}}}});
+function lay(){{var N=R.length,w=window.innerWidth<768?168:230;ALL.forEach(function(r){{if(R.indexOf(r)<0){{r.style.opacity=0;r.style.visibility='hidden';r.style.transform='translate3d(0,40px,0) scale(.6)'}}}});
 R.forEach(function(r,i){{var o=((i-cur)%N+N+Math.floor(N/2))%N-Math.floor(N/2),a=Math.abs(o);
 r.style.transform='translate3d('+(o*w)+'px,'+(a*14)+'px,0) scale('+(1-a*.12)+')';r.style.opacity=a>2?0:1-a*.2;r.style.visibility=a>2?'hidden':'visible';r.style.zIndex=10-a;r.classList.toggle('cur',i===cur)}});
 [].forEach.call(dots.children,function(d,i){{d.classList.toggle('on',i===cur)}});cnt.textContent=R[cur]?R[cur].getAttribute('data-k'):'';var cp=root.querySelector('.km-cap');if(cp&&R[cur])cp.textContent=R[cur].getAttribute('data-r')}}
@@ -463,7 +463,7 @@ for w in ['숏제이', 'Short-J', '/consult', '/service-', '/quote', '릴스', '
 import sys; sys.path.insert(0, '/home/claude/shortsketing-videos/kemating')
 import km_lib
 
-t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + km_lib.LB_CSS + km_lib.KEEP_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style>' + km_lib.RC_ZOOM_JS + '\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
+t = t.replace('<!-- [모바일 보정] PC 영향 없음 -->', '<style>' + km_lib.RCARD_CSS + km_lib.LB_CSS + km_lib.KEEP_CSS + '.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}@media(max-width:768px){.sk-ra .reel{width:264px!important;margin-left:-132px!important}.sk-ra .stage{height:420px!important}.sk-ra .nav{display:none}}</style>' + km_lib.RC_ZOOM_JS + '\n<!-- [모바일 보정] PC 영향 없음 -->', 1)
 _s = t.index('<section class="sk sk-fa')
 t = t[:_s] + km_lib.keep_section() + '\n' + t[_s:]
 open(OUT, 'w', encoding='utf-8').write(t)

@@ -291,7 +291,7 @@ c.forEach(function(e,i){e.addEventListener('click',function(){k=i;lay();st();go(
 var ALL=[].slice.call(root.querySelectorAll('.reel')),R=ALL.slice(),cur=0,dots=root.querySelector('.dots'),cnt=root.querySelector('.cnt'),timer,run=false;
 function build(){dots.innerHTML='';R.forEach(function(r,i){var d=document.createElement('i');d.onclick=function(){go(i)};dots.appendChild(d)})}
 ALL.forEach(function(r){r.onclick=function(){var i=R.indexOf(r);if(i>-1)go(i)}});
-function lay(){var N=R.length,w=window.innerWidth<768?140:230;ALL.forEach(function(r){if(R.indexOf(r)<0){r.style.opacity=0;r.style.visibility='hidden';r.style.transform='translate3d(0,40px,0) scale(.6)'}});
+function lay(){var N=R.length,w=window.innerWidth<768?168:230;ALL.forEach(function(r){if(R.indexOf(r)<0){r.style.opacity=0;r.style.visibility='hidden';r.style.transform='translate3d(0,40px,0) scale(.6)'}});
 R.forEach(function(r,i){var o=((i-cur)%N+N+Math.floor(N/2))%N-Math.floor(N/2),a=Math.abs(o);
 r.style.transform='translate3d('+(o*w)+'px,'+(a*14)+'px,0) scale('+(1-a*.12)+')';r.style.opacity=a>2?0:1-a*.2;r.style.visibility=a>2?'hidden':'visible';r.style.zIndex=10-a;r.classList.toggle('cur',i===cur)});
 [].forEach.call(dots.children,function(d,i){d.classList.toggle('on',i===cur)});cnt.textContent=R[cur]?R[cur].getAttribute('data-k'):'';var cp=root.querySelector('.km-cap');if(cp&&R[cur])cp.textContent=R[cur].getAttribute('data-r')}
@@ -1570,7 +1570,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .km-rc li{display:flex;justify-content:space-between;gap:2cqw;font-size:3.5cqw;color:#4d5872}
 .km-rc li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.km-rc li b{color:#3767E0;white-space:nowrap}
 .km-rc::after{content:"";display:block;height:4.5cqw;flex:none}
-.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+
+@media(max-width:640px){
+.km-rc .tbl img{inset:0 auto 0 0!important;width:auto!important;height:100%!important;max-width:none!important;object-fit:fill!important}
+.km-rc .tbl::before{content:"";position:absolute;top:0;right:0;bottom:0;width:22%;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 85%);z-index:1;pointer-events:none}
+.km-rc .tbl::after{z-index:2}
+}.km-lb{position:fixed;inset:0;z-index:99999;background:rgba(5,10,25,.88);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
 .km-lb img{max-width:min(1400px,100%);max-height:92vh;border-radius:10px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .km-lb button{position:absolute;top:16px;right:20px;font:700 28px/1 sans-serif;color:#fff;background:none;border:0;cursor:pointer}
 .km-rc{cursor:zoom-in}
@@ -1588,7 +1593,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .sk.km-keep .zi{position:absolute;right:8px;bottom:8px;font-size:11px;font-weight:700;color:#fff;background:rgba(11,22,51,.78);border-radius:999px;padding:3px 9px}
 @media(max-width:1024px){.sk.km-keep .kgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.sk.km-keep{padding:72px 0}.sk.km-keep .kgrid{gap:10px;margin-top:32px}.sk.km-keep .kf{padding:8px;border-radius:14px}.sk.km-keep .kb b{font-size:13.5px}.sk.km-keep .kb span{font-size:11px}}
-.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}</style><script>(function(){if(window.__kmRcZoom)return;window.__kmRcZoom=1;
+.sk-ra .reel.rk{background:#fff;cursor:pointer}.sk-ra .km-cap{max-width:640px;margin-left:auto;margin-right:auto;padding:0 16px;line-height:1.6}@media(max-width:768px){.sk-ra .reel{width:264px!important;margin-left:-132px!important}.sk-ra .stage{height:420px!important}.sk-ra .nav{display:none}}</style><script>(function(){if(window.__kmRcZoom)return;window.__kmRcZoom=1;
 document.addEventListener('click',function(e){var c=e.target.closest('.km-rc,.km-kz');if(!c)return;var host=c.closest('.reel');if(host&&!host.classList.contains('cur'))return;
 var im=c.querySelector('img');if(!im)return;e.stopPropagation();var o=document.createElement('div');o.className='km-lb';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
 o.innerHTML='<button type="button" aria-label="닫기">×</button><img alt="">';o.querySelector('img').src=im.src;o.querySelector('img').alt=im.alt;
