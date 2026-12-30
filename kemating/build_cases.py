@@ -66,7 +66,7 @@ d.section('sk-pin', f'''<section class="sk sk-pin km-sales">
 
 # ---------- 순위 추적 케이스 (원래 /Nsmartplace) ----------
 _s = d.t.index('<section class="sk sk-ppt') if 'sk-ppt' in d.t and 'build_cases.py' == 'build_place.py' else d.t.index('<section class="sk sk-pin')
-d.t = d.t[:_s] + rank_section() + '\n' + d.t[_s:]
+d.t = d.t[:_s] + rank_section() + '\n' + keep_section('#091023') + '\n' + d.t[_s:]
 
 # ---------- 고객 카톡: 삭제 (요청) ----------
 d.section('sk-ppt', '')
@@ -106,7 +106,7 @@ d.between('<div class="vzB" aria-hidden="true">', '</div></div>\n  </div>\n</sec
   <div class="pill"><span class="on">노출</span><span>유지</span><span>매출</span></div>
 </div></div>''', False)
 
-extra = '<style>\n' + MOBILE_TPL_CSS + PHONE_CSS + RANK_CSS + CARD_CSS + '''
+extra = RC_ZOOM_JS + '<style>\n' + MOBILE_TPL_CSS + PHONE_CSS + RANK_CSS + KEEP_CSS + LB_CSS + CARD_CSS + '''
 .sk-hero.km-ch .km-hst{position:relative;height:520px}
 .sk-hero.km-ch .km-hc{position:absolute;width:230px}
 .sk-hero.km-ch .km-hc:nth-child(1){left:2%;top:70px;transform:rotate(-6deg)}

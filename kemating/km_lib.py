@@ -166,10 +166,12 @@ RANK = {
 }
 PLACE_SHOT = {'20261111/afbdd93f16595.png', '20261111/393ecae86795c.png', '20261111/1a7b02bd0db78.png', '20240828/5b907ea62fa77.png', '20261111/7f65da8894b99.png'}
 
-def rank_section(sec_cls='km-rk-sec', head=True, joined=False):
+def rank_section(sec_cls='km-rk-sec', head=True, joined=False, with_keep=False):
     """순위 확인 화면 (위 플레이스 화면과 같은 남색 톤, 같은 크기 카드가 옆으로 넘어감)"""
     tabs, panels = '', ''
-    for n, (key, (label, items, keep)) in enumerate(RANK.items()):
+    _order = [k for k in ('dent', 'law', 'derm', 'etc') if k in RANK]
+    for n, key in enumerate(_order):
+        label, items, keep = RANK[key]
         on = n == 0
         tabs += f'<button type="button" role="tab" data-p="{key}" aria-selected="{"true" if on else "false"}"{" class=on" if on else ""}>{label} <small>{len(items)}</small></button>'
         cards = ''
@@ -178,13 +180,13 @@ def rank_section(sec_cls='km-rk-sec', head=True, joined=False):
             pl = img in PLACE_SHOT
             extra = ''.join(f'<li><span>{m}</span><s>{x}</s><i>→</i><b>{y}</b></li>' for m, x, y in more)
             cards += (f'<article class="rc">'
-                      f'<div class="win"><div class="bar"><i></i><i></i><i></i><span>{"네이버 플레이스" if pl else "순위 추적"} · {kw}</span></div>'
+                      f'<div class="win"><div class="bar"><i></i><i></i><i></i><span>{kw}</span></div>'
                       f'<button type="button" class="zm{" pl" if pl else ""}" aria-label="{kw} 화면 크게 보기"><img src="{I}{img}" alt="{kw} {"네이버 플레이스 검색 화면" if pl else "네이버 플레이스 순위 추적 화면"}" loading="lazy" decoding="async"></button>'
                       f'<span class="zi" aria-hidden="true">크게 보기</span></div>'
                       f'<div class="meta"><div><h3>{kw}</h3><small>월 검색량 {vol}</small></div><div class="rk"><s>{a}</s><i>→</i><b>{b}</b></div></div>'
                       f'{f"<ul>{extra}</ul>" if extra else ""}</article>')
         keep_html = ''
-        if keep:
+        if keep and with_keep:
             keep_html = ('<div class="keep"><div class="kh"><b>순위 유지까지 잘합니다</b><span>한 번 올리고 끝나는 게 아니라, 매일 지켜봅니다.</span></div><div class="kg">'
                          + ''.join(f'<div class="win"><div class="bar"><i></i><i></i><i></i><span>순위 유지 · {label}</span></div><button type="button" class="zm" aria-label="순위 유지 화면 크게 보기"><img src="{I}{k}" alt="{label} 키워드 순위 유지 추적 화면" loading="lazy" decoding="async"></button><span class="zi" aria-hidden="true">크게 보기</span></div>' for k in keep)
                          + '</div></div>')
@@ -389,4 +391,7 @@ MOBILE_TPL_CSS = """
 .sk-pab:not(.km-cases) .c:not(.km-sl) p{margin-top:12px}
 .sk-pab .cards{gap:12px!important;margin-top:36px!important}
 .sk-pab .facts{gap:10px!important}
+.sk-hero .chips{flex-direction:row!important;flex-wrap:wrap!important;gap:6px!important;margin-top:20px!important}
+.sk-hero .chips span{font-size:13px!important;padding:7px 12px!important}
+.sk-hero .chips span::before{margin-right:5px!important}
 }"""
